@@ -4,20 +4,21 @@
 #
 # One command for the whole FBX to glTF pipeline (Linux and macOS):
 #
-#   tools/fbx-to-glb/convert.sh <id> <file.fbx> [options]
+#   tools/fbx-to-glb/convert.sh <id> <file.fbx|.glb|.gltf|.obj> [options]
 #
 # Runs blender_import.py in headless Blender, then optimize.mjs, then
-# check.mjs. Blender options: --scale, --forward, --wheel, --no-join.
+# check.mjs. Blender options: --scale, --forward, --wheel, --no-join, --pose,
+# --fit, --length, --height, --paint.
 # Optimiser options: --out, --budgets, --textures, --no-webp, --no-textures, --draco,
 # --name, --blueprint, --source. --deny goes to both. --keep-raw <file>
 # keeps the intermediate glb. Set BLENDER to the Blender executable, or
 # BLENDER_PYTHON to a Python with the bpy module.
-# On Windows use: node tools/fbx-to-glb/convert.mjs <id> <file.fbx> [options]
+# On Windows use: node tools/fbx-to-glb/convert.mjs <id> <file> [options]
 
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-usage="usage: tools/fbx-to-glb/convert.sh <id> <file.fbx> [options]"
+usage="usage: tools/fbx-to-glb/convert.sh <id> <file.fbx|.glb|.gltf|.obj> [options]"
 deny='badge|logo|emblem|decal|brand|plate'
 out='vehicles/models'
 keep_raw=''
@@ -27,10 +28,10 @@ opt=()
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    --scale|--forward|--wheel) [ $# -ge 2 ] || { echo "convert: $1 needs a value" >&2; exit 1; }; bl+=("$1" "$2"); shift 2 ;;
+    --scale|--forward|--wheel|--pose|--fit|--length|--height|--paint) [ $# -ge 2 ] || { echo "convert: $1 needs a value" >&2; exit 1; }; bl+=("$1" "$2"); shift 2 ;;
     --no-join) bl+=("$1"); shift ;;
     --out) [ $# -ge 2 ] || { echo "convert: $1 needs a value" >&2; exit 1; }; out="$2"; opt+=("$1" "$2"); shift 2 ;;
-    --budgets|--textures|--name|--blueprint|--source) [ $# -ge 2 ] || { echo "convert: $1 needs a value" >&2; exit 1; }; opt+=("$1" "$2"); shift 2 ;;
+    --kind|--budgets|--textures|--lod-step|--name|--blueprint|--source|--license|--license-url|--author|--source-page|--attribution|--checked) [ $# -ge 2 ] || { echo "convert: $1 needs a value" >&2; exit 1; }; opt+=("$1" "$2"); shift 2 ;;
     --no-webp|--no-textures|--draco) opt+=("$1"); shift ;;
     --deny) [ $# -ge 2 ] || { echo "convert: $1 needs a value" >&2; exit 1; }; deny="$2"; shift 2 ;;
     --keep-raw) [ $# -ge 2 ] || { echo "convert: $1 needs a value" >&2; exit 1; }; keep_raw="$2"; shift 2 ;;
@@ -81,7 +82,7 @@ if [ ! -d "$here/node_modules/@gltf-transform/core" ]; then
   npm ci --no-audit --no-fund --prefix "$here"
 fi
 
-work="$(mktemp -d "${TMPDIR:-/tmp}/fbx-to-glb-XXXXXX")"
+work="$(mktemp -d "${TMPDIR:-/tmp}/model-pipeline-XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 raw="$work/$id.raw.glb"
 fbx_abs="$(cd "$(dirname "$fbx")" && pwd)/$(basename "$fbx")"

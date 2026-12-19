@@ -1,0 +1,47 @@
+Open 3D Mannequin 0.3.0 by Luciano Muñoz for GDQuest and contributors
+Source: https://github.com/GDQuest/godot-3d-mannequin
+Downloaded from: https://github.com/GDQuest/godot-3d-mannequin at commit d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a
+Licence: CC-BY-4.0
+Licence checked on 2026-12-19. The source page states: "Art assets (images, audio files) are CC-By 4.0. You can attribute them to GDQuest and contributors (https://www.gdquest.com/)."
+
+----- LICENSE -----
+This project is dual-licensed:
+
+- The source code is available under the MIT license.
+- Art assets (images, audio files) are [CC-By 4.0](https://creativecommons.org/licenses/by/4.0/). You can attribute them to `GDQuest and contributors (https://www.gdquest.com/)`.
+
+
+MIT License
+
+Copyright (c) 2020 GDQuest
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Creative Commons Attribution 4.0 International Public License
+
+Read the full license on: https://creativecommons.org/licenses/by/4.0/legalcode
+
+----- README.md (from "## Credits") -----
+## Credits
+
+1. The Godot mannequin is a character made by [Luciano Muñoz](https://twitter.com/lucianomunoz_) In blender 2.80.
+1. Godot code by Josh aka [Cheeseness](https://twitter.com/ValiantCheese)
+1. Additional code by Francois Belair aka [Razoric480](https://twitter.com/Razoric480)
+

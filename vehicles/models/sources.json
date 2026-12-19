@@ -1,0 +1,60 @@
+{
+ "format": "drive-model-sources",
+ "version": 1,
+ "packs": {
+  "kaykit-city-builder-bits": {
+   "title": "KayKit City Builder Bits 1.0",
+   "author": "Kay Lousberg",
+   "sourcePage": "https://kaylousberg.itch.io/city-builder-bits",
+   "download": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+   "commit": "63976910ca04d16f0fc531b9c614244be8128713",
+   "license": "CC0-1.0",
+   "licenseFiles": [{ "file": "LICENSE.txt" }],
+   "licenseStatement": "Free for personal and commercial use, no attribution required. (CC0 Licensed)",
+   "attribution": "KayKit City Builder Bits by Kay Lousberg (www.kaylousberg.com), CC0 1.0; credit is optional.",
+   "checked": "2026-12-19"
+  },
+  "kenney-starter-kit-racing": {
+   "title": "Starter Kit Racing",
+   "author": "Kenney",
+   "sourcePage": "https://store.godotengine.org/asset/kenney/starter-kit-racing/",
+   "download": "https://github.com/KenneyNL/Starter-Kit-Racing",
+   "commit": "2f2e5f2646dda89cb21d4e8539bab60c6e955dc8",
+   "license": "CC0-1.0",
+   "licenseFiles": [{ "file": "README.md", "from": "### License" }],
+   "licenseStatement": "Assets included in this package (2D sprites, 3D models and sound effects) are CC0 licensed",
+   "attribution": "Starter Kit Racing models by Kenney (www.kenney.nl), CC0 1.0; credit is optional.",
+   "checked": "2026-12-19"
+  },
+  "gdquest-open-3d-mannequin": {
+   "title": "Open 3D Mannequin 0.3.0",
+   "author": "Luciano Muñoz for GDQuest and contributors",
+   "sourcePage": "https://github.com/GDQuest/godot-3d-mannequin",
+   "download": "https://github.com/GDQuest/godot-3d-mannequin",
+   "commit": "d48a4fdb49a3930f38cdbeb854cf5be3ae4b6b2a",
+   "license": "CC-BY-4.0",
+   "licenseFiles": [{ "file": "LICENSE" }, { "file": "README.md", "from": "## Credits", "to": "## Support our work" }],
+   "licenseStatement": "Art assets (images, audio files) are CC-By 4.0. You can attribute them to GDQuest and contributors (https://www.gdquest.com/).",
+   "attribution": "Open 3D Mannequin by Luciano Muñoz, GDQuest and contributors (https://www.gdquest.com/), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); posed, scaled and reduced by Abdul, Hashim.",
+   "checked": "2026-12-19"
+  }
+ },
+ "models": [
+  { "id": "kaykit-sedan", "name": "Sedan", "kind": "sedan", "pack": "kaykit-city-builder-bits", "file": "addons/kaykit_city_builder_bits/Assets/gltf/car_sedan.gltf",
+    "options": ["--forward", "-y", "--fit", "4.6,1.85,1.45", "--paint", "texture:auto"] },
+  { "id": "kaykit-hatchback", "name": "Hatchback", "kind": "sedan", "pack": "kaykit-city-builder-bits", "file": "addons/kaykit_city_builder_bits/Assets/gltf/car_hatchback.gltf",
+    "options": ["--forward", "-y", "--fit", "4.1,1.8,1.5", "--paint", "texture:auto"] },
+  { "id": "kaykit-wagon", "name": "Station wagon", "kind": "suv", "pack": "kaykit-city-builder-bits", "file": "addons/kaykit_city_builder_bits/Assets/gltf/car_stationwagon.gltf",
+    "options": ["--forward", "-y", "--fit", "4.8,1.9,1.65", "--paint", "texture:auto"] },
+  { "id": "kaykit-taxi", "name": "Taxi", "kind": "taxi", "pack": "kaykit-city-builder-bits", "file": "addons/kaykit_city_builder_bits/Assets/gltf/car_taxi.gltf",
+    "options": ["--forward", "-y", "--fit", "4.6,1.85,1.65"] },
+  { "id": "kaykit-police", "name": "Police car", "kind": "police", "pack": "kaykit-city-builder-bits", "file": "addons/kaykit_city_builder_bits/Assets/gltf/car_police.gltf",
+    "options": ["--forward", "-y", "--fit", "4.6,1.85,1.6"] },
+  { "id": "kenney-pickup", "name": "Pickup", "kind": "pickup", "pack": "kenney-starter-kit-racing", "file": "models/vehicle-truck-red.glb",
+    "options": ["--forward", "-y", "--fit", "5.0,2.0,1.8", "--paint", "texture:auto"] },
+  { "id": "kenney-motorcycle", "name": "Motorcycle", "kind": "motorcycle", "pack": "kenney-starter-kit-racing", "file": "models/vehicle-motorcycle.glb",
+    "options": ["--forward", "-y", "--length", "2.15", "--paint", "texture:auto"] },
+  { "id": "gdquest-mannequin", "name": "Pedestrian", "kind": "pedestrian", "pack": "gdquest-open-3d-mannequin", "file": "godot/assets/3d/mannequiny/mannequiny-0.3.0.glb",
+    "options": ["--forward", "-y", "--pose", "idle", "--height", "1.75", "--paint", "material:Azul", "--budgets", "4000,3000,3000"] }
+ ]
+}

@@ -16,3 +16,9 @@ Verifies: AST-04, AST-05, AST-06, AST-09
 Verifies: AST-10
 1. Read CREDITS.md and the sidecar of each converted model.
 2. Pass when each names CARLA Simulator (carla.org), the CC-BY licence as CARLA states it, the CARLA blueprint the model came from, and that the model was converted and reduced by Abdul, Hashim.
+
+### TC-AST-12: Third-party models end to end
+Verifies: AST-09, AST-11, AST-12, AST-14
+1. With git and Blender (or a Python with the bpy module) installed, run `node tools/fbx-to-glb/build-models.mjs`.
+2. Pass when every model ends with "all checks pass", vehicles/models/index.json and the CREDITS.md table are rewritten without other changes, and `git status` shows no change to the committed glb files beyond the build's own hashes.
+3. Open each LOD0 file in a glTF viewer that decodes EXT_meshopt_compression. Pass when the front faces -z, the wheels sit on the ground, no model shows a maker's name, logo, badge or the markings of a real police or emergency service, and LOD1 and LOD2 still read as the same model.

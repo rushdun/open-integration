@@ -2,22 +2,34 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Drive Assets - Copyright (C) 2026 Abdul, Hashim. See LICENSE.
 //
-// Step 2 of the FBX to glTF pipeline: turns the glb written by
-// blender_import.py into levels of detail with reduced textures and mesh
-// compression, plus a <id>.json sidecar.
+// Step 2 of the model pipeline: turns the glb written by blender_import.py
+// into levels of detail with reduced textures and mesh compression, plus a
+// <id>.json sidecar.
 //
 //   node tools/fbx-to-glb/optimize.mjs <id> <in.glb> [options]
 //
 // Options:
 //   --out <dir>            output folder (default vehicles/models)
-//   --budgets a,b,c        triangle budgets for LOD0..LOD2 (default 20000,6000,1500)
-//   --textures a,b,c       largest texture side for LOD0..LOD2 (default 1024,512,256)
+//   --kind <kind>          road-user kind (sedan, suv, pickup, van, truck, bus, police,
+//                          taxi, ambulance, firetruck, motorcycle, cyclist, pedestrian,
+//                          child); sets the class and the default budgets
+//   --budgets a,b,c        triangle budgets for LOD0..LOD2 (default from the kind,
+//                          else 20000,6000,1500)
+//   --textures a,b,c       largest texture side for LOD0..LOD2 (default from the
+//                          kind, else 1024,512,256)
+//   --lod-step <f>         each level has at most this share of the one before (0.5)
 //   --no-webp              keep PNG/JPEG textures (resized) instead of WebP
 //   --no-textures          drop all textures, keeping material colours
 //   --draco                Draco compression instead of meshopt (needs draco3dgltf)
 //   --name <text>          display name (default from the presets)
 //   --blueprint <id>       CARLA blueprint id (default from the presets)
 //   --source <text>        source line, replaces "CARLA <blueprint>, exported by the author"
+//   --license <id>         CC0-1.0, CC-BY-4.0 or CC-BY-3.0 (third-party models)
+//   --license-url <url>    licence text (default: the Creative Commons page)
+//   --author <text>        author as the source page names them
+//   --source-page <url>    the author's own page the model was taken from
+//   --attribution <text>   credit wording the licence or author asks for
+//   --checked <date>       date the licence was checked, YYYY-MM-DD
 //   --deny <regex>         names to remove (default badge|logo|emblem|decal|brand|plate)
 
 import { readFileSync, writeFileSync, mkdirSync, statSync } from 'node:fs';
@@ -25,7 +37,7 @@ import { createHash } from 'node:crypto';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  DEFAULTS, PRESETS, validateId, parseList, planLods, nextRatio, denyPattern, nameWheels,
+  DEFAULTS, PRESETS, KINDS, validateId, parseList, planLods, nextRatio, denyPattern, nameWheels,
   buildSidecar, lodFile, formatTable,
 } from './lib.mjs';
 
@@ -46,7 +58,8 @@ async function deps() {
 }
 
 function parseArgs(argv) {
-  const o = { budgets: DEFAULTS.budgets, textures: DEFAULTS.textures, webp: true, draco: false, out: DEFAULTS.outDir, deny: DEFAULTS.deny };
+  const o = { webp: true, draco: false, out: DEFAULTS.outDir, deny: DEFAULTS.deny, lodStep: DEFAULTS.lodStep };
+  const lic = {};
   const pos = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -64,13 +77,30 @@ function parseArgs(argv) {
     else if (a === '--blueprint') o.blueprint = val();
     else if (a === '--source') o.source = val();
     else if (a === '--deny') o.deny = val();
+    else if (a === '--kind') o.kind = val();
+    else if (a === '--lod-step') o.lodStep = Number(val());
+    else if (a === '--license') lic.id = val();
+    else if (a === '--license-url') lic.url = val();
+    else if (a === '--author') lic.author = val();
+    else if (a === '--source-page') lic.sourcePage = val();
+    else if (a === '--attribution') lic.attribution = val();
+    else if (a === '--checked') lic.checked = val();
     else if (a.startsWith('--')) throw new Error(`unknown option ${a}`);
     else pos.push(a);
   }
-  if (pos.length !== 2) throw new Error('usage: node tools/fbx-to-glb/optimize.mjs <id> <in.glb> [--out dir] [--budgets a,b,c] [--textures a,b,c] [--no-webp] [--no-textures] [--draco] [--name text] [--blueprint id] [--source text] [--deny regex]');
+  if (pos.length !== 2) throw new Error('usage: node tools/fbx-to-glb/optimize.mjs <id> <in.glb> [--kind k] [--out dir] [--budgets a,b,c] [--lod-step f] [--textures a,b,c] [--no-webp] [--no-textures] [--draco] [--name text] [--blueprint id] [--source text] [--license id --author text --source-page url --checked date [--license-url url] [--attribution text]] [--deny regex]');
   o.id = validateId(pos[0]);
   o.input = pos[1];
-  if (!PRESETS[o.id] && !o.name) throw new Error(`"${o.id}" is not one of ${Object.keys(PRESETS).join(', ')}; pass --name and --blueprint or --source`);
+  if (o.kind && !KINDS[o.kind]) throw new Error(`--kind must be one of ${Object.keys(KINDS).join(', ')}`);
+  if (!(o.lodStep > 0 && o.lodStep <= 1)) throw new Error('--lod-step must be above 0 and at most 1');
+  o.budgets ||= o.kind ? KINDS[o.kind].budgets : DEFAULTS.budgets;
+  o.textures ||= o.kind ? KINDS[o.kind].textures : DEFAULTS.textures;
+  if (Object.keys(lic).length) {
+    if (!lic.id) throw new Error('--license is needed with --author, --source-page or --attribution');
+    o.license = lic;
+    if (!o.source) o.source = lic.sourcePage;
+  }
+  if (!PRESETS[o.id] && !o.name && !o.license) throw new Error(`"${o.id}" is not one of ${Object.keys(PRESETS).join(', ')}; pass --name and --blueprint or --source`);
   return o;
 }
 
@@ -155,10 +185,33 @@ function prepare(doc, o, fn, log) {
   }
   wheels.sort((a, b) => a.name.localeCompare(b.name));
 
+  // Vertex colours only carry the paint shading: drop them where they are all
+  // white, and drop texture coordinates from the untextured paint material.
+  let paint = null;
+  for (const mesh of root.listMeshes()) {
+    for (const prim of mesh.listPrimitives()) {
+      const mat = prim.getMaterial();
+      const col = prim.getAttribute('COLOR_0');
+      if (mat && /^paint/.test(mat.getName())) {
+        if (!mat.getBaseColorTexture() && prim.getAttribute('TEXCOORD_0')) prim.setAttribute('TEXCOORD_0', null);
+        paint ||= { material: mat.getName(), colour: mat.getBaseColorFactor().slice(0, 3).map((v) => Math.round(v * 1e4) / 1e4), shade: Boolean(col) };
+        continue;
+      }
+      if (col) {
+        const a = col.getArray();
+        const n = col.getElementSize();
+        let white = true;
+        const norm = col.getNormalized() ? (a instanceof Uint8Array ? 255 : a instanceof Uint16Array ? 65535 : 1) : 1;
+        for (let i = 0; i < a.length && white; i++) if (i % n < 3 && a[i] / norm < 0.995) white = false;
+        if (white) prim.setAttribute('COLOR_0', null);
+      }
+    }
+  }
+
   const top = doc.createNode(o.id);
   for (const child of scene.listChildren()) top.addChild(child);
   scene.addChild(top);
-  return { wheels, removed };
+  return { wheels, removed, paint };
 }
 
 async function main() {
@@ -183,7 +236,7 @@ async function main() {
 
   const doc = await io.read(o.input);
   doc.setLogger(new core.Logger(core.Logger.Verbosity.WARN));
-  const { wheels } = prepare(doc, o, fn, log);
+  const { wheels, paint } = prepare(doc, o, fn, log);
   if (o.textures0) {
     const n = doc.getRoot().listTextures().length;
     for (const t of doc.getRoot().listTextures()) t.dispose();
@@ -194,7 +247,7 @@ async function main() {
   const source = countTriangles(doc);
   log(`source: ${source} triangles, ${wheels.length} wheels${wheels.length ? ` (${wheels.map((w) => w.name).join(', ')})` : ''}`);
 
-  const plan = planLods(source, o.budgets, o.textures);
+  const plan = planLods(source, o.budgets, o.textures, o.lodStep);
   const results = [];
   let bounds = null;
   mkdirSync(resolve(o.out, o.id), { recursive: true });
@@ -247,7 +300,7 @@ async function main() {
       await lodDoc.transform(fn.meshopt({ encoder: mo.MeshoptEncoder, level: 'medium' }));
       compression = 'EXT_meshopt_compression';
     }
-    lodDoc.getRoot().getAsset().generator = 'Drive Assets fbx-to-glb';
+    lodDoc.getRoot().getAsset().generator = 'Drive Assets model pipeline';
     const file = lodFile(o.out, o.id, step.lod);
     const bytes = await io.writeBinary(lodDoc);
     writeFileSync(file, bytes);
@@ -263,7 +316,9 @@ async function main() {
     });
   }
 
-  const sidecar = buildSidecar({ id: o.id, name: o.name, blueprint: o.blueprint, source: o.source, bounds, wheels, lods: results });
+  const sidecar = buildSidecar({
+    id: o.id, name: o.name, kind: o.kind, blueprint: o.blueprint, source: o.source, license: o.license, bounds, wheels, lods: results, paint,
+  });
   const sidecarFile = resolve(o.out, o.id, `${o.id}.json`);
   writeFileSync(sidecarFile, `${JSON.stringify(sidecar, null, 1)}\n`);
   const d = sidecar.dimensions;

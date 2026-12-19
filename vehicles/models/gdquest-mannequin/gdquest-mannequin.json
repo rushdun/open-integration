@@ -1,0 +1,67 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "gdquest-mannequin",
+ "name": "Pedestrian",
+ "kind": "pedestrian",
+ "class": "pedestrian",
+ "source": "https://github.com/GDQuest/godot-3d-mannequin",
+ "license": "CC-BY-4.0",
+ "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+ "author": "Luciano Muñoz for GDQuest and contributors",
+ "sourcePage": "https://github.com/GDQuest/godot-3d-mannequin",
+ "licenseChecked": "2026-12-19",
+ "creditRequired": true,
+ "attribution": "Open 3D Mannequin by Luciano Muñoz, GDQuest and contributors (https://www.gdquest.com/), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); posed, scaled and reduced by Abdul, Hashim.",
+ "paint": {
+  "material": "paint",
+  "colour": [
+   0.0349,
+   0.2353,
+   0.5152
+  ],
+  "shade": true
+ },
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 0.415,
+  "width": 0.615,
+  "height": 1.748
+ },
+ "wheels": [],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "gdquest-mannequin.lod0.glb",
+   "triangles": 3997,
+   "budget": 4000,
+   "bytes": 62796,
+   "sha256": "4800a2f1cb6441b0a56d5edcbf015656ce1bc14e28f78c5fd9910b6180043be5",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 1,
+   "file": "gdquest-mannequin.lod1.glb",
+   "triangles": 2774,
+   "budget": 3000,
+   "bytes": 51868,
+   "sha256": "28e29b286d3b2620eab659bc0e84b233a423281d56b017292ad15398c27bba4c",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "gdquest-mannequin.lod2.glb",
+   "triangles": 2766,
+   "budget": 3000,
+   "bytes": 51688,
+   "sha256": "8e54f78a3e48df029fb410538564aff1c34de6899e1aee40965c54d689591041",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  }
+ ]
+}

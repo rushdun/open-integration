@@ -1,0 +1,108 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "kenney-pickup",
+ "name": "Pickup",
+ "kind": "pickup",
+ "class": "vehicle",
+ "source": "https://store.godotengine.org/asset/kenney/starter-kit-racing/",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Kenney",
+ "sourcePage": "https://store.godotengine.org/asset/kenney/starter-kit-racing/",
+ "licenseChecked": "2026-12-19",
+ "creditRequired": false,
+ "attribution": "Starter Kit Racing models by Kenney (www.kenney.nl), CC0 1.0; credit is optional.",
+ "paint": {
+  "material": "paint",
+  "colour": [
+   1,
+   0.2082,
+   0.0972
+  ],
+  "shade": true
+ },
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 5,
+  "width": 2,
+  "height": 1.8,
+  "wheelbase": 2.704,
+  "trackFront": 1.467,
+  "trackRear": 1.467,
+  "wheelRadius": 0.415
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.733,
+    0.415,
+    -1.352
+   ],
+   "radius": 0.415
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.733,
+    0.415,
+    -1.352
+   ],
+   "radius": 0.415
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.733,
+    0.415,
+    1.352
+   ],
+   "radius": 0.415
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.733,
+    0.415,
+    1.352
+   ],
+   "radius": 0.415
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "kenney-pickup.lod0.glb",
+   "triangles": 946,
+   "budget": 8000,
+   "bytes": 31672,
+   "sha256": "b3b2cb1abc4c5214dcd325962ded3ac27c9e587ed474f043928b41cbfa9977fb",
+   "textureSize": 512,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "kenney-pickup.lod1.glb",
+   "triangles": 944,
+   "budget": 3000,
+   "bytes": 30684,
+   "sha256": "6ee95a1bbc5f5d725dc9cf27955563049e0eae7047611f43aa2fa44bda73f99b",
+   "textureSize": 256,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "kenney-pickup.lod2.glb",
+   "triangles": 944,
+   "budget": 1500,
+   "bytes": 30264,
+   "sha256": "0b427f4be0b6951466e1ad87398db39e2fe6bdfd5505d1f36b035ec776939a74",
+   "textureSize": 128,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  }
+ ]
+}

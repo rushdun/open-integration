@@ -2,14 +2,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Drive Assets - Copyright (C) 2026 Abdul, Hashim. See LICENSE.
 //
-// One command for the whole FBX to glTF pipeline (any platform):
+// One command for the whole model pipeline (any platform):
 //
-//   node tools/fbx-to-glb/convert.mjs <id> <file.fbx> [options]
+//   node tools/fbx-to-glb/convert.mjs <id> <file.fbx|.glb|.gltf|.obj> [options]
 //
 // Runs blender_import.py in headless Blender, then optimize.mjs, then
-// check.mjs. Blender options: --scale, --forward, --wheel, --no-join.
-// Optimiser options: --out, --budgets, --textures, --no-webp, --no-textures, --draco,
-// --name, --blueprint, --source. --deny goes to both. --keep-raw <file>
+// check.mjs. Blender options: --scale, --forward, --wheel, --no-join, --pose,
+// --fit, --length, --height, --paint. Optimiser options: --out, --kind,
+// --budgets, --textures, --lod-step, --no-webp, --no-textures, --draco, --name,
+// --blueprint, --source, --license, --license-url, --author, --source-page,
+// --attribution, --checked. --deny goes to both. --keep-raw <file>
 // keeps the intermediate glb. Set BLENDER to the Blender executable, or
 // BLENDER_PYTHON to a Python with the bpy module.
 
@@ -21,9 +23,10 @@ import { fileURLToPath } from 'node:url';
 import { DEFAULTS, NO_BLENDER, blenderCandidates, validateId } from './lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const BLENDER_OPTS = new Set(['--scale', '--forward', '--wheel']);
+const BLENDER_OPTS = new Set(['--scale', '--forward', '--wheel', '--pose', '--fit', '--length', '--height', '--paint']);
 const BLENDER_FLAGS = new Set(['--no-join']);
-const OPT_OPTS = new Set(['--out', '--budgets', '--textures', '--name', '--blueprint', '--source']);
+const OPT_OPTS = new Set(['--out', '--kind', '--budgets', '--textures', '--lod-step', '--name', '--blueprint', '--source',
+  '--license', '--license-url', '--author', '--source-page', '--attribution', '--checked']);
 const OPT_FLAGS = new Set(['--no-webp', '--no-textures', '--draco']);
 
 function isFile(p) {
@@ -67,10 +70,10 @@ function main() {
     else if (a.startsWith('--')) throw new Error(`unknown option ${a}`);
     else pos.push(a);
   }
-  if (pos.length !== 2) throw new Error('usage: node tools/fbx-to-glb/convert.mjs <id> <file.fbx> [options]');
-  const [id, fbx] = pos;
+  if (pos.length !== 2) throw new Error('usage: node tools/fbx-to-glb/convert.mjs <id> <file.fbx|.glb|.gltf|.obj> [options]');
+  const [id, input] = pos;
   validateId(id);
-  if (!isFile(fbx)) throw new Error(`${fbx} not found`);
+  if (!isFile(input)) throw new Error(`${input} not found`);
 
   const found = findBlender();
   if (!found) throw new Error(NO_BLENDER);
@@ -79,11 +82,11 @@ function main() {
     run(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['ci', '--no-audit', '--no-fund', '--prefix', here], 'npm ci');
   }
 
-  const work = mkdtempSync(join(tmpdir(), 'fbx-to-glb-'));
+  const work = mkdtempSync(join(tmpdir(), 'model-pipeline-'));
   try {
     const raw = join(work, `${id}.raw.glb`);
     const script = join(here, 'blender_import.py');
-    const tail = ['--', resolve(fbx), raw, '--deny', deny, '--report', join(work, 'report.json'), ...bl];
+    const tail = ['--', resolve(input), raw, '--deny', deny, '--report', join(work, 'report.json'), ...bl];
     if (found.python) run(found.python, [script, ...tail], 'Blender step');
     else run(found.blender, ['-b', '--factory-startup', '-noaudio', '--python-exit-code', '1', '-P', script, ...tail], 'Blender step');
     if (keepRaw) copyFileSync(raw, keepRaw);

@@ -1,0 +1,461 @@
+{
+ "format": "drive-vehicle-models",
+ "version": 1,
+ "models": [
+  {
+   "id": "gdquest-mannequin",
+   "name": "Pedestrian",
+   "kind": "pedestrian",
+   "class": "pedestrian",
+   "files": [
+    "gdquest-mannequin/gdquest-mannequin.lod0.glb",
+    "gdquest-mannequin/gdquest-mannequin.lod1.glb",
+    "gdquest-mannequin/gdquest-mannequin.lod2.glb"
+   ],
+   "triangles": [
+    3997,
+    2774,
+    2766
+   ],
+   "bytes": [
+    62796,
+    51868,
+    51688
+   ],
+   "sidecar": "gdquest-mannequin/gdquest-mannequin.json",
+   "dimensions": {
+    "length": 0.415,
+    "width": 0.615,
+    "height": 1.748
+   },
+   "wheels": [],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     0.0349,
+     0.2353,
+     0.5152
+    ],
+    "shade": true
+   },
+   "license": "CC-BY-4.0",
+   "author": "Luciano Muñoz for GDQuest and contributors",
+   "sourcePage": "https://github.com/GDQuest/godot-3d-mannequin",
+   "creditRequired": true,
+   "attribution": "Open 3D Mannequin by Luciano Muñoz, GDQuest and contributors (https://www.gdquest.com/), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); posed, scaled and reduced by Abdul, Hashim."
+  },
+  {
+   "id": "kaykit-hatchback",
+   "name": "Hatchback",
+   "kind": "sedan",
+   "class": "vehicle",
+   "files": [
+    "kaykit-hatchback/kaykit-hatchback.lod0.glb",
+    "kaykit-hatchback/kaykit-hatchback.lod1.glb",
+    "kaykit-hatchback/kaykit-hatchback.lod2.glb"
+   ],
+   "triangles": [
+    1194,
+    1119,
+    1119
+   ],
+   "bytes": [
+    29480,
+    27088,
+    25920
+   ],
+   "sidecar": "kaykit-hatchback/kaykit-hatchback.json",
+   "dimensions": {
+    "length": 4.1,
+    "width": 1.8,
+    "height": 1.5,
+    "wheelbase": 2.551,
+    "trackFront": 1.512,
+    "trackRear": 1.512,
+    "wheelRadius": 0.294
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.294
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.294
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.294
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.294
+    }
+   ],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     1,
+     0.0508,
+     0.0633
+    ],
+    "shade": true
+   },
+   "license": "CC0-1.0",
+   "author": "Kay Lousberg",
+   "sourcePage": "https://kaylousberg.itch.io/city-builder-bits",
+   "creditRequired": false,
+   "attribution": "KayKit City Builder Bits by Kay Lousberg (www.kaylousberg.com), CC0 1.0; credit is optional."
+  },
+  {
+   "id": "kaykit-police",
+   "name": "Police car",
+   "kind": "police",
+   "class": "vehicle",
+   "files": [
+    "kaykit-police/kaykit-police.lod0.glb",
+    "kaykit-police/kaykit-police.lod1.glb",
+    "kaykit-police/kaykit-police.lod2.glb"
+   ],
+   "triangles": [
+    1316,
+    1168,
+    1168
+   ],
+   "bytes": [
+    30804,
+    27732,
+    26564
+   ],
+   "sidecar": "kaykit-police/kaykit-police.json",
+   "dimensions": {
+    "length": 4.6,
+    "width": 1.85,
+    "height": 1.6,
+    "wheelbase": 2.46,
+    "trackFront": 1.554,
+    "trackRear": 1.554,
+    "wheelRadius": 0.28
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.28
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.28
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.28
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.28
+    }
+   ],
+   "license": "CC0-1.0",
+   "author": "Kay Lousberg",
+   "sourcePage": "https://kaylousberg.itch.io/city-builder-bits",
+   "creditRequired": false,
+   "attribution": "KayKit City Builder Bits by Kay Lousberg (www.kaylousberg.com), CC0 1.0; credit is optional."
+  },
+  {
+   "id": "kaykit-sedan",
+   "name": "Sedan",
+   "kind": "sedan",
+   "class": "vehicle",
+   "files": [
+    "kaykit-sedan/kaykit-sedan.lod0.glb",
+    "kaykit-sedan/kaykit-sedan.lod1.glb",
+    "kaykit-sedan/kaykit-sedan.lod2.glb"
+   ],
+   "triangles": [
+    1222,
+    1127,
+    1127
+   ],
+   "bytes": [
+    30048,
+    27408,
+    26240
+   ],
+   "sidecar": "kaykit-sedan/kaykit-sedan.json",
+   "dimensions": {
+    "length": 4.6,
+    "width": 1.85,
+    "height": 1.45,
+    "wheelbase": 2.46,
+    "trackFront": 1.554,
+    "trackRear": 1.554,
+    "wheelRadius": 0.284
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.284
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.284
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.284
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.284
+    }
+   ],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     0.118,
+     0.2364,
+     0.3576
+    ],
+    "shade": true
+   },
+   "license": "CC0-1.0",
+   "author": "Kay Lousberg",
+   "sourcePage": "https://kaylousberg.itch.io/city-builder-bits",
+   "creditRequired": false,
+   "attribution": "KayKit City Builder Bits by Kay Lousberg (www.kaylousberg.com), CC0 1.0; credit is optional."
+  },
+  {
+   "id": "kaykit-taxi",
+   "name": "Taxi",
+   "kind": "taxi",
+   "class": "vehicle",
+   "files": [
+    "kaykit-taxi/kaykit-taxi.lod0.glb",
+    "kaykit-taxi/kaykit-taxi.lod1.glb",
+    "kaykit-taxi/kaykit-taxi.lod2.glb"
+   ],
+   "triangles": [
+    1256,
+    1128,
+    1128
+   ],
+   "bytes": [
+    29320,
+    26468,
+    25300
+   ],
+   "sidecar": "kaykit-taxi/kaykit-taxi.json",
+   "dimensions": {
+    "length": 4.6,
+    "width": 1.85,
+    "height": 1.65,
+    "wheelbase": 2.46,
+    "trackFront": 1.554,
+    "trackRear": 1.554,
+    "wheelRadius": 0.275
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.275
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.275
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.275
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.275
+    }
+   ],
+   "license": "CC0-1.0",
+   "author": "Kay Lousberg",
+   "sourcePage": "https://kaylousberg.itch.io/city-builder-bits",
+   "creditRequired": false,
+   "attribution": "KayKit City Builder Bits by Kay Lousberg (www.kaylousberg.com), CC0 1.0; credit is optional."
+  },
+  {
+   "id": "kaykit-wagon",
+   "name": "Station wagon",
+   "kind": "suv",
+   "class": "vehicle",
+   "files": [
+    "kaykit-wagon/kaykit-wagon.lod0.glb",
+    "kaykit-wagon/kaykit-wagon.lod1.glb",
+    "kaykit-wagon/kaykit-wagon.lod2.glb"
+   ],
+   "triangles": [
+    1234,
+    1148,
+    1148
+   ],
+   "bytes": [
+    30372,
+    27836,
+    26668
+   ],
+   "sidecar": "kaykit-wagon/kaykit-wagon.json",
+   "dimensions": {
+    "length": 4.8,
+    "width": 1.9,
+    "height": 1.65,
+    "wheelbase": 2.567,
+    "trackFront": 1.596,
+    "trackRear": 1.596,
+    "wheelRadius": 0.323
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.323
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.323
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.323
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.323
+    }
+   ],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     0,
+     0.4041,
+     0.1404
+    ],
+    "shade": true
+   },
+   "license": "CC0-1.0",
+   "author": "Kay Lousberg",
+   "sourcePage": "https://kaylousberg.itch.io/city-builder-bits",
+   "creditRequired": false,
+   "attribution": "KayKit City Builder Bits by Kay Lousberg (www.kaylousberg.com), CC0 1.0; credit is optional."
+  },
+  {
+   "id": "kenney-motorcycle",
+   "name": "Motorcycle",
+   "kind": "motorcycle",
+   "class": "vehicle",
+   "files": [
+    "kenney-motorcycle/kenney-motorcycle.lod0.glb",
+    "kenney-motorcycle/kenney-motorcycle.lod1.glb",
+    "kenney-motorcycle/kenney-motorcycle.lod2.glb"
+   ],
+   "triangles": [
+    960,
+    914,
+    794
+   ],
+   "bytes": [
+    22628,
+    21708,
+    20084
+   ],
+   "sidecar": "kenney-motorcycle/kenney-motorcycle.json",
+   "dimensions": {
+    "length": 2.15,
+    "width": 0.962,
+    "height": 1.118,
+    "wheelbase": 1.337,
+    "wheelRadius": 0.265
+   },
+   "wheels": [
+    {
+     "node": "wheel_fr",
+     "radius": 0.265
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.265
+    }
+   ],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     0.0438,
+     0.3312,
+     0.169
+    ],
+    "shade": true
+   },
+   "license": "CC0-1.0",
+   "author": "Kenney",
+   "sourcePage": "https://store.godotengine.org/asset/kenney/starter-kit-racing/",
+   "creditRequired": false,
+   "attribution": "Starter Kit Racing models by Kenney (www.kenney.nl), CC0 1.0; credit is optional."
+  },
+  {
+   "id": "kenney-pickup",
+   "name": "Pickup",
+   "kind": "pickup",
+   "class": "vehicle",
+   "files": [
+    "kenney-pickup/kenney-pickup.lod0.glb",
+    "kenney-pickup/kenney-pickup.lod1.glb",
+    "kenney-pickup/kenney-pickup.lod2.glb"
+   ],
+   "triangles": [
+    946,
+    944,
+    944
+   ],
+   "bytes": [
+    31672,
+    30684,
+    30264
+   ],
+   "sidecar": "kenney-pickup/kenney-pickup.json",
+   "dimensions": {
+    "length": 5,
+    "width": 2,
+    "height": 1.8,
+    "wheelbase": 2.704,
+    "trackFront": 1.467,
+    "trackRear": 1.467,
+    "wheelRadius": 0.415
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.415
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.415
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.415
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.415
+    }
+   ],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     1,
+     0.2082,
+     0.0972
+    ],
+    "shade": true
+   },
+   "license": "CC0-1.0",
+   "author": "Kenney",
+   "sourcePage": "https://store.godotengine.org/asset/kenney/starter-kit-racing/",
+   "creditRequired": false,
+   "attribution": "Starter Kit Racing models by Kenney (www.kenney.nl), CC0 1.0; credit is optional."
+  }
+ ]
+}

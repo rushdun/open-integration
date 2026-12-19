@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Drive Assets - Copyright (C) 2026 Abdul, Hashim. See LICENSE.
 //
-// Pure helpers for the FBX to glTF pipeline: options, level-of-detail
-// planning, wheel naming, name filters, the sidecar and the summary table.
+// Pure helpers for the model pipeline (FBX, glTF, GLB or OBJ in; glb levels
+// of detail out): options, level-of-detail planning, wheel naming, name
+// filters, licences, the sidecar, the manifest and the summary table.
 // No dependencies, so the tests run without installing anything.
 
 import { join } from 'node:path';
@@ -13,7 +14,41 @@ export const DEFAULTS = Object.freeze({
   deny: 'badge|logo|emblem|decal|brand|plate',
   wheel: '^(?!.*steer).*(?<![a-z])(wheel|tire|tyre|rim)',
   outDir: 'vehicles/models',
+  lodStep: 0.5,
 });
+
+// Road-user kinds a model can stand for, the class it is labelled with in
+// segmentation and lidar, and per-level triangle and texture budgets sized
+// for phones.
+const CAR = { class: 'vehicle', budgets: [8000, 3000, 1500], textures: [512, 256, 128] };
+const BIG = { class: 'vehicle', budgets: [12000, 4000, 2000], textures: [512, 256, 128] };
+const SMALL = { class: 'vehicle', budgets: [4000, 1500, 800], textures: [256, 128, 64] };
+const PERSON = { class: 'pedestrian', budgets: [4000, 1500, 800], textures: [256, 128, 64] };
+export const KINDS = Object.freeze({
+  sedan: CAR, suv: CAR, pickup: CAR, van: CAR, police: CAR, taxi: CAR, ambulance: CAR,
+  truck: BIG, bus: BIG, firetruck: BIG,
+  motorcycle: SMALL, cyclist: SMALL,
+  pedestrian: PERSON, child: PERSON,
+});
+export const isPersonKind = (kind) => kind === 'pedestrian' || kind === 'child';
+
+// Licences a model may carry here: the files are redistributed in a public
+// repository and reduced, converted and rendered by other software, so the
+// licence must allow redistribution and changes without share-alike terms.
+export const LICENSES = Object.freeze({
+  'CC0-1.0': { url: 'https://creativecommons.org/publicdomain/zero/1.0/', credit: false },
+  'CC-BY-4.0': { url: 'https://creativecommons.org/licenses/by/4.0/', credit: true },
+  'CC-BY-3.0': { url: 'https://creativecommons.org/licenses/by/3.0/', credit: true },
+  'CC-BY': { url: 'https://github.com/carla-simulator/carla#licenses', credit: true },
+});
+
+/** Why a licence id cannot be used here, or null when it can. */
+export function licenseProblem(id) {
+  if (typeof id !== 'string' || !id) return 'no licence';
+  if (/(^|-)(NC|ND|SA)(-|$)/i.test(id)) return `${id} has a non-commercial, no-derivatives or share-alike term`;
+  if (!LICENSES[id]) return `${id} is not one of ${Object.keys(LICENSES).join(', ')}`;
+  return null;
+}
 
 // Intended inputs. Display names are generic; the blueprint id is the source.
 export const PRESETS = Object.freeze({
@@ -47,19 +82,22 @@ export function parseList(text, count, label) {
 
 // One entry per level of detail: its triangle budget, the starting
 // simplification ratio from the source count, and the texture size.
-export function planLods(sourceTriangles, budgets = DEFAULTS.budgets, textures = DEFAULTS.textures) {
+// Each level aims at most lodStep times the triangles of the one before
+// (its target), so a model already under the budgets still gets lighter
+// levels where simplifying keeps its shape; the budget is the hard limit.
+export function planLods(sourceTriangles, budgets = DEFAULTS.budgets, textures = DEFAULTS.textures, lodStep = DEFAULTS.lodStep) {
   if (!(sourceTriangles > 0)) throw new Error('the model has no triangles');
   if (budgets.length !== textures.length) throw new Error('budgets and texture sizes need the same count');
   for (let i = 1; i < budgets.length; i++) {
     if (budgets[i] > budgets[i - 1]) throw new Error(`LOD${i} budget ${budgets[i]} is above LOD${i - 1} budget ${budgets[i - 1]}`);
     if (textures[i] > textures[i - 1]) throw new Error(`LOD${i} texture size ${textures[i]} is above LOD${i - 1} size ${textures[i - 1]}`);
   }
-  return budgets.map((budget, lod) => ({
-    lod,
-    budget,
-    ratio: Math.min(1, budget / sourceTriangles),
-    texture: textures[lod],
-  }));
+  let prev = sourceTriangles;
+  return budgets.map((budget, lod) => {
+    const target = Math.min(budget, lod === 0 ? sourceTriangles : Math.max(12, Math.floor(prev * lodStep)));
+    prev = target;
+    return { lod, budget, target, ratio: Math.min(1, target / sourceTriangles), texture: textures[lod] };
+  });
 }
 
 // Next ratio to try when a simplification pass landed over budget.
@@ -142,14 +180,29 @@ export function attribution(name, blueprint) {
   return `${name} model from CARLA Simulator (carla.org, CARLA blueprint ${blueprint}), licensed CC-BY; converted and reduced by ${AUTHOR}.`;
 }
 
-// The <id>.json sidecar written next to the levels of detail.
-export function buildSidecar({ id, name, blueprint, source, bounds, wheels = [], lods }) {
+// The credit line for a model from a third-party author.
+export function creditLine({ name, author, license, sourcePage }) {
+  if (!LICENSES[license]?.credit) return `${name} by ${author} (${sourcePage}), ${license}; no credit required. Converted and reduced by ${AUTHOR}.`;
+  return `${name} by ${author} (${sourcePage}), licensed ${license} (${LICENSES[license].url}); converted and reduced by ${AUTHOR}.`;
+}
+
+// The <id>.json sidecar written next to the levels of detail. Without a
+// licence object the source is a CARLA blueprint (CC-BY, see LICENSE).
+// licence: { id, url, author, sourcePage, attribution, checked }.
+export function buildSidecar({ id, name, kind, blueprint, source, license, bounds, wheels = [], lods, paint = null }) {
   validateId(id);
   const preset = PRESETS[id] || {};
   const label = name || preset.name;
   const bp = blueprint || preset.blueprint;
   if (!label) throw new Error(`no display name for "${id}"; pass --name`);
-  if (!bp && !source) throw new Error(`no source for "${id}"; pass --blueprint or --source`);
+  if (!bp && !source && !license?.sourcePage) throw new Error(`no source for "${id}"; pass --blueprint or --source`);
+  if (kind !== undefined && !KINDS[kind]) throw new Error(`kind "${kind}" is not one of ${Object.keys(KINDS).join(', ')}`);
+  if (license) {
+    const lp = licenseProblem(license.id);
+    if (lp) throw new Error(lp);
+    for (const k of ['author', 'sourcePage', 'checked']) if (!license[k]) throw new Error(`licence ${k} is missing for "${id}"`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(license.checked)) throw new Error('licence checked date must be YYYY-MM-DD');
+  }
   const [min, max] = bounds;
   const dims = {
     length: r3(max[2] - min[2]),
@@ -157,16 +210,31 @@ export function buildSidecar({ id, name, blueprint, source, bounds, wheels = [],
     height: r3(max[1] - min[1]),
     ...axleGeometry(wheels),
   };
+  const lic = license
+    ? {
+      license: license.id,
+      licenseUrl: license.url || LICENSES[license.id].url,
+      author: license.author,
+      sourcePage: license.sourcePage,
+      licenseChecked: license.checked,
+      creditRequired: LICENSES[license.id].credit,
+      attribution: license.attribution || creditLine({ name: label, author: license.author, license: license.id, sourcePage: license.sourcePage }),
+    }
+    : {
+      license: LICENSE.id,
+      licenseNote: LICENSE.note,
+      licenseStatement: LICENSE.statement,
+      attribution: attribution(label, bp || 'unknown'),
+    };
   return {
     format: 'drive-vehicle-model',
     version: 1,
     id,
     name: label,
-    source: source || `CARLA ${bp}, exported by the author`,
-    license: LICENSE.id,
-    licenseNote: LICENSE.note,
-    licenseStatement: LICENSE.statement,
-    attribution: attribution(label, bp || 'unknown'),
+    ...(kind ? { kind, class: KINDS[kind].class } : {}),
+    source: source || license?.sourcePage || `CARLA ${bp}, exported by the author`,
+    ...lic,
+    ...(paint ? { paint } : {}),
     frame: 'metres; origin on the ground under the middle of the axles; x right, y up, forward is -z',
     dimensions: dims,
     wheels: wheels.map((w) => ({ node: w.name, centre: w.centre.map(r3), radius: r3(w.radius) })),
@@ -241,13 +309,23 @@ export function checkModel(sidecar, lods, { deny = DEFAULTS.deny, groundToleranc
   const p = [];
   if (sidecar.format !== 'drive-vehicle-model' || sidecar.version !== 1) p.push('sidecar format is not drive-vehicle-model version 1');
   for (const k of ['id', 'name', 'source', 'license', 'attribution']) if (!sidecar[k]) p.push(`sidecar has no ${k}`);
-  if (sidecar.license && !/^CC-BY/.test(sidecar.license)) p.push(`licence ${sidecar.license} is not CC-BY`);
+  const lp = sidecar.license ? licenseProblem(sidecar.license) : null;
+  if (lp) p.push(`licence: ${lp}`);
+  if (sidecar.license && sidecar.license !== 'CC-BY') {
+    for (const k of ['author', 'sourcePage', 'licenseUrl', 'licenseChecked']) if (!sidecar[k]) p.push(`sidecar has no ${k}`);
+  }
+  if (sidecar.kind !== undefined && !KINDS[sidecar.kind]) p.push(`kind ${sidecar.kind} is not known`);
   const dn = deniedNames([sidecar.name], deny);
   if (dn.length) p.push(`display name matches the name filter: ${dn.join(', ')}`);
   const d = sidecar.dimensions || {};
-  if (!(d.length >= 1 && d.length <= 30)) p.push(`length ${d.length} m is outside 1..30 m (units?)`);
-  if (!(d.height >= 0.5 && d.height <= 8)) p.push(`height ${d.height} m is outside 0.5..8 m (units?)`);
-  if (d.width > d.length) p.push(`width ${d.width} m is above length ${d.length} m (forward axis?)`);
+  if (isPersonKind(sidecar.kind)) {
+    if (!(d.height >= 0.8 && d.height <= 2.2)) p.push(`height ${d.height} m is outside 0.8..2.2 m for a person (units?)`);
+    if (!(d.length > 0.1 && d.length <= 1.5)) p.push(`length ${d.length} m is outside 0.1..1.5 m for a person (units?)`);
+  } else {
+    if (!(d.length >= 1 && d.length <= 30)) p.push(`length ${d.length} m is outside 1..30 m (units?)`);
+    if (!(d.height >= 0.5 && d.height <= 8)) p.push(`height ${d.height} m is outside 0.5..8 m (units?)`);
+    if (d.width > d.length) p.push(`width ${d.width} m is above length ${d.length} m (forward axis?)`);
+  }
   const wheelNames = (sidecar.wheels || []).map((w) => w.node);
   for (const n of wheelNames) if (!WHEEL_NAME.test(n)) p.push(`wheel name ${n} does not follow wheel_<axle><side>`);
   if (wheelNames.length && sidecar.wheels.length >= 4) {
@@ -284,4 +362,31 @@ export function checkModel(sidecar, lods, { deny = DEFAULTS.deny, groundToleranc
     for (const [w, h] of l.textureSizes || []) if (w > s.textureSize || h > s.textureSize) p.push(`${tag}: texture ${w}x${h} is above ${s.textureSize}`);
   });
   return p;
+}
+
+// The manifest apps load: vehicles/models/index.json, one entry per model
+// with its kind, class, level files, size, wheels, paint and credit.
+export function buildManifest(sidecars) {
+  const models = [...sidecars].sort((a, b) => a.id.localeCompare(b.id)).map((s) => {
+    if (!s.kind) throw new Error(`${s.id}: the sidecar has no kind`);
+    return {
+      id: s.id,
+      name: s.name,
+      kind: s.kind,
+      class: s.class || KINDS[s.kind].class,
+      files: s.lods.map((l) => `${s.id}/${l.file}`),
+      triangles: s.lods.map((l) => l.triangles),
+      bytes: s.lods.map((l) => l.bytes),
+      sidecar: `${s.id}/${s.id}.json`,
+      dimensions: s.dimensions,
+      wheels: s.wheels.map((w) => ({ node: w.node, radius: w.radius })),
+      ...(s.paint ? { paint: s.paint } : {}),
+      license: s.license,
+      author: s.author || null,
+      sourcePage: s.sourcePage || null,
+      creditRequired: s.creditRequired !== false,
+      attribution: s.attribution,
+    };
+  });
+  return { format: 'drive-vehicle-models', version: 1, models };
 }

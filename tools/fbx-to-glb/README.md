@@ -1,8 +1,11 @@
-# FBX to glTF for vehicles
+# Vehicle and people models to glTF
 
-Turns a vehicle FBX into compressed, low-poly glTF models with three levels of detail for Drive World's browser apps.
+Turns a vehicle or person model (FBX, glTF, GLB or OBJ) into compressed, low-poly glTF models with three levels of detail for Drive World's browser apps. The folder keeps its first name, `fbx-to-glb`, though it now reads all four formats.
 
-The intended inputs are the three CARLA vehicles that are CARLA's own designs:
+Two kinds of input are documented here:
+
+- **Third-party models** from free packs, listed in `vehicles/models/sources.json` and built with one command; see [Third-party models](#third-party-models).
+- **CARLA vehicles** exported from CARLA's Unreal project as FBX, as an example of a model from a simulator; see [Exporting a CARLA vehicle as FBX](#exporting-a-carla-vehicle-as-fbx). The three CARLA vehicles that are CARLA's own designs have presets:
 
 | Model id | Display name | CARLA blueprint |
 |---|---|---|
@@ -10,22 +13,26 @@ The intended inputs are the three CARLA vehicles that are CARLA's own designs:
 | `fire-truck` | Fire truck | `vehicle.firetruck.actors` |
 | `mining-truck` | Mining truck | `vehicle.miningtruck.miningtruck` |
 
-Other FBX vehicles work too with `--name` and `--blueprint` or `--source`. Output never carries brand names, logos or badges: see [Before exporting](#before-exporting-badges-text-and-liveries).
+Other models work too with `--name` and `--kind`, and either `--license` with its details or, for CARLA, `--blueprint`. Output never carries brand names, logos or badges: see [Before exporting](#before-exporting-badges-text-and-liveries).
 
 ## What it does
 
 1. **Blender step** (`blender_import.py`, headless Blender)
-   - imports the FBX; Unreal exports are in centimetres and are converted to metres;
+   - imports the FBX, glTF, GLB or OBJ file; Unreal exports are in centimetres and are converted to metres; objects an importer keeps out of the scene (bone shapes) are dropped;
+   - for a skinned model with `--pose`, bakes one frame of one animation (a person standing, for example) instead of the rest pose;
+   - with `--paint`, moves the body colour to a material named `paint`: either named materials, or, for a texture atlas, the faces painted in one colour (the largest saturated colour, or one given), keeping their light-to-dark shading in a vertex colour, so an app can give each copy its own colour;
    - removes cameras, lights, empties, collision meshes (`UCX_`, `UBX_`, `USP_`, `UCP_`) and level-of-detail copies (`*_LOD1`, `*_LOD2`, ...), keeping LOD0;
    - removes objects, meshes and material faces whose names match the name filter (default `badge|logo|emblem|decal|brand|plate`, case-insensitive) and lists each removal;
    - for a skeletal mesh, drops the skeleton (rest pose) and splits the parts bound to wheel bones (`Wheel_Front_Left`, ...) into their own objects;
    - keeps each wheel as one object with its origin at the wheel centre (tyre and rim parts are joined by position), and joins everything else into one `body` object with one primitive per material;
    - turns the model so the front faces -z, and puts the origin on the ground under the middle of the axles;
+   - with `--fit L,W,H`, scales to that length, width and height (the body per axis; wheels keep their round shape and move with the body), or with `--length` or `--height`, scales evenly;
    - writes a glb with textures.
 2. **Optimiser** (`optimize.mjs`, Node with glTF Transform and meshoptimizer)
    - names wheels by position: `wheel_fl`, `wheel_fr`, `wheel_rl`, `wheel_rr` (`wheel_m1l` ... for middle axles, `wheel_rl2` ... for twin tyres);
    - dedup, prune, resample, weld;
-   - simplifies to each level's triangle budget (meshoptimizer; when UV or normal seams stop it above budget it retries allowing collapses across seams, then a topology-free pass, and records which pass was used);
+   - drops vertex colours that are all white and texture coordinates the paint material does not use;
+   - simplifies each level towards half the triangles of the one before, as far as the shape allows, and always to the level's triangle budget (meshoptimizer; when UV or normal seams stop it above budget it retries allowing collapses across seams, then a topology-free pass, and records which pass was used);
    - resizes textures and converts them to WebP (`EXT_texture_webp`), or keeps PNG/JPEG with `--no-webp`;
    - compresses meshes with `EXT_meshopt_compression` (Draco with `--draco`);
    - writes the sidecar `<id>.json`.
@@ -71,8 +78,18 @@ LOD2       1420    1500   26.5     256px
 | Option | Step | Default | Meaning |
 |---|---|---|---|
 | `--out <dir>` | optimiser | `vehicles/models` | output folder; files go to `<dir>/<id>/` |
-| `--budgets a,b,c` | optimiser | `20000,6000,1500` | most triangles for LOD0, LOD1, LOD2 |
-| `--textures a,b,c` | optimiser | `1024,512,256` | largest texture side for LOD0, LOD1, LOD2 |
+| `--kind <kind>` | optimiser | none | road-user kind: `sedan`, `suv`, `pickup`, `van`, `truck`, `bus`, `police`, `taxi`, `ambulance`, `firetruck`, `motorcycle`, `cyclist`, `pedestrian`, `child`; sets the class and the default budgets below |
+| `--budgets a,b,c` | optimiser | by kind, else `20000,6000,1500` | most triangles for LOD0, LOD1, LOD2 |
+| `--textures a,b,c` | optimiser | by kind, else `1024,512,256` | largest texture side for LOD0, LOD1, LOD2 |
+| `--lod-step <f>` | optimiser | `0.5` | each level aims at no more than this share of the triangles of the one before |
+| `--license <id>` | optimiser | CARLA's CC-BY | `CC0-1.0`, `CC-BY-4.0` or `CC-BY-3.0` |
+| `--author`, `--source-page`, `--checked` | optimiser | none | author, the author's own page and the date the licence was checked (YYYY-MM-DD); needed with `--license` |
+| `--license-url`, `--attribution` | optimiser | Creative Commons page; a credit line | licence text address and the credit wording the source asks for |
+| `--pose <action>[@frame]` | Blender | rest pose | bake one frame of an animation of a skinned model |
+| `--fit L,W,H` | Blender | none | scale to this length, width and height in metres; wheels stay round |
+| `--length L`, `--height H` | Blender | none | scale evenly to this length or height |
+| `--paint material:<regex>` | Blender | none | materials that become the `paint` material |
+| `--paint texture:auto\|#rrggbb` | Blender | none | atlas faces in that colour become the `paint` material, shading kept in vertex colours |
 | `--no-webp` | optimiser | off | keep PNG/JPEG textures (still resized) |
 | `--no-textures` | optimiser | off | drop all textures, keeping material colours |
 | `--draco` | optimiser | off | Draco (`KHR_draco_mesh_compression`) instead of meshopt |
@@ -101,15 +118,20 @@ node tools/fbx-to-glb/check.mjs vehicles/models/fire-truck
 | Field | Contents |
 |---|---|
 | `id`, `name` | model id and generic display name |
-| `source` | `CARLA <blueprint id>, exported by the author` |
-| `license`, `licenseNote`, `licenseStatement` | `CC-BY`; CARLA's README states "CC-BY License" for its assets without a version number, so none is given here; link to that statement |
+| `kind`, `class` | road-user kind and the class used for labels (`vehicle` or `pedestrian`) |
+| `source` | the source page, or `CARLA <blueprint id>, exported by the author` |
+| `license`, `licenseUrl`, `author`, `sourcePage`, `licenseChecked`, `creditRequired` | third-party models: licence id and text address, author, the author's own page, the date the licence was checked, and whether a credit is required |
+| `license`, `licenseNote`, `licenseStatement` | CARLA models: `CC-BY`; CARLA's README states "CC-BY License" for its assets without a version number, so none is given here; link to that statement |
 | `attribution` | the credit line to show with the model |
+| `paint` | the paint material's name, its colour and whether its shading is in vertex colours |
 | `frame` | the frame described above |
 | `dimensions` | `length`, `width`, `height` from the LOD0 bounding box; `wheelbase`, `trackFront`, `trackRear`, `wheelRadius` when wheels were found |
 | `wheels` | node name, centre and radius of each wheel |
 | `lods` | per level: file, triangles, budget, bytes, sha256, texture size, compression, simplification pass |
 
 ## Exporting a CARLA vehicle as FBX
+
+This is one example of a source; the steps below apply only to CARLA.
 
 This needs CARLA built from source with the Unreal editor (the packaged releases do not include the editor content). Paths below are from the UE4-based 0.9 releases; the UE5 branch (`ue5-dev`) and later releases may arrange the content differently, so search the Content Browser by name if a folder is not where described.
 
@@ -156,6 +178,22 @@ tools/fbx-to-glb/convert.sh fire-truck /tmp/test.fbx --out /tmp/models
 
 Expected: the camera, light, `UCX_body`, `Cargo_LOD1`, the badge and the decal faces are removed; four wheels `wheel_fl` ... `wheel_rr`; 7.2 x 2.5 x 3.3 m with a 5 m wheelbase; 35072 source triangles reduced to the table above; `all checks pass`. This is the manual check TC-AST-09 in `docs/verification.md`.
 
+## Third-party models
+
+`vehicles/models/sources.json` lists each pack (title, author, the author's own page, the GitHub repository and commit it is fetched from, licence, the licence statement as the page words it, the date it was checked, the credit wording and the licence files to keep) and each model (id, display name, kind, pack, file in the pack and conversion options). To build them all:
+
+```sh
+node tools/fbx-to-glb/build-models.mjs                  # all models
+node tools/fbx-to-glb/build-models.mjs --only kaykit-sedan
+node tools/fbx-to-glb/build-models.mjs --index-only     # only index.json and the CREDITS.md table
+```
+
+It fetches each pack at its commit into a cache folder (`--cache <dir>`, default in the system temporary folder), writes the pack's licence text to `vehicles/models/<id>/LICENSE-source.txt`, converts the model, and rewrites `vehicles/models/index.json` and the table in [CREDITS.md](../../CREDITS.md).
+
+A pack can be added when its licence, read on the author's own page, is CC0 1.0 or CC BY and the files come from the author's own site or repository. Packs under non-commercial, no-derivatives or share-alike terms, editorial-only or store licences that forbid redistribution, re-uploads by someone other than the author, and models of real branded vehicles or with real police or emergency service markings are not used.
+
+`index.json` (`drive-vehicle-models`, version 1) lists per model: `id`, `name`, `kind`, `class`, `files` (LOD0 to LOD2, relative to `vehicles/models/`), `triangles`, `bytes`, `sidecar`, `dimensions`, `wheels` (node names and radii), `paint`, `license`, `author`, `sourcePage`, `creditRequired` and `attribution`.
+
 ## Credits
 
-Converted CARLA models are CC-BY, not AGPL. Each one's `attribution` line goes into [CREDITS.md](../../CREDITS.md), and wherever the model is shown.
+Converted models are not AGPL: each keeps its source's licence. CC BY models need their `attribution` line wherever the model is shown; CC0 models need no credit. All are listed in [CREDITS.md](../../CREDITS.md).

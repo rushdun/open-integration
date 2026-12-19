@@ -18,7 +18,9 @@ test('level-of-detail plan follows the triangle and texture budgets', () => {
   assert.deepEqual(plan.map((p) => p.budget), [20000, 6000, 1500]);
   assert.deepEqual(plan.map((p) => p.texture), [1024, 512, 256]);
   assert.deepEqual(plan.map((p) => p.ratio), [0.5, 0.15, 0.0375]);
-  assert.deepEqual(planLods(1000).map((p) => p.ratio), [1, 1, 1]);
+  // A model already under the budgets still aims at half the triangles per level.
+  assert.deepEqual(planLods(1000).map((p) => [p.budget, p.target, p.ratio]), [[20000, 1000, 1], [6000, 500, 0.5], [1500, 250, 0.25]]);
+  assert.deepEqual(planLods(1000, DEFAULTS.budgets, DEFAULTS.textures, 1).map((p) => p.ratio), [1, 1, 1]);
   assert.deepEqual(planLods(10000, [8000, 2000, 500], [512, 256, 128]).map((p) => [p.budget, p.ratio, p.texture]), [[8000, 0.8, 512], [2000, 0.2, 256], [500, 0.05, 128]]);
   assert.throws(() => planLods(0), /no triangles/);
   assert.throws(() => planLods(10000, [1000, 2000, 500], [512, 256, 128]), /LOD1 budget/);
