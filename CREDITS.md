@@ -4,7 +4,7 @@ The models under `vehicles/models/` are not under this repository's AGPL licence
 
 ## Vehicle and people models
 
-Converted to glTF levels of detail, scaled to Drive World's sizes and reduced by Abdul, Hashim. CC0 models need no credit; they are listed here with thanks to their authors. CC BY models need the credit in the last column wherever the model is shown.
+Converted to glTF levels of detail, scaled to Rushdun's sizes and reduced by Abdul, Hashim. CC0 models need no credit; they are listed here with thanks to their authors. CC BY models need the credit in the last column wherever the model is shown.
 
 <!-- models:start -->
 | Kind | Model | Folder | Author | Source page | Licence | Credit |

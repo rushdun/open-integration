@@ -51,7 +51,7 @@ test('name filter removes badges, logos, decals and plates', () => {
   for (const n of ['SteeringWheel', 'steering_wheel', 'Trim_Chrome', 'Body']) assert.ok(!isWheelName(n), n);
 });
 
-test('wheels are named by position in the Drive World frame', () => {
+test('wheels are named by position in the Rushdun frame', () => {
   // @verifies AST-06
   const four = [
     { key: 'a', centre: [1.05, 0.5, 2.5] }, { key: 'b', centre: [-1.05, 0.5, -2.5] },

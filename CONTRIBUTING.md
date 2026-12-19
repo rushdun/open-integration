@@ -1,6 +1,6 @@
 # Contributing to Drive Assets
 
-Thank you for helping. These are the open vehicle models and textures used by Drive World. They are licensed under AGPL-3.0-or-later; see [LICENSE](LICENSE).
+Thank you for helping. These are the open vehicle models and textures used by Rushdun. They are licensed under AGPL-3.0-or-later; see [LICENSE](LICENSE).
 
 ## Maintainer
 
@@ -25,7 +25,7 @@ If that person is the author of the pull request, the contributor with the next 
 
 ## Contributor licence agreement
 
-To keep these assets usable everywhere Drive World uses them, including in software that is not open source, each contribution comes with this agreement:
+To keep these assets usable everywhere Rushdun uses them, including in software that is not open source, each contribution comes with this agreement:
 
 1. You keep the copyright in your contribution.
 2. You grant Abdul, Hashim a perpetual, worldwide, irrevocable, royalty-free right to use, copy, modify, relicense and distribute your contribution, alone or as part of other works, including proprietary ones.

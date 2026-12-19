@@ -24,7 +24,7 @@ Each converted model has a <id>.json sidecar with id, generic display name, sour
 ### AST-08: Blender located
 convert.sh and convert.mjs find Blender from BLENDER, PATH or the usual Linux, macOS and Windows install folders, and stop with install instructions when it is missing. Method: T.
 
-### AST-09: Converted models in the Drive World frame
+### AST-09: Converted models in the Rushdun frame
 A converted model is in metres with y up, x right and forward -z, its origin on the ground under the middle of the axles, compressed with EXT_meshopt_compression (or Draco on request). Method: D.
 
 ### AST-10: CC-BY attribution

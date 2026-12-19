@@ -1,6 +1,6 @@
 # Vehicle and people models to glTF
 
-Turns a vehicle or person model (FBX, glTF, GLB or OBJ) into compressed, low-poly glTF models with three levels of detail for Drive World's browser apps. The folder keeps its first name, `fbx-to-glb`, though it now reads all four formats.
+Turns a vehicle or person model (FBX, glTF, GLB or OBJ) into compressed, low-poly glTF models with three levels of detail for Rushdun's browser apps. The folder keeps its first name, `fbx-to-glb`, though it now reads all four formats.
 
 Two kinds of input are documented here:
 

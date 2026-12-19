@@ -121,7 +121,7 @@ export function isWheelName(name, pattern = DEFAULTS.wheel) {
   return new RegExp(pattern, 'i').test(name);
 }
 
-// Names wheels by position in the Drive World frame (x right, forward -z).
+// Names wheels by position in the Rushdun frame (x right, forward -z).
 // Wheels are grouped into axles by z. The front axle is "f", the rear "r",
 // axles between them "m1", "m2", ...; left is "l" (x < 0), right is "r".
 // Extra wheels on one side of an axle (twin tyres) get 2, 3, ... from the
