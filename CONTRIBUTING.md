@@ -44,4 +44,4 @@ This summary is not legal advice.
 
 ## Author's wishes
 
-Please do not use these assets, or images made with them, to train machine-learning or AI models. This is a request, not a licence term.
+Using the Rushdun website and its content, including images and recordings made with the Rushdun apps, to train machine-learning or AI models is not permitted under the [Rushdun terms of use](https://rushdun.github.io/terms.html). The asset files themselves are licensed under AGPL-3.0-or-later, and those terms add no restriction to that licence.

@@ -33,4 +33,4 @@ AGPL-3.0-or-later. Copyright (C) 2026 Abdul, Hashim. See [LICENSE](LICENSE) and 
 
 Models under `vehicles/models/` are not under the AGPL: each keeps its own licence (CC0 1.0 or CC BY), separate from this repository's code and generated files. The licence is named in each model's sidecar and `index.json`, with the source's licence text in `LICENSE-source.txt` next to the model. CC BY models need their credit wherever they are shown. See [CREDITS.md](CREDITS.md).
 
-The author asks that these assets, and images made with them, not be used to train machine-learning or AI models. This is a request, not a licence term.
+Using the Rushdun website and its content, including images and recordings made with the Rushdun apps, to train machine-learning or AI models is not permitted under the [Rushdun terms of use](https://rushdun.github.io/terms.html). The asset files themselves are licensed under AGPL-3.0-or-later, and those terms add no restriction to that licence.
