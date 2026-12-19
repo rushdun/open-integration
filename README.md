@@ -7,6 +7,8 @@ Open, generic vehicle models for [Drive World](https://github.com/drive-world): 
 | `vehicles/index.json` | List of models |
 | `vehicles/<id>.json` | One model: dimensions and parts made of boxes, tapered boxes and wheels, each with a material (paint, glass, cargo, trim, tyre, head lamp, tail lamp) |
 | `tools/build-vehicles.mjs` | Generator for the model files, from a few proportions per class |
+| `tools/fbx-to-glb/` | Converts a vehicle FBX into compressed glTF models with three levels of detail and a sidecar; see its [README](tools/fbx-to-glb/README.md) |
+| `vehicles/models/<id>/` | Converted glTF models (`<id>.lod0.glb` ... `<id>.lod2.glb`) and their `<id>.json` sidecar |
 
 ## Format
 
@@ -23,5 +25,7 @@ node tools/trace.mjs .          # requirements traced to tests
 ## Licence
 
 AGPL-3.0-or-later. Copyright (C) 2026 Abdul, Hashim. See [LICENSE](LICENSE) and [CONTRIBUTING.md](CONTRIBUTING.md), which includes the contributor licence agreement.
+
+Converted models under `vehicles/models/` keep the licence of their source, named in each model's sidecar; models converted from CARLA are CC-BY. See [CREDITS.md](CREDITS.md).
 
 The author asks that these assets, and images made with them, not be used to train machine-learning or AI models. This is a request, not a licence term.
