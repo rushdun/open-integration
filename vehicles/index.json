@@ -1,0 +1,38 @@
+{
+ "format": "drive-vehicle-index",
+ "version": 1,
+ "license": "AGPL-3.0-or-later",
+ "copyright": "Copyright (C) 2026 Abdul, Hashim",
+ "vehicles": [
+  {
+   "id": "sedan",
+   "label": "Sedan",
+   "class": "car",
+   "file": "sedan.json"
+  },
+  {
+   "id": "suv",
+   "label": "SUV",
+   "class": "car",
+   "file": "suv.json"
+  },
+  {
+   "id": "pickup",
+   "label": "Pickup",
+   "class": "car",
+   "file": "pickup.json"
+  },
+  {
+   "id": "van",
+   "label": "Van",
+   "class": "van",
+   "file": "van.json"
+  },
+  {
+   "id": "truck",
+   "label": "Box truck",
+   "class": "truck",
+   "file": "truck.json"
+  }
+ ]
+}
