@@ -2,8 +2,8 @@
 
 ### TC-AST-03: Generic designs
 Verifies: AST-03
-1. Open each model in Drive Studio's side camera.
-2. Pass when no model shows a maker's name, badge, logo or a design recognisable as a real vehicle.
+1. Open each generic model (vehicles/*.json) and each third-party pack model in Drive Studio's side camera.
+2. Pass when none shows a maker's name, badge, logo or a design recognisable as a real vehicle.
 
 ### TC-AST-09: Synthetic vehicle end to end
 Verifies: AST-04, AST-05, AST-06, AST-09
@@ -22,3 +22,16 @@ Verifies: AST-09, AST-11, AST-12, AST-14
 1. With git and Blender (or a Python with the bpy module) installed, run `node tools/fbx-to-glb/build-models.mjs`.
 2. Pass when every model ends with "all checks pass", vehicles/models/index.json and the CREDITS.md table are rewritten without other changes, and `git status` shows no change to the committed glb files beyond the build's own hashes.
 3. Open each LOD0 file in a glTF viewer that decodes EXT_meshopt_compression. Pass when the front faces -z, the wheels sit on the ground, no model shows a maker's name, logo, badge or the markings of a real police or emergency service, and LOD1 and LOD2 still read as the same model.
+
+### TC-AST-15: Real vehicle model review
+Verifies: AST-19
+1. Open source/<id>.glb of the model in Blender (File > Import > glTF 2.0) or in a glTF viewer that shows node origins.
+2. Pass when each door, lid, flap and mirror has its origin on its hinge axis, along local y for side-hinged parts and local x for the bonnet, boot and tailgate; sliding doors have their origin at the closed position; the steering wheel's origin is on the column axis along local z; and each wheel's origin is at its centre.
+3. Open every texture of the source and of LOD0. Pass when no badge, logo, wordmark, number plate or police, emergency-service, company or racing livery shows, unless the sidecar's markings document the rights with a link to the proof.
+4. Compare the model with the screenshots and the stated make, model and year. Pass when the shape matches, the collision_ hulls cover the body within about 5 cm, and LOD1 and LOD2 still read as the same vehicle from 20 m and 60 m.
+
+### TC-AST-16: Vehicle model pull request check on GitHub
+Verifies: AST-17
+1. In a fork, add a real vehicle model folder that passes `node tools/fbx-to-glb/check.mjs`, commit it with `git commit -s` and the subject `vehicle(<id>): add model`, and open a pull request with the vehicle-model template filled in and the title `vehicle(<id>): add <body type>`.
+2. Pass when the vehicle-model-pr check passes and its log shows the title, template, commits, folder and metadata passing and "all checks pass" for the model.
+3. Edit the pull request title to drop "add", then uncheck one box in the body. Pass when the check runs again on each edit and fails, naming the title and then the unchecked box.

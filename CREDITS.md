@@ -19,7 +19,7 @@ Converted to glTF levels of detail, scaled to Rushdun's sizes and reduced by Abd
 | pickup | Pickup | vehicles/models/kenney-pickup | Kenney | https://store.godotengine.org/asset/kenney/starter-kit-racing/ | CC0-1.0 | CC0, no credit required; thanks to Kenney. |
 <!-- models:end -->
 
-The table is written by `node tools/fbx-to-glb/build-models.mjs` from `vehicles/models/sources.json` and the sidecars.
+The table is written by `node tools/fbx-to-glb/build-models.mjs` from `vehicles/models/sources.json` and the sidecars. Real vehicle models (see [docs/real-vehicle-models.md](docs/real-vehicle-models.md)) are listed in the same table with their author, licence and credit line.
 
 ## Vehicle models from CARLA
 

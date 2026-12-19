@@ -7,7 +7,7 @@ Every model listed in vehicles/index.json exists and equals the output of tools/
 Every model follows the drive-vehicle schema, uses known materials, has a paint part, and every shape stays within the model's stated dimensions. Method: T.
 
 ### AST-03: Generic designs
-No generic model (vehicles/*.json) or third-party pack model carries a real maker's name, badge, logo or recognisable design; real vehicle models follow AST-15 and AST-16. Method: D.
+No generic model (vehicles/*.json) or third-party pack model carries a real maker's name, badge, logo or recognisable design; real vehicle models follow AST-15 to AST-19. Method: D.
 
 ### AST-04: Levels of detail within budgets
 tools/fbx-to-glb makes three levels of detail per converted model, each at or under its triangle budget (defaults 20000, 6000 and 1500, or per road-user kind: cars 8000, 3000 and 1500; trucks and buses 12000, 4000 and 2000; two-wheelers and people 4000, 1500 and 800) with textures no larger than the level's size (1024, 512 and 256 by default); each level aims at no more than half the triangles of the one before; budgets, sizes and the step are options. Method: T.
@@ -47,3 +47,12 @@ A real vehicle model's sidecar carries a vehicle block (make, model, model year,
 
 ### AST-16: Real vehicle model source file and parts
 check.mjs reads a real vehicle model's source/<id>.glb and confirms glTF 2.0, at most 20 MB and 300,000 triangles, only the allowed extensions, PNG, JPEG or WebP textures of at most 4096 px, no animations, skins or cameras, a paint material, wheel nodes, node names from the part list (wheels, doors and lids, lights, mirrors, steering wheel) wherever a reserved prefix is used, and 1 to 16 closed convex collision_ hulls of at most 255 vertices each and 1000 triangles together, with no material other than collision; the converter takes the metadata with --vehicle and drops collision_ hulls from the levels of detail, and the check fails if a level carries one. Method: T.
+
+### AST-17: Vehicle model pull request check
+The vehicle-model-pr workflow runs on pull_request (opened, edited, synchronize, reopened) with contents: read, actions/checkout and actions/setup-node pinned by commit SHA and no secrets; for a pull request that changes a non-pack folder under vehicles/models/, uses the vehicle-model template or has a title starting with vehicle(, it fails when the title is not vehicle(<make>-<model>-<year>): add <body type> or does not match the fields, a template section is missing, a field is empty, a checkbox is unchecked, a measured dimension is outside its tolerance, the rights choice is not exactly one or lacks its link, the provenance statement is missing or unfilled, a commit lacks Signed-off-by or none is titled vehicle(<id>):, more than one model folder changes, the folder layout, file names, screenshots, LICENSE.txt or metadata break the rules, or tools/fbx-to-glb/check.mjs fails on the model. Method: T.
+
+### AST-18: Real vehicle model rules and disclaimers
+docs/real-vehicle-models.md states the file format, units, scale tolerances, axes, origin, node names and pivots, paint material, budgets per kind taken from the tools, level-of-detail rules, materials, extensions and textures, collision hulls, metadata, trademark and markings rules, conversion commands, folder layout and file names, the licence and provenance statement, the commit format, the pull request format and the review items, with disclaimers on rights, trademarks, endorsement, warranty and the Rushdun terms of use; CONTRIBUTING.md and README.md summarise them and link the templates and the check. Method: T.
+
+### AST-19: Real vehicle model review
+A reviewer confirms for each real vehicle model that part origins and axes match the pivot table, no badge, logo, wordmark, number plate or livery remains in a texture unless its rights are documented, the shape matches the stated vehicle, the collision hulls cover the body and LOD1 and LOD2 read as the same vehicle at 20 m and 60 m. Method: I.

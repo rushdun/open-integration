@@ -1,0 +1,103 @@
+name: Real vehicle model
+description: Propose a model of a real vehicle for Drive Assets and Rushdun.
+title: "vehicle(<make>-<model>-<year>): proposal"
+labels: ["vehicle-model"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Rushdun loads real vehicle models only from this repository. Read the rules in [docs/real-vehicle-models.md](https://github.com/rushdun/drive-assets/blob/main/docs/real-vehicle-models.md) before proposing a model. Fields marked with a red star are required.
+  - type: input
+    id: make
+    attributes:
+      label: Make
+      description: The maker's name as written.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: The model name, including the variant if any.
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: Year
+      description: Model year, four digits.
+      placeholder: "2024"
+    validations:
+      required: true
+  - type: dropdown
+    id: body-type
+    attributes:
+      label: Body type
+      options: [sedan, hatchback, estate, coupe, convertible, suv, crossover, pickup, van, minivan, bus, truck, motorcycle, other]
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Road-user kind
+      description: Sets the class and the triangle and texture budgets.
+      options: [sedan, suv, pickup, van, police, taxi, ambulance, truck, bus, firetruck, motorcycle]
+    validations:
+      required: true
+  - type: textarea
+    id: dimensions
+    attributes:
+      label: Stated dimensions
+      description: The maker's figures in metres. Width without mirrors. Mass in kilograms if known.
+      value: |
+        Length:
+        Width:
+        Height:
+        Wheelbase:
+        Track front:
+        Track rear:
+        Mass (kg, optional):
+    validations:
+      required: true
+  - type: dropdown
+    id: rights
+    attributes:
+      label: Rights
+      options:
+        - Own work (AGPL-3.0-or-later)
+        - Licensed under CC0 or CC BY (link below)
+        - Other, with proof (link below)
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source page or proof of rights
+      description: https link. Required for CC0, CC BY and Other.
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Provenance
+      description: How the model was made or obtained, and from what (photos, drawings, measurements, a licensed source).
+    validations:
+      required: true
+  - type: dropdown
+    id: markings
+    attributes:
+      label: Badges, logos, wordmarks and number plates
+      options:
+        - Removed from geometry and textures
+        - Kept, with documented rights (link in Source page or proof of rights)
+    validations:
+      required: true
+  - type: checkboxes
+    id: acknowledgement
+    attributes:
+      label: Acknowledgement
+      options:
+        - label: I can share this model under AGPL-3.0-or-later or its stated CC0 or CC BY licence, and I accept the contributor licence agreement in CONTRIBUTING.md.
+          required: true
+        - label: Trademarks, names and trade dress belong to their owners and are used only to identify the vehicle; including the model does not mean the maker endorses, sponsors or is affiliated with Rushdun.
+          required: true
+        - label: The model is provided without warranty, as stated in the licence.
+          required: true

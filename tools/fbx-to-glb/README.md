@@ -13,7 +13,7 @@ Two kinds of input are documented here:
 | `fire-truck` | Fire truck | `vehicle.firetruck.actors` |
 | `mining-truck` | Mining truck | `vehicle.miningtruck.miningtruck` |
 
-Other models work too with `--name` and `--kind`, and either `--license` with its details or, for CARLA, `--blueprint`. Output never carries brand names, logos or badges: see [Before exporting](#before-exporting-badges-text-and-liveries).
+Other models work too with `--name` and `--kind`, and either `--license` with its details or, for CARLA, `--blueprint`. Output carries no logos or badges (see [Before exporting](#before-exporting-badges-text-and-liveries)) and no brand names, except for models of real vehicles, converted with `--vehicle` under the rules in [docs/real-vehicle-models.md](../../docs/real-vehicle-models.md): they carry the make and model in their metadata, and keep badges or logos only where their rights are documented.
 
 ## What it does
 
@@ -21,7 +21,7 @@ Other models work too with `--name` and `--kind`, and either `--license` with it
    - imports the FBX, glTF, GLB or OBJ file; Unreal exports are in centimetres and are converted to metres; objects an importer keeps out of the scene (bone shapes) are dropped;
    - for a skinned model with `--pose`, bakes one frame of one animation (a person standing, for example) instead of the rest pose;
    - with `--paint`, moves the body colour to a material named `paint`: either named materials, or, for a texture atlas, the faces painted in one colour (the largest saturated colour, or one given), keeping their light-to-dark shading in a vertex colour, so an app can give each copy its own colour;
-   - removes cameras, lights, empties, collision meshes (`UCX_`, `UBX_`, `USP_`, `UCP_`) and level-of-detail copies (`*_LOD1`, `*_LOD2`, ...), keeping LOD0;
+   - removes cameras, lights, empties, collision meshes (`UCX_`, `UBX_`, `USP_`, `UCP_`, `collision_`) and level-of-detail copies (`*_LOD1`, `*_LOD2`, ...), keeping LOD0;
    - removes objects, meshes and material faces whose names match the name filter (default `badge|logo|emblem|decal|brand|plate`, case-insensitive) and lists each removal;
    - for a skeletal mesh, drops the skeleton (rest pose) and splits the parts bound to wheel bones (`Wheel_Front_Left`, ...) into their own objects;
    - keeps each wheel as one object with its origin at the wheel centre (tyre and rim parts are joined by position), and joins everything else into one `body` object with one primitive per material;
@@ -36,7 +36,7 @@ Other models work too with `--name` and `--kind`, and either `--license` with it
    - resizes textures and converts them to WebP (`EXT_texture_webp`), or keeps PNG/JPEG with `--no-webp`;
    - compresses meshes with `EXT_meshopt_compression` (Draco with `--draco`);
    - writes the sidecar `<id>.json`.
-3. **Check** (`check.mjs`) reads the files back and confirms the sidecar, hashes, sizes, budgets, compression, wheel names and positions, ground origin, texture sizes and the name filter.
+3. **Check** (`check.mjs`) reads the files back and confirms the sidecar, hashes, sizes, budgets, compression, wheel names and positions, ground origin, texture sizes and the name filter; for a real vehicle model also the metadata, the measured size against the stated size, the part names, the kind's budgets and the source file `source/<id>.glb` (see [docs/real-vehicle-models.md](../../docs/real-vehicle-models.md)).
 
 ## Frame
 
@@ -96,6 +96,7 @@ LOD2       1420    1500   26.5     256px
 | `--name <text>` | optimiser | from the table above | display name |
 | `--blueprint <id>` | optimiser | from the table above | CARLA blueprint id for the source line |
 | `--source <text>` | optimiser | `CARLA <blueprint>, exported by the author` | source line |
+| `--vehicle <file.json>` | optimiser | none | real vehicle metadata (make, model, year, body type, stated dimensions, licence, provenance, contributor, markings), written into the sidecar; see [docs/real-vehicle-models.md](../../docs/real-vehicle-models.md#metadata) |
 | `--deny <regex>` | both | `badge\|logo\|emblem\|decal\|brand\|plate` | names to remove, case-insensitive; `''` turns it off |
 | `--scale auto\|<factor>` | Blender | `auto` | extra scale after import; `auto` rescales a model over 40 m (centimetres read as metres) or under 0.2 m |
 | `--forward +x\|-x\|+y\|-y` | Blender | `+x` | the axis the front faces after Blender's import; the model is turned so that axis becomes -z |
@@ -128,6 +129,7 @@ node tools/fbx-to-glb/check.mjs vehicles/models/fire-truck
 | `dimensions` | `length`, `width`, `height` from the LOD0 bounding box; `wheelbase`, `trackFront`, `trackRear`, `wheelRadius` when wheels were found |
 | `wheels` | node name, centre and radius of each wheel |
 | `lods` | per level: file, triangles, budget, bytes, sha256, texture size, compression, simplification pass |
+| `vehicle`, `contributor`, `provenance`, `markings` | real vehicle models only: make, model, model year, body type, stated dimensions and mass; who contributed it, how it was made or obtained, and whether badges, logos, wordmarks and plates were removed (with `license`, `licenseUrl`, `author`, `sourcePage` when given, `creditRequired` and `attribution`) |
 
 ## Exporting a CARLA vehicle as FBX
 
@@ -190,7 +192,7 @@ node tools/fbx-to-glb/build-models.mjs --index-only     # only index.json and th
 
 It fetches each pack at its commit into a cache folder (`--cache <dir>`, default in the system temporary folder), writes the pack's licence text to `vehicles/models/<id>/LICENSE-source.txt`, converts the model, and rewrites `vehicles/models/index.json` and the table in [CREDITS.md](../../CREDITS.md).
 
-A pack can be added when its licence, read on the author's own page, is CC0 1.0 or CC BY and the files come from the author's own site or repository. Packs under non-commercial, no-derivatives or share-alike terms, editorial-only or store licences that forbid redistribution, re-uploads by someone other than the author, and models of real branded vehicles or with real police or emergency service markings are not used.
+A pack can be added when its licence, read on the author's own page, is CC0 1.0 or CC BY and the files come from the author's own site or repository. Packs under non-commercial, no-derivatives or share-alike terms, editorial-only or store licences that forbid redistribution, re-uploads by someone other than the author, and models of real branded vehicles or with real police or emergency service markings are not used as packs; real vehicle models come in one by one under [docs/real-vehicle-models.md](../../docs/real-vehicle-models.md).
 
 `index.json` (`drive-vehicle-models`, version 1) lists per model: `id`, `name`, `kind`, `class`, `files` (LOD0 to LOD2, relative to `vehicles/models/`), `triangles`, `bytes`, `sidecar`, `dimensions`, `wheels` (node names and radii), `paint`, `license`, `author`, `sourcePage`, `creditRequired` and `attribution`.
 

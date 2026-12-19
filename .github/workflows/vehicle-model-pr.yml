@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Checks pull requests that add or change a real vehicle model: title format,
+# template fields, Signed-off-by, folder layout, sidecar metadata and the asset
+# check. The checking tools run from the base branch; the pull request's files
+# are only read. See docs/real-vehicle-models.md.
+name: vehicle-model-pr
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions:
+  contents: read
+concurrency:
+  group: vehicle-model-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          path: pr
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out the base branch tools
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          path: base
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: List changed files and commits
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git -C pr diff --name-only "$BASE_SHA...$HEAD_SHA" > "$RUNNER_TEMP/files.txt"
+          git -C pr log --format='%H%n%P%n%B%x00' "$BASE_SHA..$HEAD_SHA" > "$RUNNER_TEMP/commits.txt"
+          cat "$RUNNER_TEMP/files.txt"
+      - name: Choose the tools
+        run: |
+          # The base branch's tools, or the pull request's while the base has none yet.
+          if [ -f base/tools/pr/check-vehicle-pr.mjs ]; then echo "TOOLS=$GITHUB_WORKSPACE/base" >> "$GITHUB_ENV"; else echo "TOOLS=$GITHUB_WORKSPACE/pr" >> "$GITHUB_ENV"; fi
+      - name: Title, template fields, commits, folder and metadata
+        run: |
+          node "$TOOLS/tools/pr/check-vehicle-pr.mjs" --event "$GITHUB_EVENT_PATH" --root pr \
+            --files "$RUNNER_TEMP/files.txt" --commits "$RUNNER_TEMP/commits.txt" --models-out "$RUNNER_TEMP/models.txt"
+      - name: Asset check on changed models
+        if: ${{ !cancelled() }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/models.txt" ]; then echo "no real vehicle model changed"; exit 0; fi
+          npm ci --ignore-scripts --no-audit --no-fund --prefix "$TOOLS/tools/fbx-to-glb"
+          status=0
+          while read -r dir; do
+            node "$TOOLS/tools/fbx-to-glb/check.mjs" "pr/$dir" || status=1
+          done < "$RUNNER_TEMP/models.txt"
+          exit $status

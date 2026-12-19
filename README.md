@@ -13,6 +13,14 @@ Open, generic vehicle models for [Rushdun](https://rushdun.github.io/) ([github.
 | `vehicles/models/index.json` | List of converted models: kind, class, level files, size, wheels, paint material and credit |
 | `vehicles/models/sources.json` | Where each third-party model comes from: author, source page, pinned commit, licence and credit |
 | `vehicles/models/<id>/` | Converted glTF models (`<id>.lod0.glb` ... `<id>.lod2.glb`), their `<id>.json` sidecar and the source's licence text, `LICENSE-source.txt` |
+| `vehicles/models/<make>-<model>-<year>/` | Real vehicle models: levels of detail, sidecar with the vehicle metadata, `LICENSE.txt`, `source/` and `screenshots/`; see [docs/real-vehicle-models.md](docs/real-vehicle-models.md) |
+| `tools/pr/check-vehicle-pr.mjs` | Checks a real vehicle model pull request: title, template fields, commits, folder and metadata |
+
+## Real vehicle models
+
+Rushdun loads models of real vehicles only from this repository; to use one in Rushdun, contribute it here first. [docs/real-vehicle-models.md](docs/real-vehicle-models.md) gives the rules for the model (format, scale, axes, node names, budgets, collision hulls, metadata, markings), the folder layout, the commit format and the pull request format (title `vehicle(<make>-<model>-<year>): add <body type>`, with the [vehicle-model template](.github/PULL_REQUEST_TEMPLATE/vehicle-model.md)). The `vehicle-model-pr` check enforces the format.
+
+Contributors must own each model or hold rights that allow its distribution here. Trademarks, names and trade dress belong to their owners and are used only to identify the vehicle; including a model does not mean the vehicle's maker endorses, sponsors or is affiliated with Rushdun. Models are provided without warranty under their licence. Not legal advice.
 
 ## Format
 
@@ -23,7 +31,8 @@ Open, generic vehicle models for [Rushdun](https://rushdun.github.io/) ([github.
 ```sh
 node tools/build-vehicles.mjs   # regenerate the primitive models
 node tools/fbx-to-glb/build-models.mjs   # fetch and convert the third-party models (needs git and Blender)
-node --test tests/*.test.mjs    # schema and generator checks
+node tools/fbx-to-glb/check.mjs vehicles/models/<id>   # check one converted model
+node --test tests/*.test.mjs    # schema, generator, model and pull request checks
 node tools/trace.mjs .          # requirements traced to tests
 ```
 
@@ -31,6 +40,6 @@ node tools/trace.mjs .          # requirements traced to tests
 
 AGPL-3.0-or-later. Copyright (C) 2026 Abdul, Hashim. See [LICENSE](LICENSE) and [CONTRIBUTING.md](CONTRIBUTING.md), which includes the contributor licence agreement.
 
-Models under `vehicles/models/` are not under the AGPL: each keeps its own licence (CC0 1.0 or CC BY), separate from this repository's code and generated files. The licence is named in each model's sidecar and `index.json`, with the source's licence text in `LICENSE-source.txt` next to the model. CC BY models need their credit wherever they are shown. See [CREDITS.md](CREDITS.md).
+Models under `vehicles/models/` are not under the AGPL unless their sidecar says so: each keeps its own licence (CC0 1.0 or CC BY), separate from this repository's code and generated files; real vehicle models that are their contributor's own work are licensed AGPL-3.0-or-later. The licence is named in each model's sidecar and `index.json`, with the source's licence text in `LICENSE-source.txt` (third-party packs) or `LICENSE.txt` (real vehicle models) next to the model. CC BY models need their credit wherever they are shown. See [CREDITS.md](CREDITS.md).
 
 Using the Rushdun website and its content, including images and recordings made with the Rushdun apps, to train machine-learning or AI models is not permitted under the [Rushdun terms of use](https://rushdun.github.io/terms.html). The asset files themselves are licensed under AGPL-3.0-or-later, and those terms add no restriction to that licence.
