@@ -1,0 +1,108 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "kaykit-sedan",
+ "name": "Sedan",
+ "kind": "sedan",
+ "class": "vehicle",
+ "source": "https://kaylousberg.itch.io/city-builder-bits",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Kay Lousberg",
+ "sourcePage": "https://kaylousberg.itch.io/city-builder-bits",
+ "licenseChecked": "2026-12-19",
+ "creditRequired": false,
+ "attribution": "KayKit City Builder Bits by Kay Lousberg (www.kaylousberg.com), CC0 1.0; credit is optional.",
+ "paint": {
+  "material": "paint",
+  "colour": [
+   0.118,
+   0.2364,
+   0.3576
+  ],
+  "shade": true
+ },
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 4.6,
+  "width": 1.85,
+  "height": 1.45,
+  "wheelbase": 2.46,
+  "trackFront": 1.554,
+  "trackRear": 1.554,
+  "wheelRadius": 0.284
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.777,
+    0.284,
+    -1.23
+   ],
+   "radius": 0.284
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.777,
+    0.284,
+    -1.23
+   ],
+   "radius": 0.284
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.777,
+    0.284,
+    1.23
+   ],
+   "radius": 0.284
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.777,
+    0.284,
+    1.23
+   ],
+   "radius": 0.284
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "kaykit-sedan.lod0.glb",
+   "triangles": 1222,
+   "budget": 8000,
+   "bytes": 30048,
+   "sha256": "8806acfcc9fae92b7daa2641847a931d4acfde2b7ecb8d82694d330e76eb8e26",
+   "textureSize": 512,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "kaykit-sedan.lod1.glb",
+   "triangles": 1127,
+   "budget": 3000,
+   "bytes": 27408,
+   "sha256": "4fc0c04ecc21514f8bd76cbfe075f28b46221668b2db046702002d8296507f14",
+   "textureSize": 256,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "kaykit-sedan.lod2.glb",
+   "triangles": 1127,
+   "budget": 1500,
+   "bytes": 26240,
+   "sha256": "d8a8a49ec50fd445c61a1fb3aa43f8785f4c2cb090ceab410c5bd4af36a4e29e",
+   "textureSize": 128,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  }
+ ]
+}

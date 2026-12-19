@@ -1,0 +1,88 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "kenney-motorcycle",
+ "name": "Motorcycle",
+ "kind": "motorcycle",
+ "class": "vehicle",
+ "source": "https://store.godotengine.org/asset/kenney/starter-kit-racing/",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Kenney",
+ "sourcePage": "https://store.godotengine.org/asset/kenney/starter-kit-racing/",
+ "licenseChecked": "2026-12-19",
+ "creditRequired": false,
+ "attribution": "Starter Kit Racing models by Kenney (www.kenney.nl), CC0 1.0; credit is optional.",
+ "paint": {
+  "material": "paint",
+  "colour": [
+   0.0438,
+   0.3312,
+   0.169
+  ],
+  "shade": true
+ },
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 2.15,
+  "width": 0.962,
+  "height": 1.118,
+  "wheelbase": 1.337,
+  "wheelRadius": 0.265
+ },
+ "wheels": [
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0,
+    0.265,
+    -0.668
+   ],
+   "radius": 0.265
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0,
+    0.265,
+    0.668
+   ],
+   "radius": 0.265
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "kenney-motorcycle.lod0.glb",
+   "triangles": 960,
+   "budget": 4000,
+   "bytes": 22628,
+   "sha256": "18568cc7a0481871f99b93726cd5df4a0c3bafb00ab8ccee1c9fc8bc489e02f8",
+   "textureSize": 256,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "kenney-motorcycle.lod1.glb",
+   "triangles": 914,
+   "budget": 1500,
+   "bytes": 21708,
+   "sha256": "c70be8998e80f7f3e42c0894d91253abca43288a3b730ee3c3fd21fdf19599b9",
+   "textureSize": 128,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "kenney-motorcycle.lod2.glb",
+   "triangles": 794,
+   "budget": 800,
+   "bytes": 20084,
+   "sha256": "46344f77d7e86692c0ffdd14a7cbbf7ba2509da171619011f3c36d34b7d792a1",
+   "textureSize": 64,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  }
+ ]
+}

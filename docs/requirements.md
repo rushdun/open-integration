@@ -8,3 +8,36 @@ Every model follows the drive-vehicle schema, uses known materials, has a paint 
 
 ### AST-03: Generic designs
 No model carries a real maker's name, badge, logo or recognisable design. Method: D.
+
+### AST-04: Levels of detail within budgets
+tools/fbx-to-glb makes three levels of detail per converted model, each at or under its triangle budget (defaults 20000, 6000 and 1500, or per road-user kind: cars 8000, 3000 and 1500; trucks and buses 12000, 4000 and 2000; two-wheelers and people 4000, 1500 and 800) with textures no larger than the level's size (1024, 512 and 256 by default); each level aims at no more than half the triangles of the one before; budgets, sizes and the step are options. Method: T.
+
+### AST-05: Badges, logos and decals removed
+The conversion removes objects, meshes and materials whose names match a configurable filter (default badge, logo, emblem, decal, brand, plate), and drops cameras, lights, empties, collision meshes (UCX_, UBX_, USP_, UCP_) and level-of-detail copies, reporting each removal. Method: T.
+
+### AST-06: Wheels named by position
+Wheels stay separate nodes with their origin at the wheel centre, named wheel_fl, wheel_fr, wheel_rl and wheel_rr (wheel_m1l and so on for middle axles, a trailing number for twin tyres) from their position. Method: T.
+
+### AST-07: Model sidecar and check
+Each converted model has a <id>.json sidecar with id, generic display name, source, licence, attribution, dimensions, wheelbase and track, and per level the triangle count, file size and sha256; check.mjs reads the files back and confirms them. Method: T.
+
+### AST-08: Blender located
+convert.sh and convert.mjs find Blender from BLENDER, PATH or the usual Linux, macOS and Windows install folders, and stop with install instructions when it is missing. Method: T.
+
+### AST-09: Converted models in the Drive World frame
+A converted model is in metres with y up, x right and forward -z, its origin on the ground under the middle of the axles, compressed with EXT_meshopt_compression (or Draco on request). Method: D.
+
+### AST-10: CC-BY attribution
+Models converted from CARLA content carry CARLA's CC-BY attribution in their sidecar and in CREDITS.md. Method: I.
+
+### AST-11: Third-party model licences
+Every third-party model comes from its author's own page or repository at a pinned commit, listed in vehicles/models/sources.json with the author, source page, licence statement, the date the licence was checked and the credit wording; only CC0-1.0 and CC BY licences are accepted (no non-commercial, no-derivatives or share-alike terms). Method: T.
+
+### AST-12: Model manifest
+vehicles/models/index.json lists each converted model with its road-user kind, class, three level files, triangle counts, sizes, dimensions, wheels, paint material and credit; every file exists and matches its sidecar hash, and each level stays within its budget and under 300 KB. Method: T.
+
+### AST-13: Model credits
+CREDITS.md lists every converted model with its author, source page and licence, the full credit for CC BY models and a thank-you for CC0 models, and the README states that each model keeps its own licence apart from the repository's AGPL licence. Method: T.
+
+### AST-14: Pipeline inputs, size, pose and paint
+The pipeline reads FBX, glTF, GLB and OBJ files; it can scale a model to a length, width and height (wheels stay round), bake one frame of a skinned model's animation, and move the faces painted in the body colour of a texture atlas, or named materials, to a "paint" material whose shading is kept in vertex colours. Method: T.

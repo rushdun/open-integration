@@ -1,0 +1,41 @@
+# Credits
+
+The models under `vehicles/models/` are not under this repository's AGPL licence. Each keeps the licence of its source, named in its `<id>.json` sidecar, with the source's licence text in `LICENSE-source.txt` in the same folder.
+
+## Vehicle and people models
+
+Converted to glTF levels of detail, scaled to Drive World's sizes and reduced by Abdul, Hashim. CC0 models need no credit; they are listed here with thanks to their authors. CC BY models need the credit in the last column wherever the model is shown.
+
+<!-- models:start -->
+| Kind | Model | Folder | Author | Source page | Licence | Credit |
+|---|---|---|---|---|---|---|
+| pedestrian | Pedestrian | vehicles/models/gdquest-mannequin | Luciano Muñoz for GDQuest and contributors | https://github.com/GDQuest/godot-3d-mannequin | CC-BY-4.0 | Open 3D Mannequin by Luciano Muñoz, GDQuest and contributors (https://www.gdquest.com/), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); posed, scaled and reduced by Abdul, Hashim. |
+| sedan | Hatchback | vehicles/models/kaykit-hatchback | Kay Lousberg | https://kaylousberg.itch.io/city-builder-bits | CC0-1.0 | CC0, no credit required; thanks to Kay Lousberg. |
+| police | Police car | vehicles/models/kaykit-police | Kay Lousberg | https://kaylousberg.itch.io/city-builder-bits | CC0-1.0 | CC0, no credit required; thanks to Kay Lousberg. |
+| sedan | Sedan | vehicles/models/kaykit-sedan | Kay Lousberg | https://kaylousberg.itch.io/city-builder-bits | CC0-1.0 | CC0, no credit required; thanks to Kay Lousberg. |
+| taxi | Taxi | vehicles/models/kaykit-taxi | Kay Lousberg | https://kaylousberg.itch.io/city-builder-bits | CC0-1.0 | CC0, no credit required; thanks to Kay Lousberg. |
+| suv | Station wagon | vehicles/models/kaykit-wagon | Kay Lousberg | https://kaylousberg.itch.io/city-builder-bits | CC0-1.0 | CC0, no credit required; thanks to Kay Lousberg. |
+| motorcycle | Motorcycle | vehicles/models/kenney-motorcycle | Kenney | https://store.godotengine.org/asset/kenney/starter-kit-racing/ | CC0-1.0 | CC0, no credit required; thanks to Kenney. |
+| pickup | Pickup | vehicles/models/kenney-pickup | Kenney | https://store.godotengine.org/asset/kenney/starter-kit-racing/ | CC0-1.0 | CC0, no credit required; thanks to Kenney. |
+<!-- models:end -->
+
+The table is written by `node tools/fbx-to-glb/build-models.mjs` from `vehicles/models/sources.json` and the sidecars.
+
+## Vehicle models from CARLA
+
+Vehicle models: CARLA Simulator (https://carla.org), licensed CC-BY as stated in CARLA's README (https://github.com/carla-simulator/carla#licenses; the README gives no version number). Exported from CARLA's Unreal project and converted to glTF, reduced in triangles and texture size, with badges, logos and decals removed, by Abdul, Hashim.
+
+Each converted CARLA model gets one row, with the `attribution` line from its sidecar:
+
+| Model | Folder | CARLA blueprint | Attribution |
+|---|---|---|---|
+
+Row format:
+
+```
+| Fire truck | vehicles/models/fire-truck | vehicle.firetruck.actors | Fire truck model from CARLA Simulator (carla.org, CARLA blueprint vehicle.firetruck.actors), licensed CC-BY; converted and reduced by Abdul, Hashim. |
+```
+
+## Tools
+
+The conversion tools in `tools/fbx-to-glb` use Blender (GPL), glTF Transform (MIT), meshoptimizer (MIT), sharp (Apache-2.0) and, for Draco, draco3dgltf (Apache-2.0), installed separately.

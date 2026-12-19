@@ -1,0 +1,108 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "kaykit-wagon",
+ "name": "Station wagon",
+ "kind": "suv",
+ "class": "vehicle",
+ "source": "https://kaylousberg.itch.io/city-builder-bits",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Kay Lousberg",
+ "sourcePage": "https://kaylousberg.itch.io/city-builder-bits",
+ "licenseChecked": "2026-12-19",
+ "creditRequired": false,
+ "attribution": "KayKit City Builder Bits by Kay Lousberg (www.kaylousberg.com), CC0 1.0; credit is optional.",
+ "paint": {
+  "material": "paint",
+  "colour": [
+   0,
+   0.4041,
+   0.1404
+  ],
+  "shade": true
+ },
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 4.8,
+  "width": 1.9,
+  "height": 1.65,
+  "wheelbase": 2.567,
+  "trackFront": 1.596,
+  "trackRear": 1.596,
+  "wheelRadius": 0.323
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.798,
+    0.323,
+    -1.283
+   ],
+   "radius": 0.323
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.798,
+    0.323,
+    -1.283
+   ],
+   "radius": 0.323
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.798,
+    0.323,
+    1.283
+   ],
+   "radius": 0.323
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.798,
+    0.323,
+    1.283
+   ],
+   "radius": 0.323
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "kaykit-wagon.lod0.glb",
+   "triangles": 1234,
+   "budget": 8000,
+   "bytes": 30372,
+   "sha256": "ed7f18d5a5b7235f17d75f9e57056a8ed844a776d0498447b49b3c9dfd233d26",
+   "textureSize": 512,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "kaykit-wagon.lod1.glb",
+   "triangles": 1148,
+   "budget": 3000,
+   "bytes": 27836,
+   "sha256": "cc1df51fa75cc93df68cc7b8521d1c31e81298a06caffe959e756739f5e684e8",
+   "textureSize": 256,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "kaykit-wagon.lod2.glb",
+   "triangles": 1148,
+   "budget": 1500,
+   "bytes": 26668,
+   "sha256": "d3b9a199a384409e032ab86c384def1ad17bac5b636e22aca2e1827a1a357613",
+   "textureSize": 128,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  }
+ ]
+}

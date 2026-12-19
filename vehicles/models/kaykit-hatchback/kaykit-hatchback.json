@@ -1,0 +1,108 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "kaykit-hatchback",
+ "name": "Hatchback",
+ "kind": "sedan",
+ "class": "vehicle",
+ "source": "https://kaylousberg.itch.io/city-builder-bits",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Kay Lousberg",
+ "sourcePage": "https://kaylousberg.itch.io/city-builder-bits",
+ "licenseChecked": "2026-12-19",
+ "creditRequired": false,
+ "attribution": "KayKit City Builder Bits by Kay Lousberg (www.kaylousberg.com), CC0 1.0; credit is optional.",
+ "paint": {
+  "material": "paint",
+  "colour": [
+   1,
+   0.0508,
+   0.0633
+  ],
+  "shade": true
+ },
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 4.1,
+  "width": 1.8,
+  "height": 1.5,
+  "wheelbase": 2.551,
+  "trackFront": 1.512,
+  "trackRear": 1.512,
+  "wheelRadius": 0.294
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.756,
+    0.294,
+    -1.276
+   ],
+   "radius": 0.294
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.756,
+    0.294,
+    -1.276
+   ],
+   "radius": 0.294
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.756,
+    0.294,
+    1.276
+   ],
+   "radius": 0.294
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.756,
+    0.294,
+    1.276
+   ],
+   "radius": 0.294
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "kaykit-hatchback.lod0.glb",
+   "triangles": 1194,
+   "budget": 8000,
+   "bytes": 29480,
+   "sha256": "ec925b47a12a067333caf4d2bbf8e8168be6f5cff6c3d06c669ea6847a8dd269",
+   "textureSize": 512,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "kaykit-hatchback.lod1.glb",
+   "triangles": 1119,
+   "budget": 3000,
+   "bytes": 27088,
+   "sha256": "4cb7dc88750f8b9d3145c65b6c0bb302a23166d87c9e3683b1dc17b0db96930b",
+   "textureSize": 256,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "kaykit-hatchback.lod2.glb",
+   "triangles": 1119,
+   "budget": 1500,
+   "bytes": 25920,
+   "sha256": "1e6fe7677b72d60f20f9dc89349ed281f3995b28b543489bcec7c2b7050fb320",
+   "textureSize": 128,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  }
+ ]
+}

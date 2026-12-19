@@ -1,0 +1,99 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "kaykit-taxi",
+ "name": "Taxi",
+ "kind": "taxi",
+ "class": "vehicle",
+ "source": "https://kaylousberg.itch.io/city-builder-bits",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Kay Lousberg",
+ "sourcePage": "https://kaylousberg.itch.io/city-builder-bits",
+ "licenseChecked": "2026-12-19",
+ "creditRequired": false,
+ "attribution": "KayKit City Builder Bits by Kay Lousberg (www.kaylousberg.com), CC0 1.0; credit is optional.",
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 4.6,
+  "width": 1.85,
+  "height": 1.65,
+  "wheelbase": 2.46,
+  "trackFront": 1.554,
+  "trackRear": 1.554,
+  "wheelRadius": 0.275
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.777,
+    0.275,
+    -1.23
+   ],
+   "radius": 0.275
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.777,
+    0.275,
+    -1.23
+   ],
+   "radius": 0.275
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.777,
+    0.275,
+    1.23
+   ],
+   "radius": 0.275
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.777,
+    0.275,
+    1.23
+   ],
+   "radius": 0.275
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "kaykit-taxi.lod0.glb",
+   "triangles": 1256,
+   "budget": 8000,
+   "bytes": 29320,
+   "sha256": "74a40c3ef9fe35328f7d3407a10aee8122873697e83a24269b69c65827c95f77",
+   "textureSize": 512,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "kaykit-taxi.lod1.glb",
+   "triangles": 1128,
+   "budget": 3000,
+   "bytes": 26468,
+   "sha256": "08700ae6824adbd33aff508a94d84bc7ae08cec12482ba623dddee5f29152376",
+   "textureSize": 256,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "kaykit-taxi.lod2.glb",
+   "triangles": 1128,
+   "budget": 1500,
+   "bytes": 25300,
+   "sha256": "cd01775a7b247db2c9357f0169fe780990965d4c7774bd3e15b40e3b2c4aa923",
+   "textureSize": 128,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  }
+ ]
+}
