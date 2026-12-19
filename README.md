@@ -1,6 +1,8 @@
 # Drive Assets
 
-Open, generic vehicle models for [Drive World](https://github.com/drive-world): sedan, SUV, pickup, van and box truck, described as simple primitives so any renderer can rebuild them.
+**Rushdun** · Autonomous driving simulator - Don't rush, deliver standards.
+
+Open, generic vehicle models for [Rushdun](https://rushdun.github.io/) ([github.com/rushdun](https://github.com/rushdun)): sedan, SUV, pickup, van and box truck, described as simple primitives so any renderer can rebuild them.
 
 | File | Contents |
 |---|---|
