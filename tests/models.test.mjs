@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import {
-  KINDS, LICENSES, licenseProblem, buildSidecar, buildManifest, checkModel, creditLine, deniedNames, isPersonKind,
+  KINDS, LICENSES, REAL_LICENSES, licenseProblem, buildSidecar, buildManifest, checkModel, creditLine, deniedNames, isPersonKind,
 } from '../tools/fbx-to-glb/lib.mjs';
 import { checkSources, licenseText, creditsTable, replaceBetween } from '../tools/fbx-to-glb/build-models.mjs';
 
@@ -58,13 +58,19 @@ test('each source pack names its author page, licence statement, check date and 
 test('every listed model is built, within its budgets, with its licence text kept beside it', () => {
   // @verifies AST-12
   assert.equal(manifest.format, 'drive-vehicle-models');
-  assert.deepEqual(manifest.models.map((m) => m.id).sort(), sources.models.map((m) => m.id).sort());
+  // real vehicle models (docs/real-vehicle-models.md) are not in sources.json
+  assert.deepEqual(manifest.models.filter((m) => !m.vehicle).map((m) => m.id).sort(), sources.models.map((m) => m.id).sort());
   for (const m of manifest.models) {
     const side = JSON.parse(read(`vehicles/models/${m.sidecar}`));
-    const lp = licenseProblem(side.license);
-    assert.equal(lp, null, m.id);
-    assert.ok(existsSync(join(models, m.id, 'LICENSE-source.txt')), `${m.id} licence text`);
-    assert.match(read(`vehicles/models/${m.id}/LICENSE-source.txt`), new RegExp(side.license === 'CC0-1.0' ? 'CC0' : 'CC-By 4\\.0|CC-BY-4\\.0'), m.id);
+    if (m.vehicle) {
+      assert.ok(REAL_LICENSES[side.license], m.id);
+      assert.match(read(`vehicles/models/${m.id}/LICENSE.txt`), new RegExp(side.license.replace(/[.-]/g, '\\$&')), m.id);
+    } else {
+      const lp = licenseProblem(side.license);
+      assert.equal(lp, null, m.id);
+      assert.ok(existsSync(join(models, m.id, 'LICENSE-source.txt')), `${m.id} licence text`);
+      assert.match(read(`vehicles/models/${m.id}/LICENSE-source.txt`), new RegExp(side.license === 'CC0-1.0' ? 'CC0' : 'CC-By 4\\.0|CC-BY-4\\.0'), m.id);
+    }
     assert.equal(m.files.length, 3, m.id);
     const lods = side.lods.map((l, i) => {
       const bytes = readFileSync(join(models, m.files[i]));
@@ -76,7 +82,7 @@ test('every listed model is built, within its budgets, with its licence text kep
     assert.deepEqual(checkModel(side, lods), [], m.id);
     assert.ok(KINDS[m.kind], m.id);
     assert.equal(m.class, KINDS[m.kind].class);
-    assert.deepEqual(deniedNames([m.name, m.id]), [], m.id);
+    assert.deepEqual(deniedNames(m.vehicle ? [m.id] : [m.name, m.id]), [], m.id);
   }
   // one model at least for these kinds
   const kinds = new Set(manifest.models.map((m) => m.kind));

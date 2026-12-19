@@ -7,13 +7,13 @@ Every model listed in vehicles/index.json exists and equals the output of tools/
 Every model follows the drive-vehicle schema, uses known materials, has a paint part, and every shape stays within the model's stated dimensions. Method: T.
 
 ### AST-03: Generic designs
-No model carries a real maker's name, badge, logo or recognisable design. Method: D.
+No generic model (vehicles/*.json) or third-party pack model carries a real maker's name, badge, logo or recognisable design; real vehicle models follow AST-15 and AST-16. Method: D.
 
 ### AST-04: Levels of detail within budgets
 tools/fbx-to-glb makes three levels of detail per converted model, each at or under its triangle budget (defaults 20000, 6000 and 1500, or per road-user kind: cars 8000, 3000 and 1500; trucks and buses 12000, 4000 and 2000; two-wheelers and people 4000, 1500 and 800) with textures no larger than the level's size (1024, 512 and 256 by default); each level aims at no more than half the triangles of the one before; budgets, sizes and the step are options. Method: T.
 
 ### AST-05: Badges, logos and decals removed
-The conversion removes objects, meshes and materials whose names match a configurable filter (default badge, logo, emblem, decal, brand, plate), and drops cameras, lights, empties, collision meshes (UCX_, UBX_, USP_, UCP_) and level-of-detail copies, reporting each removal. Method: T.
+The conversion removes objects, meshes and materials whose names match a configurable filter (default badge, logo, emblem, decal, brand, plate), and drops cameras, lights, empties, collision meshes (UCX_, UBX_, USP_, UCP_, collision_) and level-of-detail copies, reporting each removal. Method: T.
 
 ### AST-06: Wheels named by position
 Wheels stay separate nodes with their origin at the wheel centre, named wheel_fl, wheel_fr, wheel_rl and wheel_rr (wheel_m1l and so on for middle axles, a trailing number for twin tyres) from their position. Method: T.
@@ -41,3 +41,9 @@ CREDITS.md lists every converted model with its author, source page and licence,
 
 ### AST-14: Pipeline inputs, size, pose and paint
 The pipeline reads FBX, glTF, GLB and OBJ files; it can scale a model to a length, width and height (wheels stay round), bake one frame of a skinned model's animation, and move the faces painted in the body colour of a texture atlas, or named materials, to a "paint" material whose shading is kept in vertex colours. Method: T.
+
+### AST-15: Real vehicle model metadata and scale
+A real vehicle model's sidecar carries a vehicle block (make, model, model year, body type, stated length, width, height, wheelbase and front and rear track, mass or null) and its licence (AGPL-3.0-or-later, CC0-1.0, CC-BY-4.0 or CC-BY-3.0), licence URL, author, source page for CC licences, provenance statement, contributor and markings; its id is <make>-<model>-<year>, its kind is a vehicle kind, it has a paint material and at least four wheels (two for a motorcycle); measured length, wheelbase and track are within 2 % or 3 cm of the stated values, width within that under and 35 cm over, height within that under and 10 cm over; each level stays within its kind's triangle budget and texture size and under 300 KB. Sidecars without a vehicle block are checked as before. Method: T.
+
+### AST-16: Real vehicle model source file and parts
+check.mjs reads a real vehicle model's source/<id>.glb and confirms glTF 2.0, at most 20 MB and 300,000 triangles, only the allowed extensions, PNG, JPEG or WebP textures of at most 4096 px, no animations, skins or cameras, a paint material, wheel nodes, node names from the part list (wheels, doors and lids, lights, mirrors, steering wheel) wherever a reserved prefix is used, and 1 to 16 closed convex collision_ hulls of at most 255 vertices each and 1000 triangles together, with no material other than collision; the converter takes the metadata with --vehicle and drops collision_ hulls from the levels of detail, and the check fails if a level carries one. Method: T.

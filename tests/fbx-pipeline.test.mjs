@@ -45,8 +45,8 @@ test('name filter removes badges, logos, decals and plates', () => {
   assert.ok(tool('blender_import.py').includes(`DEFAULT_DENY = r"${DEFAULTS.deny}"`));
   assert.ok(tool('convert.sh').includes(`deny='${DEFAULTS.deny}'`));
   assert.ok(tool('blender_import.py').includes(`DEFAULT_WHEEL = r"${DEFAULTS.wheel}"`));
-  // Collision meshes and LOD copies Unreal exports are dropped by name.
-  assert.match(tool('blender_import.py'), /COLLISION = re\.compile\(r"\^\(UCX\|UBX\|USP\|UCP\)_"/);
+  // Collision meshes (Unreal's and collision_ hulls) and LOD copies are dropped by name.
+  assert.match(tool('blender_import.py'), /COLLISION = re\.compile\(r"\^\(UCX\|UBX\|USP\|UCP\|collision\)_"/);
   for (const n of ['Wheel_Front_Left', 'SM_Tire_FL', 'tyre_rr', 'Rim_02', 'wheel_0']) assert.ok(isWheelName(n), n);
   for (const n of ['SteeringWheel', 'steering_wheel', 'Trim_Chrome', 'Body']) assert.ok(!isWheelName(n), n);
 });

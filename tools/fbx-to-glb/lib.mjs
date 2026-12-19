@@ -3,7 +3,8 @@
 //
 // Pure helpers for the model pipeline (FBX, glTF, GLB or OBJ in; glb levels
 // of detail out): options, level-of-detail planning, wheel naming, name
-// filters, licences, the sidecar, the manifest and the summary table.
+// filters, licences, the sidecar, the manifest, the summary table and the
+// checks for real vehicle models (metadata, scale, part names, source file).
 // No dependencies, so the tests run without installing anything.
 
 import { join } from 'node:path';
@@ -48,6 +49,187 @@ export function licenseProblem(id) {
   if (/(^|-)(NC|ND|SA)(-|$)/i.test(id)) return `${id} has a non-commercial, no-derivatives or share-alike term`;
   if (!LICENSES[id]) return `${id} is not one of ${Object.keys(LICENSES).join(', ')}`;
   return null;
+}
+
+// Real vehicle models (docs/real-vehicle-models.md). Own work comes under
+// this repository's licence; models by others under CC0 or CC BY.
+export const REAL_LICENSES = Object.freeze({
+  'AGPL-3.0-or-later': { url: 'https://www.gnu.org/licenses/agpl-3.0.html', credit: true },
+  'CC0-1.0': LICENSES['CC0-1.0'],
+  'CC-BY-4.0': LICENSES['CC-BY-4.0'],
+  'CC-BY-3.0': LICENSES['CC-BY-3.0'],
+});
+
+export const BODY_TYPES = Object.freeze([
+  'sedan', 'hatchback', 'estate', 'coupe', 'convertible', 'suv', 'crossover', 'pickup', 'van', 'minivan',
+  'bus', 'truck', 'motorcycle', 'other',
+]);
+
+// Node names with a meaning: parts an app moves or lights up. A name that
+// starts with one of these prefixes must be one of the names listed.
+export const PART_NAMES = Object.freeze({
+  doors: ['door_fl', 'door_fr', 'door_rl', 'door_rr', 'door_sl', 'door_sr', 'door_bl', 'door_br', 'tailgate', 'boot', 'bonnet', 'charge_port', 'fuel_flap'],
+  lights: ['headlight_l', 'headlight_r', 'taillight_l', 'taillight_r', 'brake_l', 'brake_r', 'brake_c',
+    'indicator_fl', 'indicator_fr', 'indicator_rl', 'indicator_rr', 'reverse_l', 'reverse_r', 'fog_fl', 'fog_fr', 'fog_rl', 'fog_rr'],
+  mirrors: ['mirror_l', 'mirror_r'],
+  steering: ['steering_wheel'],
+});
+const PART_SET = new Set(Object.values(PART_NAMES).flat());
+const RESERVED_PREFIX = /^(wheel|door|headlight|taillight|brake|indicator|reverse|fog|mirror|collision|steering)_/;
+export const COLLISION_NAME = /^collision_[a-z0-9_]+$/;
+
+// Limits for a real vehicle model's source file and collision hulls.
+export const REAL_LIMITS = Object.freeze({
+  sourceBytes: 20 * 1024 * 1024,
+  sourceTriangles: 300000,
+  sourceTexture: 4096,
+  lodBytes: 300 * 1024,
+  collisionHulls: 16,
+  collisionVertices: 255,
+  collisionTriangles: 1000,
+  imageTypes: ['image/png', 'image/jpeg', 'image/webp'],
+  extensions: ['KHR_materials_emissive_strength', 'KHR_materials_clearcoat', 'KHR_materials_transmission', 'KHR_materials_ior',
+    'KHR_materials_specular', 'KHR_texture_transform', 'KHR_mesh_quantization', 'EXT_texture_webp', 'EXT_meshopt_compression',
+    'KHR_draco_mesh_compression'],
+});
+
+// Stated against measured size: length, wheelbase and track within 2 % or
+// 3 cm; width may be up to 35 cm over (mirrors), height up to 10 cm over
+// (roof rails, aerials).
+export const SCALE_TOLERANCE = Object.freeze({ relative: 0.02, absolute: 0.03, widthOver: 0.35, heightOver: 0.1 });
+
+/** Why a node name cannot be used in a real vehicle model, or null. */
+export function partNameProblem(name) {
+  if (typeof name !== 'string' || !name) return 'unnamed node';
+  if (WHEEL_NAME.test(name) || PART_SET.has(name) || COLLISION_NAME.test(name)) return null;
+  if (RESERVED_PREFIX.test(name) || /^(tailgate|boot|bonnet|charge_port|fuel_flap)/.test(name)) return `${name} uses a reserved part prefix but is not a listed part name`;
+  return null;
+}
+
+/** Lower case ascii with hyphens, as used in model ids. */
+export function slug(text) {
+  return String(text ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+/** The model id for a make, model and year: <make>-<model>-<year>. */
+export const realModelId = (make, model, year) => `${slug(make)}-${slug(model)}-${year}`;
+
+const isHttps = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u);
+const positive = (n) => typeof n === 'number' && Number.isFinite(n) && n > 0;
+
+/**
+ * Checks the metadata a contributor writes for a real vehicle model (the
+ * --vehicle file): returns a list of problems.
+ */
+export function vehicleMetaProblems(m, { year = new Date().getFullYear() } = {}) {
+  const p = [];
+  if (!m || typeof m !== 'object') return ['no vehicle metadata'];
+  for (const k of ['make', 'model', 'bodyType', 'author', 'contributor', 'provenance', 'license', 'licenseUrl']) {
+    if (typeof m[k] !== 'string' || !m[k].trim()) p.push(`vehicle metadata has no ${k}`);
+  }
+  if (!Number.isInteger(m.modelYear) || m.modelYear < 1886 || m.modelYear > year + 1) p.push(`model year ${m.modelYear} is not a year from 1886 to ${year + 1}`);
+  if (m.bodyType && !BODY_TYPES.includes(m.bodyType)) p.push(`body type ${m.bodyType} is not one of ${BODY_TYPES.join(', ')}`);
+  const d = m.dimensions || {};
+  for (const k of ['length', 'width', 'height', 'wheelbase', 'trackFront', 'trackRear']) if (!positive(d[k])) p.push(`stated ${k} is missing or not a positive number of metres`);
+  if (positive(d.length) && d.length > 30) p.push(`stated length ${d.length} m is over 30 m (units?)`);
+  if (m.mass !== undefined && m.mass !== null && !(positive(m.mass) && m.mass >= 50 && m.mass <= 60000)) p.push(`mass ${m.mass} is not a kerb mass in kilograms (50 to 60000), or null`);
+  if (m.license && !REAL_LICENSES[m.license]) p.push(`licence ${m.license} is not one of ${Object.keys(REAL_LICENSES).join(', ')}`);
+  if (m.licenseUrl !== undefined && !isHttps(m.licenseUrl)) p.push('licence URL is not an https address');
+  if (m.license && m.license !== 'AGPL-3.0-or-later' && !isHttps(m.sourcePage)) p.push(`a ${m.license} model needs the https address of its source page`);
+  if (m.sourcePage !== undefined && !isHttps(m.sourcePage)) p.push('source page is not an https address');
+  if (typeof m.provenance === 'string' && m.provenance.trim().length < 40) p.push('provenance statement is shorter than 40 characters');
+  const mk = m.markings;
+  if (!mk || typeof mk !== 'object' || typeof mk.removed !== 'boolean') p.push('markings must say whether badges, logos, wordmarks and plates were removed');
+  else if (!mk.removed && !(typeof mk.rights === 'string' && mk.rights.trim().length >= 20 && isHttps(mk.rightsUrl))) p.push('markings kept: a rights statement and the https address of the proof are needed');
+  return p;
+}
+
+// Compares the stated dimensions with the measured ones.
+export function scaleProblems(stated, measured, tol = SCALE_TOLERANCE) {
+  const p = [];
+  const t = (v) => Math.max(tol.absolute, Math.abs(v) * tol.relative);
+  for (const k of ['length', 'wheelbase', 'trackFront', 'trackRear']) {
+    if (!positive(stated?.[k])) continue;
+    if (!positive(measured?.[k])) { p.push(`measured ${k} is missing`); continue; }
+    if (Math.abs(measured[k] - stated[k]) > t(stated[k])) p.push(`${k} measures ${measured[k]} m, stated ${stated[k]} m (tolerance ${t(stated[k]).toFixed(3)} m)`);
+  }
+  for (const [k, over] of [['width', tol.widthOver], ['height', tol.heightOver]]) {
+    if (!positive(stated?.[k])) continue;
+    if (!positive(measured?.[k])) { p.push(`measured ${k} is missing`); continue; }
+    if (measured[k] < stated[k] - t(stated[k]) || measured[k] > stated[k] + over + t(stated[k])) {
+      p.push(`${k} measures ${measured[k]} m, stated ${stated[k]} m (allowed ${(stated[k] - t(stated[k])).toFixed(3)} to ${(stated[k] + over + t(stated[k])).toFixed(3)} m)`);
+    }
+  }
+  return p;
+}
+
+/** True when every vertex lies on or behind every face plane (a closed convex hull). */
+export function isConvex(positions, indices, tolerance = 1e-4) {
+  const v = (i) => [positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2]];
+  const n = positions.length / 3;
+  if (n < 4 || indices.length < 12) return false;
+  let cx = 0; let cy = 0; let cz = 0;
+  for (let i = 0; i < n; i++) { cx += positions[i * 3]; cy += positions[i * 3 + 1]; cz += positions[i * 3 + 2]; }
+  const c = [cx / n, cy / n, cz / n];
+  let size = 0;
+  for (let i = 0; i < n; i++) size = Math.max(size, Math.hypot(positions[i * 3] - c[0], positions[i * 3 + 1] - c[1], positions[i * 3 + 2] - c[2]));
+  const tol = tolerance * Math.max(size, 1e-9);
+  for (let f = 0; f < indices.length; f += 3) {
+    const a = v(indices[f]); const b = v(indices[f + 1]); const d = v(indices[f + 2]);
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    const w = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
+    let nx = u[1] * w[2] - u[2] * w[1]; let ny = u[2] * w[0] - u[0] * w[2]; let nz = u[0] * w[1] - u[1] * w[0];
+    const len = Math.hypot(nx, ny, nz);
+    if (len < 1e-12) continue;
+    nx /= len; ny /= len; nz /= len;
+    // face the plane away from the centre, whatever the winding
+    if ((c[0] - a[0]) * nx + (c[1] - a[1]) * ny + (c[2] - a[2]) * nz > 0) { nx = -nx; ny = -ny; nz = -nz; }
+    for (let i = 0; i < n; i++) {
+      if ((positions[i * 3] - a[0]) * nx + (positions[i * 3 + 1] - a[1]) * ny + (positions[i * 3 + 2] - a[2]) * nz > tol) return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Checks a real vehicle model's source file, from what was read back:
+ * { version, bytes, triangles, extensions, nodes: [names], materials: [names],
+ *   images: [{ mimeType, width, height }], animations, skins, cameras,
+ *   collision: [{ name, vertices, triangles, convex, material }] }.
+ */
+export function checkSource(s) {
+  const p = [];
+  const L = REAL_LIMITS;
+  if (s.version !== '2.0') p.push(`source is glTF ${s.version}, not 2.0`);
+  if (s.bytes > L.sourceBytes) p.push(`source is ${(s.bytes / 1048576).toFixed(1)} MB, over ${L.sourceBytes / 1048576} MB`);
+  if (s.triangles > L.sourceTriangles) p.push(`source has ${s.triangles} triangles, over ${L.sourceTriangles}`);
+  for (const e of s.extensions || []) if (!L.extensions.includes(e)) p.push(`source uses ${e}, which is not an allowed extension`);
+  if (s.animations) p.push('source has animations; parts move from their pivots instead');
+  if (s.skins) p.push('source has skins');
+  if (s.cameras) p.push('source has cameras');
+  for (const img of s.images || []) {
+    if (!L.imageTypes.includes(img.mimeType)) p.push(`source image type ${img.mimeType || 'unknown'} is not PNG, JPEG or WebP`);
+    if (img.width > L.sourceTexture || img.height > L.sourceTexture) p.push(`source texture ${img.width}x${img.height} is over ${L.sourceTexture} px`);
+  }
+  for (const n of s.nodes || []) { const np = partNameProblem(n); if (np) p.push(np); }
+  const bad = deniedNames(s.nodes || []).concat(deniedNames(s.materials || []));
+  if (bad.length) p.push(`source names match the name filter: ${[...new Set(bad)].join(', ')}`);
+  if (!(s.materials || []).some((m) => /^paint/.test(m))) p.push('source has no paint material');
+  const wheels = (s.nodes || []).filter((n) => WHEEL_NAME.test(n));
+  if (wheels.length < 2) p.push('source has fewer than two wheel nodes named wheel_<axle><side>');
+  const hulls = s.collision || [];
+  if (!hulls.length) p.push('source has no collision_ hull');
+  if (hulls.length > L.collisionHulls) p.push(`${hulls.length} collision hulls, over ${L.collisionHulls}`);
+  let tris = 0;
+  for (const h of hulls) {
+    tris += h.triangles;
+    if (h.vertices > L.collisionVertices) p.push(`${h.name} has ${h.vertices} vertices, over ${L.collisionVertices}`);
+    if (!h.convex) p.push(`${h.name} is not a closed convex hull`);
+    if (h.material && h.material !== 'collision') p.push(`${h.name} uses material ${h.material}; collision hulls have no material or one named collision`);
+  }
+  if (tris > L.collisionTriangles) p.push(`collision hulls have ${tris} triangles, over ${L.collisionTriangles}`);
+  return p;
 }
 
 // Intended inputs. Display names are generic; the blueprint id is the source.
@@ -189,13 +371,19 @@ export function creditLine({ name, author, license, sourcePage }) {
 // The <id>.json sidecar written next to the levels of detail. Without a
 // licence object the source is a CARLA blueprint (CC-BY, see LICENSE).
 // licence: { id, url, author, sourcePage, attribution, checked }.
-export function buildSidecar({ id, name, kind, blueprint, source, license, bounds, wheels = [], lods, paint = null }) {
+export function buildSidecar({ id, name, kind, blueprint, source, license, bounds, wheels = [], lods, paint = null, vehicle = null }) {
   validateId(id);
+  if (vehicle) {
+    const vp = vehicleMetaProblems(vehicle);
+    if (vp.length) throw new Error(`vehicle metadata: ${vp.join('; ')}`);
+    if (license) throw new Error('pass the licence in the vehicle metadata, not with --license');
+    if (!kind) throw new Error('a real vehicle model needs --kind');
+  }
   const preset = PRESETS[id] || {};
-  const label = name || preset.name;
+  const label = name || preset.name || (vehicle ? `${vehicle.make} ${vehicle.model} (${vehicle.modelYear})` : undefined);
   const bp = blueprint || preset.blueprint;
   if (!label) throw new Error(`no display name for "${id}"; pass --name`);
-  if (!bp && !source && !license?.sourcePage) throw new Error(`no source for "${id}"; pass --blueprint or --source`);
+  if (!bp && !source && !license?.sourcePage && !vehicle) throw new Error(`no source for "${id}"; pass --blueprint or --source`);
   if (kind !== undefined && !KINDS[kind]) throw new Error(`kind "${kind}" is not one of ${Object.keys(KINDS).join(', ')}`);
   if (license) {
     const lp = licenseProblem(license.id);
@@ -210,7 +398,27 @@ export function buildSidecar({ id, name, kind, blueprint, source, license, bound
     height: r3(max[1] - min[1]),
     ...axleGeometry(wheels),
   };
-  const lic = license
+  const lic = vehicle
+    ? {
+      license: vehicle.license,
+      licenseUrl: vehicle.licenseUrl,
+      author: vehicle.author,
+      ...(vehicle.sourcePage ? { sourcePage: vehicle.sourcePage } : {}),
+      creditRequired: REAL_LICENSES[vehicle.license].credit,
+      attribution: `${label} model by ${vehicle.author}, licensed ${vehicle.license} (${vehicle.licenseUrl}).`,
+      contributor: vehicle.contributor,
+      provenance: vehicle.provenance,
+      markings: vehicle.markings,
+      vehicle: {
+        make: vehicle.make,
+        model: vehicle.model,
+        modelYear: vehicle.modelYear,
+        bodyType: vehicle.bodyType,
+        dimensions: vehicle.dimensions,
+        mass: vehicle.mass ?? null,
+      },
+    }
+    : license
     ? {
       license: license.id,
       licenseUrl: license.url || LICENSES[license.id].url,
@@ -232,7 +440,7 @@ export function buildSidecar({ id, name, kind, blueprint, source, license, bound
     id,
     name: label,
     ...(kind ? { kind, class: KINDS[kind].class } : {}),
-    source: source || license?.sourcePage || `CARLA ${bp}, exported by the author`,
+    source: source || license?.sourcePage || vehicle?.sourcePage || (vehicle ? `Own work by ${vehicle.author}` : `CARLA ${bp}, exported by the author`),
     ...lic,
     ...(paint ? { paint } : {}),
     frame: 'metres; origin on the ground under the middle of the axles; x right, y up, forward is -z',
@@ -301,22 +509,55 @@ export const NO_BLENDER = [
 
 const WHEEL_NAME = /^wheel_(f|r|m\d+)(l|r)\d*$/;
 
+// The real-vehicle fields of a sidecar: metadata, licence, measured size
+// against stated size, paint and wheels.
+export function realSidecarProblems(sidecar, opts) {
+  const v = sidecar.vehicle || {};
+  const meta = {
+    ...v,
+    license: sidecar.license,
+    licenseUrl: sidecar.licenseUrl,
+    author: sidecar.author,
+    sourcePage: sidecar.sourcePage,
+    contributor: sidecar.contributor,
+    provenance: sidecar.provenance,
+    markings: sidecar.markings,
+  };
+  if (meta.sourcePage === undefined) delete meta.sourcePage;
+  const p = vehicleMetaProblems(meta, opts);
+  if (!sidecar.kind) p.push('a real vehicle model needs a kind');
+  else if (KINDS[sidecar.kind]?.class !== 'vehicle' || sidecar.kind === 'cyclist') p.push(`kind ${sidecar.kind} is not a vehicle kind`);
+  if (!sidecar.paint) p.push('no paint material');
+  const n = (sidecar.wheels || []).length;
+  if (n < (sidecar.kind === 'motorcycle' ? 2 : 4)) p.push(`${n} wheels found; a ${sidecar.kind || 'vehicle'} needs at least ${sidecar.kind === 'motorcycle' ? 2 : 4}`);
+  if (sidecar.id && v.make && v.model && v.modelYear && sidecar.id !== realModelId(v.make, v.model, v.modelYear)) {
+    p.push(`model id ${sidecar.id} is not ${realModelId(v.make, v.model, v.modelYear)} (<make>-<model>-<year>)`);
+  }
+  p.push(...scaleProblems(v.dimensions, sidecar.dimensions));
+  return p;
+}
+
 // Checks one converted model. Input: the sidecar and, per level, what was
 // read back from its file: { file, bytes, sha256, triangles, names, extensions,
-// bounds: [min, max], textureSizes: [[w, h]], wheelNodes: [names] }.
+// bounds: [min, max], textureSizes: [[w, h]], wheelNodes: [names], nodes: [names] }.
 // Returns a list of problems; empty means the model passes.
 export function checkModel(sidecar, lods, { deny = DEFAULTS.deny, groundTolerance = 0.01 } = {}) {
   const p = [];
   if (sidecar.format !== 'drive-vehicle-model' || sidecar.version !== 1) p.push('sidecar format is not drive-vehicle-model version 1');
   for (const k of ['id', 'name', 'source', 'license', 'attribution']) if (!sidecar[k]) p.push(`sidecar has no ${k}`);
-  const lp = sidecar.license ? licenseProblem(sidecar.license) : null;
-  if (lp) p.push(`licence: ${lp}`);
-  if (sidecar.license && sidecar.license !== 'CC-BY') {
-    for (const k of ['author', 'sourcePage', 'licenseUrl', 'licenseChecked']) if (!sidecar[k]) p.push(`sidecar has no ${k}`);
+  const real = Boolean(sidecar.vehicle);
+  if (real) {
+    p.push(...realSidecarProblems(sidecar));
+  } else {
+    const lp = sidecar.license ? licenseProblem(sidecar.license) : null;
+    if (lp) p.push(`licence: ${lp}`);
+    if (sidecar.license && sidecar.license !== 'CC-BY') {
+      for (const k of ['author', 'sourcePage', 'licenseUrl', 'licenseChecked']) if (!sidecar[k]) p.push(`sidecar has no ${k}`);
+    }
+    const dn = deniedNames([sidecar.name], deny);
+    if (dn.length) p.push(`display name matches the name filter: ${dn.join(', ')}`);
   }
   if (sidecar.kind !== undefined && !KINDS[sidecar.kind]) p.push(`kind ${sidecar.kind} is not known`);
-  const dn = deniedNames([sidecar.name], deny);
-  if (dn.length) p.push(`display name matches the name filter: ${dn.join(', ')}`);
   const d = sidecar.dimensions || {};
   if (isPersonKind(sidecar.kind)) {
     if (!(d.height >= 0.8 && d.height <= 2.2)) p.push(`height ${d.height} m is outside 0.8..2.2 m for a person (units?)`);
@@ -354,6 +595,15 @@ export function checkModel(sidecar, lods, { deny = DEFAULTS.deny, groundToleranc
     if (!s.compression) p.push(`${tag}: no mesh compression`);
     const bad = deniedNames(l.names || [], deny);
     if (bad.length) p.push(`${tag}: names match the name filter: ${bad.join(', ')}`);
+    const hulls = (l.names || []).filter((n) => /^collision_/.test(n));
+    if (hulls.length) p.push(`${tag}: collision hulls belong in the source file only: ${[...new Set(hulls)].join(', ')}`);
+    if (real) {
+      const k = KINDS[sidecar.kind];
+      if (k && s.budget > k.budgets[i]) p.push(`${tag}: budget ${s.budget} is above the ${sidecar.kind} budget ${k.budgets[i]}`);
+      if (k && s.textureSize > k.textures[i]) p.push(`${tag}: texture size ${s.textureSize} is above the ${sidecar.kind} size ${k.textures[i]}`);
+      if (l.bytes > REAL_LIMITS.lodBytes) p.push(`${tag}: ${l.bytes} bytes, over ${REAL_LIMITS.lodBytes}`);
+      for (const n of new Set(l.nodes || [])) { const np = partNameProblem(n); if (np && n !== sidecar.id) p.push(`${tag}: ${np}`); }
+    }
     for (const n of wheelNames) if (!(l.wheelNodes || []).includes(n)) p.push(`${tag}: wheel node ${n} is missing`);
     if (l.bounds) {
       const minY = l.bounds[0][1];
@@ -386,6 +636,7 @@ export function buildManifest(sidecars) {
       sourcePage: s.sourcePage || null,
       creditRequired: s.creditRequired !== false,
       attribution: s.attribution,
+      ...(s.vehicle ? { vehicle: { make: s.vehicle.make, model: s.vehicle.model, modelYear: s.vehicle.modelYear, bodyType: s.vehicle.bodyType } } : {}),
     };
   });
   return { format: 'drive-vehicle-models', version: 1, models };

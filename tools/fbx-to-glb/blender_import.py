@@ -40,7 +40,7 @@ from mathutils import Matrix, Vector
 
 DEFAULT_DENY = r"badge|logo|emblem|decal|brand|plate"
 DEFAULT_WHEEL = r"^(?!.*steer).*(?<![a-z])(wheel|tire|tyre|rim)"
-COLLISION = re.compile(r"^(UCX|UBX|USP|UCP)_", re.I)
+COLLISION = re.compile(r"^(UCX|UBX|USP|UCP|collision)_", re.I)
 LOD_COPY = re.compile(r"_LOD([1-9]\d*)(\.\d+)?$", re.I)
 
 

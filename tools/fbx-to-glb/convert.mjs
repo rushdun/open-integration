@@ -11,7 +11,7 @@
 // --fit, --length, --height, --paint. Optimiser options: --out, --kind,
 // --budgets, --textures, --lod-step, --no-webp, --no-textures, --draco, --name,
 // --blueprint, --source, --license, --license-url, --author, --source-page,
-// --attribution, --checked. --deny goes to both. --keep-raw <file>
+// --attribution, --checked, --vehicle. --deny goes to both. --keep-raw <file>
 // keeps the intermediate glb. Set BLENDER to the Blender executable, or
 // BLENDER_PYTHON to a Python with the bpy module.
 
@@ -26,7 +26,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const BLENDER_OPTS = new Set(['--scale', '--forward', '--wheel', '--pose', '--fit', '--length', '--height', '--paint']);
 const BLENDER_FLAGS = new Set(['--no-join']);
 const OPT_OPTS = new Set(['--out', '--kind', '--budgets', '--textures', '--lod-step', '--name', '--blueprint', '--source',
-  '--license', '--license-url', '--author', '--source-page', '--attribution', '--checked']);
+  '--license', '--license-url', '--author', '--source-page', '--attribution', '--checked', '--vehicle']);
 const OPT_FLAGS = new Set(['--no-webp', '--no-textures', '--draco']);
 
 function isFile(p) {

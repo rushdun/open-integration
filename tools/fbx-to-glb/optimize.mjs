@@ -30,6 +30,9 @@
 //   --source-page <url>    the author's own page the model was taken from
 //   --attribution <text>   credit wording the licence or author asks for
 //   --checked <date>       date the licence was checked, YYYY-MM-DD
+//   --vehicle <file.json>  real vehicle metadata (make, model, year, body type,
+//                          stated dimensions, licence, provenance; see
+//                          docs/real-vehicle-models.md), written into the sidecar
 //   --deny <regex>         names to remove (default badge|logo|emblem|decal|brand|plate)
 
 import { readFileSync, writeFileSync, mkdirSync, statSync } from 'node:fs';
@@ -85,22 +88,24 @@ function parseArgs(argv) {
     else if (a === '--source-page') lic.sourcePage = val();
     else if (a === '--attribution') lic.attribution = val();
     else if (a === '--checked') lic.checked = val();
+    else if (a === '--vehicle') o.vehicleFile = val();
     else if (a.startsWith('--')) throw new Error(`unknown option ${a}`);
     else pos.push(a);
   }
-  if (pos.length !== 2) throw new Error('usage: node tools/fbx-to-glb/optimize.mjs <id> <in.glb> [--kind k] [--out dir] [--budgets a,b,c] [--lod-step f] [--textures a,b,c] [--no-webp] [--no-textures] [--draco] [--name text] [--blueprint id] [--source text] [--license id --author text --source-page url --checked date [--license-url url] [--attribution text]] [--deny regex]');
+  if (pos.length !== 2) throw new Error('usage: node tools/fbx-to-glb/optimize.mjs <id> <in.glb> [--kind k] [--out dir] [--budgets a,b,c] [--lod-step f] [--textures a,b,c] [--no-webp] [--no-textures] [--draco] [--name text] [--blueprint id] [--source text] [--license id --author text --source-page url --checked date [--license-url url] [--attribution text]] [--vehicle file.json] [--deny regex]');
   o.id = validateId(pos[0]);
   o.input = pos[1];
   if (o.kind && !KINDS[o.kind]) throw new Error(`--kind must be one of ${Object.keys(KINDS).join(', ')}`);
   if (!(o.lodStep > 0 && o.lodStep <= 1)) throw new Error('--lod-step must be above 0 and at most 1');
   o.budgets ||= o.kind ? KINDS[o.kind].budgets : DEFAULTS.budgets;
   o.textures ||= o.kind ? KINDS[o.kind].textures : DEFAULTS.textures;
+  if (o.vehicleFile) o.vehicle = JSON.parse(readFileSync(o.vehicleFile, 'utf8'));
   if (Object.keys(lic).length) {
     if (!lic.id) throw new Error('--license is needed with --author, --source-page or --attribution');
     o.license = lic;
     if (!o.source) o.source = lic.sourcePage;
   }
-  if (!PRESETS[o.id] && !o.name && !o.license) throw new Error(`"${o.id}" is not one of ${Object.keys(PRESETS).join(', ')}; pass --name and --blueprint or --source`);
+  if (!PRESETS[o.id] && !o.name && !o.license && !o.vehicle) throw new Error(`"${o.id}" is not one of ${Object.keys(PRESETS).join(', ')}; pass --name and --blueprint or --source`);
   return o;
 }
 
@@ -317,7 +322,7 @@ async function main() {
   }
 
   const sidecar = buildSidecar({
-    id: o.id, name: o.name, kind: o.kind, blueprint: o.blueprint, source: o.source, license: o.license, bounds, wheels, lods: results, paint,
+    id: o.id, name: o.name, kind: o.kind, blueprint: o.blueprint, source: o.source, license: o.license, bounds, wheels, lods: results, paint, vehicle: o.vehicle,
   });
   const sidecarFile = resolve(o.out, o.id, `${o.id}.json`);
   writeFileSync(sidecarFile, `${JSON.stringify(sidecar, null, 1)}\n`);

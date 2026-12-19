@@ -77,7 +77,7 @@ export function creditsTable(manifest, src) {
     const entry = (src.models || []).find((x) => x.id === m.id);
     const pack = entry ? src.packs[entry.pack] : null;
     const credit = m.creditRequired ? m.attribution : `CC0, no credit required; thanks to ${m.author}.`;
-    rows.push(`| ${m.kind} | ${cell(m.name)} | vehicles/models/${m.id} | ${cell(m.author)} | ${pack ? pack.sourcePage : m.sourcePage} | ${m.license} | ${cell(credit)} |`);
+    rows.push(`| ${m.kind} | ${cell(m.name)} | vehicles/models/${m.id} | ${cell(m.author)} | ${pack ? pack.sourcePage : m.sourcePage || 'own work'} | ${m.license} | ${cell(credit)} |`);
   }
   return rows.join('\n');
 }
