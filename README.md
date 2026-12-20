@@ -1,6 +1,25 @@
-# Drive Assets
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.png">
+    <img alt="Rushdun Vehicle Assets" src=".github/assets/banner-dark.png" width="100%">
+  </picture>
+</p>
 
-**Rushdun** · Autonomous driving simulator - Don't rush, deliver standards.
+# Rushdun Vehicle Assets
+
+**Advanced Drive Anywhere Simulator (ADAS/AD)** · Autonomous driving simulator - Don't rush, deliver standards.
+
+<p>
+  <a href="LICENSE"><img alt="licence: AGPL-3.0-or-later" src="https://img.shields.io/badge/licence-AGPL--3.0--or--later-2ee6d6?labelColor=1c2630"></a>
+  <a href="https://github.com/rushdun/drive-assets/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/rushdun/drive-assets/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="CREDITS.md"><img alt="models: CC0 and CC BY" src="https://img.shields.io/badge/models-CC0%20%7C%20CC%20BY-9fd8a8?labelColor=1c2630"></a>
+  <a href="https://rushdun.github.io/"><img alt="site: rushdun.github.io" src="https://img.shields.io/badge/site-rushdun.github.io-5fa8ff?labelColor=1c2630"></a>
+</p>
+
+**[Rushdun](https://rushdun.github.io/)** · **[Prepare & Drive](https://drive-world-studio.pages.dev/)** · **[Visualize](https://drive-world-console.pages.dev/)** · **[Real vehicle models](docs/real-vehicle-models.md)** · **[Credits](CREDITS.md)** · **[Contributing](CONTRIBUTING.md)**
+
+## What it is
 
 Open, generic vehicle models for [Rushdun](https://rushdun.github.io/) ([github.com/rushdun](https://github.com/rushdun)): sedan, SUV, pickup, van and box truck, described as simple primitives so any renderer can rebuild them; and glTF models of cars, a police car, a taxi, a pickup, a motorcycle and a pedestrian from free third-party packs, converted to levels of detail.
 
