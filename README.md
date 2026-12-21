@@ -57,7 +57,7 @@ node tools/trace.mjs .          # requirements traced to tests
 
 ## Licence
 
-AGPL-3.0-or-later. Copyright (C) 2026 Abdul, Hashim. See [LICENSE](LICENSE) and [CONTRIBUTING.md](CONTRIBUTING.md), which includes the contributor licence agreement.
+AGPL-3.0-or-later. Copyright (c) 2026 Hashim Abdul. See [LICENSE](LICENSE) and [CONTRIBUTING.md](CONTRIBUTING.md), which includes the contributor licence agreement.
 
 Models under `vehicles/models/` are not under the AGPL unless their sidecar says so: each keeps its own licence (CC0 1.0 or CC BY), separate from this repository's code and generated files; real vehicle models that are their contributor's own work are licensed AGPL-3.0-or-later. The licence is named in each model's sidecar and `index.json`, with the source's licence text in `LICENSE-source.txt` (third-party packs) or `LICENSE.txt` (real vehicle models) next to the model. CC BY models need their credit wherever they are shown. See [CREDITS.md](CREDITS.md).
 

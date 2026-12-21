@@ -2,7 +2,7 @@
  "format": "drive-vehicle-index",
  "version": 1,
  "license": "AGPL-3.0-or-later",
- "copyright": "Copyright (C) 2026 Abdul, Hashim",
+ "copyright": "Copyright (c) 2026 Hashim Abdul",
  "vehicles": [
   {
    "id": "sedan",

@@ -5,7 +5,7 @@
  "label": "SUV",
  "class": "car",
  "license": "AGPL-3.0-or-later",
- "copyright": "Copyright (C) 2026 Abdul, Hashim",
+ "copyright": "Copyright (c) 2026 Hashim Abdul",
  "frame": "metres; origin on the ground at the body centre; x right, y up, forward is -z",
  "dimensions": {
   "length": 4.8,

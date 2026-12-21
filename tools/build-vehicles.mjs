@@ -71,7 +71,7 @@ export function model(id) {
   }
   return {
     format: 'drive-vehicle', version: 1, id, label: V.label, class: V.class,
-    license: 'AGPL-3.0-or-later', copyright: 'Copyright (C) 2026 Abdul, Hashim',
+    license: 'AGPL-3.0-or-later', copyright: 'Copyright (c) 2026 Hashim Abdul',
     frame: 'metres; origin on the ground at the body centre; x right, y up, forward is -z',
     dimensions: { length: V.l, width: V.w, height: V.h, wheelbase: V.wb },
     parts,
@@ -86,6 +86,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     writeFileSync(join(dir, `${id}.json`), JSON.stringify(model(id), null, 1) + '\n');
     index.push({ id, label: DIMS[id].label, class: DIMS[id].class, file: `${id}.json` });
   }
-  writeFileSync(join(dir, 'index.json'), JSON.stringify({ format: 'drive-vehicle-index', version: 1, license: 'AGPL-3.0-or-later', copyright: 'Copyright (C) 2026 Abdul, Hashim', vehicles: index }, null, 1) + '\n');
+  writeFileSync(join(dir, 'index.json'), JSON.stringify({ format: 'drive-vehicle-index', version: 1, license: 'AGPL-3.0-or-later', copyright: 'Copyright (c) 2026 Hashim Abdul', vehicles: index }, null, 1) + '\n');
   console.log(`wrote ${index.length} models`);
 }
