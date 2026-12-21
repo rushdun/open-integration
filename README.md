@@ -17,7 +17,7 @@
   <a href="https://rushdun.github.io/"><img alt="site: rushdun.github.io" src="https://img.shields.io/badge/site-rushdun.github.io-5fa8ff?labelColor=1c2630"></a>
 </p>
 
-**[Rushdun](https://rushdun.github.io/)** · **[Prepare & Drive](https://rushdun-studio.pages.dev/)** · **[Visualize](https://rushdun-console.pages.dev/)** · **[Real vehicle models](docs/real-vehicle-models.md)** · **[Credits](CREDITS.md)** · **[Contributing](CONTRIBUTING.md)**
+**[Rushdun](https://rushdun.github.io/)** · **[Prepare & Drive](https://rushdun.pages.dev/)** · **[Visualize](https://rushdun-console.pages.dev/)** · **[Real vehicle models](docs/real-vehicle-models.md)** · **[Credits](CREDITS.md)** · **[Contributing](CONTRIBUTING.md)**
 
 ## What it is
 
