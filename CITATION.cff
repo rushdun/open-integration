@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Rushdun: An interactive road game simulator in real cities"
+authors:
+  - family-names: Abdul
+    given-names: Hashim
+url: "https://rushdun.github.io"
+repository-code: "https://github.com/rushdun/drive-assets"
+license: AGPL-3.0-or-later
+preferred-citation:
+  type: software
+  title: "Rushdun: An interactive road game simulator in real cities"
+  authors:
+    - name: "Abdul, Hashim"
+  year: 2026
+  url: "https://rushdun.github.io"
