@@ -2,13 +2,15 @@
 // Drive Assets - Copyright (C) 2026 Abdul, Hashim. See LICENSE.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, copyFileSync, rmSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import {
   KINDS, LICENSES, REAL_LICENSES, licenseProblem, buildSidecar, buildManifest, checkModel, creditLine, deniedNames, isPersonKind,
 } from '../tools/fbx-to-glb/lib.mjs';
-import { checkSources, licenseText, creditsTable, replaceBetween } from '../tools/fbx-to-glb/build-models.mjs';
+import { checkSources, licenseText, creditsTable, replaceBetween, sparsePaths, fetchArchive, sha256File } from '../tools/fbx-to-glb/build-models.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const models = join(root, 'vehicles', 'models');
@@ -39,7 +41,9 @@ test('each source pack names its author page, licence statement, check date and 
   // @verifies AST-11
   for (const [name, pack] of Object.entries(sources.packs)) {
     assert.match(pack.sourcePage, /^https:\/\//, name);
-    assert.match(pack.download, /^https:\/\/github\.com\//, name);
+    if (pack.archive) assert.match(pack.archive.url, /^https:\/\//, name);
+    else assert.match(pack.download, /^https:\/\/github\.com\//, name);
+    if (pack.mirror) assert.equal(pack.license, 'CC0-1.0', name);
     assert.match(pack.checked, /^\d{4}-\d{2}-\d{2}$/, name);
     assert.ok(pack.licenseStatement.length > 20, name);
     assert.deepEqual(deniedNames([pack.title]), [], name);
@@ -53,6 +57,72 @@ test('each source pack names its author page, licence statement, check date and 
   assert.match(text, /## License\nAssets are CC0\./);
   assert.doesNotMatch(text, /more/);
   assert.throws(() => licenseText({ ...pack, licenseFiles: [{ file: 'README.md', from: '## Missing' }] }, (f) => files[f]), /not found/);
+});
+
+test('packs come from a pinned commit, a sparse checkout of one, a mirror of a CC0 pack or an archive pinned by sha256', () => {
+  // @verifies AST-11
+  const base = { title: 'T', author: 'A', sourcePage: 'https://a.example/t', license: 'CC0-1.0', licenseFiles: [{ file: 'LICENSE' }], licenseStatement: 'CC0 licensed, credit optional', attribution: 'T by A, CC0', checked: '2026-12-22' };
+  const src = (pack, models = []) => ({ format: 'drive-model-sources', version: 1, packs: { p: pack }, models });
+  const archive = { url: 'https://a.example/t/pack.zip', sha256: 'a'.repeat(64) };
+  assert.deepEqual(checkSources(src({ ...base, archive })), []);
+  assert.deepEqual(checkSources(src({ ...base, download: 'https://github.com/a/t', commit: 'f'.repeat(40), sparse: true, mirror: 'A copy kept by B, whose metadata names A and CC0 for each model.' })), []);
+  const p = (pack, models) => checkSources(src(pack, models)).join('\n');
+  assert.match(p({ ...base, archive: { url: 'http://a.example/pack.zip', sha256: 'a'.repeat(64) } }), /https address of a \.zip/);
+  assert.match(p({ ...base, archive: { url: 'https://a.example/pack.exe', sha256: 'a'.repeat(64) } }), /\.zip, \.tar\.gz or \.tgz/);
+  assert.match(p({ ...base, archive: { ...archive, sha256: 'abc' } }), /64 lower-case hex/);
+  assert.match(p({ ...base, archive, download: 'https://github.com/a/t', commit: 'f'.repeat(40) }), /either archive or download/);
+  assert.match(p({ ...base }), /no download[\s\S]*no commit/);
+  assert.match(p({ ...base, archive, sparse: true }), /sparse is true or false, for a repository/);
+  assert.match(p({ ...base, archive, license: 'CC-BY-4.0', mirror: 'A copy kept by B, whose metadata names A and CC BY.' }), /only CC0-1\.0 packs may come from a mirror/);
+  assert.match(p({ ...base, archive, mirror: 'a copy' }), /mirror must say/);
+  assert.match(p({ ...base, archive, licenseFiles: [{ file: '../LICENSE' }] }), /not a path inside the pack/);
+  assert.match(p({ ...base, archive }, [{ id: 'a-car', name: 'Car', kind: 'sedan', pack: 'p', file: '/etc/car.glb' }]), /a-car: file \/etc\/car\.glb/);
+  assert.match(p({ ...base, archive }, [{ id: 'a-car', name: 'Car', kind: 'sedan', pack: 'p', file: 'car.glb', licenseFiles: [{ file: 'x/../../y' }] }]), /licenseFiles must list paths/);
+  // a sparse checkout takes the folders of the models and licence files
+  const sparse = src({ ...base, licenseFiles: [{ file: 'LICENSE' }, { file: 'docs/credits.md' }] }, [
+    { id: 'a', pack: 'p', file: 'files/models/van/model.gltf', licenseFiles: [{ file: 'files/models/van/info.json' }] },
+    { id: 'b', pack: 'p', file: 'files/models/bus/model.gltf' }, { id: 'c', pack: 'q', file: 'other/x.glb' },
+  ]);
+  assert.deepEqual(sparsePaths('p', sparse), ['/LICENSE', '/docs/', '/files/models/bus/', '/files/models/van/']);
+  // the licence text names a mirror and adds the model's own licence files
+  const text = licenseText({ ...base, download: 'https://github.com/b/copy', commit: 'f'.repeat(40), mirror: 'A copy kept by B, whose metadata names A and CC0.' },
+    (f) => ({ LICENSE: 'CC0 text', 'm/info.json': '{"license": 1}' })[f], { licenseFiles: [{ file: 'm/info.json' }] });
+  assert.match(text, /Downloaded from: https:\/\/github\.com\/b\/copy at commit f{40}\nMirror: A copy kept by B/);
+  assert.match(text, /----- LICENSE -----\nCC0 text[\s\S]*----- m\/info\.json -----\n\{"license": 1\}/);
+  assert.match(licenseText({ ...base, archive }, () => 'x'), /Downloaded from: https:\/\/a\.example\/t\/pack\.zip \(sha256 a{64}\)/);
+});
+
+test('an archive pack is checked against its sha256 before it is unpacked', () => {
+  // @verifies AST-11
+  const work = mkdtempSync(join(tmpdir(), 'archive-test-'));
+  try {
+    mkdirSync(join(work, 'src', 'Models'), { recursive: true });
+    writeFileSync(join(work, 'src', 'License.txt'), 'License: (Creative Commons Zero, CC0)\n');
+    writeFileSync(join(work, 'src', 'Models', 'van.glb'), 'glb');
+    const tgz = join(work, 'pack.tar.gz');
+    assert.equal(spawnSync('tar', ['-czf', tgz, '-C', join(work, 'src'), '.']).status, 0);
+    const sha = sha256File(tgz);
+    const calls = [];
+    // curl is replaced by a copy of the local file; tar runs for real on the checked file
+    const runner = (cmd, args) => {
+      calls.push(cmd);
+      if (cmd === 'curl') { copyFileSync(tgz, args[args.indexOf('-o') + 1]); return; }
+      const r = spawnSync(cmd, args);
+      if (r.status !== 0) throw new Error(`${cmd} failed`);
+    };
+    const pack = { archive: { url: 'https://a.example/pack.tar.gz', sha256: sha } };
+    const dir = fetchArchive('van-pack', pack, join(work, 'cache'), { runner });
+    assert.deepEqual(calls, ['curl', 'tar']);
+    assert.equal(readFileSync(join(dir, 'files', 'Models', 'van.glb'), 'utf8'), 'glb');
+    assert.equal(fetchArchive('van-pack', pack, join(work, 'cache'), { runner }), dir, 'a checked, unpacked archive is reused');
+    assert.deepEqual(calls, ['curl', 'tar']);
+    const bad = { archive: { url: 'https://a.example/pack.tar.gz', sha256: 'b'.repeat(64) } };
+    assert.throws(() => fetchArchive('bad-pack', bad, join(work, 'cache'), { runner }), /archive sha256 is [0-9a-f]{64}, sources\.json pins b{64}/);
+    assert.deepEqual(calls, ['curl', 'tar', 'curl'], 'nothing is unpacked after a mismatch');
+    assert.ok(!existsSync(join(work, 'cache', 'bad-pack-bbbbbbbbbbbb')), 'the mismatched download is deleted');
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
 });
 
 test('every listed model is built, within its budgets, with its licence text kept beside it', () => {

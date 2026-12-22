@@ -13,5 +13,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm ci --no-audit --no-fund --prefix tools/fbx-to-glb
       - run: node --test tests/*.test.mjs
       - run: node tools/trace.mjs .

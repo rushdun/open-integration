@@ -6,14 +6,17 @@
 //
 //   node tools/fbx-to-glb/convert.mjs <id> <file.fbx|.glb|.gltf|.obj> [options]
 //
-// Runs blender_import.py in headless Blender, then optimize.mjs, then
-// check.mjs. Blender options: --scale, --forward, --wheel, --no-join, --pose,
-// --fit, --length, --height, --paint. Optimiser options: --out, --kind,
+// Runs the preparation step, then optimize.mjs, then check.mjs. For glTF and
+// GLB input the preparation step is prep-gltf.mjs (Node, no Blender needed);
+// for FBX and OBJ input, with --pose, or with --blender it is blender_import.py
+// in headless Blender. Preparation options: --scale, --forward, --wheel,
+// --no-join, --pose (Blender only), --fit, --length, --height, --paint. Optimiser options: --out, --kind,
 // --budgets, --textures, --lod-step, --no-webp, --no-textures, --draco, --name,
 // --blueprint, --source, --license, --license-url, --author, --source-page,
 // --attribution, --checked, --vehicle. --deny goes to both. --keep-raw <file>
-// keeps the intermediate glb. Set BLENDER to the Blender executable, or
-// BLENDER_PYTHON to a Python with the bpy module.
+// keeps the intermediate glb. --blender uses the Blender step for glTF and
+// GLB too. Set BLENDER to the Blender executable, or BLENDER_PYTHON to a
+// Python with the bpy module.
 
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync, copyFileSync, statSync } from 'node:fs';
@@ -25,6 +28,11 @@ import { DEFAULTS, NO_BLENDER, blenderCandidates, validateId } from './lib.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const BLENDER_OPTS = new Set(['--scale', '--forward', '--wheel', '--pose', '--fit', '--length', '--height', '--paint']);
 const BLENDER_FLAGS = new Set(['--no-join']);
+
+/** Which preparation step a file takes: 'node' for glTF and GLB (unless --pose or --blender), else 'blender'. */
+export function prepStep(input, { pose = false, blender = false } = {}) {
+  return /\.(gltf|glb)$/i.test(input) && !pose && !blender ? 'node' : 'blender';
+}
 const OPT_OPTS = new Set(['--out', '--kind', '--budgets', '--textures', '--lod-step', '--name', '--blueprint', '--source',
   '--license', '--license-url', '--author', '--source-page', '--attribution', '--checked', '--vehicle']);
 const OPT_FLAGS = new Set(['--no-webp', '--no-textures', '--draco']);
@@ -55,6 +63,7 @@ function main() {
   const opt = [];
   let keepRaw = null;
   let deny = DEFAULTS.deny;
+  let forceBlender = false;
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const val = () => {
@@ -67,6 +76,7 @@ function main() {
     else if (OPT_FLAGS.has(a)) opt.push(a);
     else if (a === '--deny') deny = val();
     else if (a === '--keep-raw') keepRaw = val();
+    else if (a === '--blender') forceBlender = true;
     else if (a.startsWith('--')) throw new Error(`unknown option ${a}`);
     else pos.push(a);
   }
@@ -75,8 +85,9 @@ function main() {
   validateId(id);
   if (!isFile(input)) throw new Error(`${input} not found`);
 
-  const found = findBlender();
-  if (!found) throw new Error(NO_BLENDER);
+  const step = prepStep(input, { pose: bl.includes('--pose'), blender: forceBlender });
+  const found = step === 'blender' ? findBlender() : null;
+  if (step === 'blender' && !found) throw new Error(NO_BLENDER);
   if (!existsSync(join(here, 'node_modules', '@gltf-transform', 'core'))) {
     console.log('[convert] installing the optimiser packages (once)');
     run(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['ci', '--no-audit', '--no-fund', '--prefix', here], 'npm ci');
@@ -85,10 +96,14 @@ function main() {
   const work = mkdtempSync(join(tmpdir(), 'model-pipeline-'));
   try {
     const raw = join(work, `${id}.raw.glb`);
-    const script = join(here, 'blender_import.py');
-    const tail = ['--', resolve(input), raw, '--deny', deny, '--report', join(work, 'report.json'), ...bl];
-    if (found.python) run(found.python, [script, ...tail], 'Blender step');
-    else run(found.blender, ['-b', '--factory-startup', '-noaudio', '--python-exit-code', '1', '-P', script, ...tail], 'Blender step');
+    if (step === 'node') {
+      run(process.execPath, [join(here, 'prep-gltf.mjs'), resolve(input), raw, '--deny', deny, '--report', join(work, 'report.json'), ...bl], 'Preparation step');
+    } else {
+      const script = join(here, 'blender_import.py');
+      const tail = ['--', resolve(input), raw, '--deny', deny, '--report', join(work, 'report.json'), ...bl];
+      if (found.python) run(found.python, [script, ...tail], 'Blender step');
+      else run(found.blender, ['-b', '--factory-startup', '-noaudio', '--python-exit-code', '1', '-P', script, ...tail], 'Blender step');
+    }
     if (keepRaw) copyFileSync(raw, keepRaw);
     const outIdx = opt.indexOf('--out');
     const out = outIdx >= 0 ? opt[outIdx + 1] : DEFAULTS.outDir;

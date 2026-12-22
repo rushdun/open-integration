@@ -6,9 +6,11 @@
 #
 #   tools/fbx-to-glb/convert.sh <id> <file.fbx|.glb|.gltf|.obj> [options]
 #
-# Runs blender_import.py in headless Blender, then optimize.mjs, then
-# check.mjs. Blender options: --scale, --forward, --wheel, --no-join, --pose,
-# --fit, --length, --height, --paint.
+# Runs the preparation step, then optimize.mjs, then check.mjs. glTF and GLB
+# input is prepared by prep-gltf.mjs (Node, no Blender needed); FBX and OBJ
+# input, --pose or --blender use blender_import.py in headless Blender.
+# Preparation options: --scale, --forward, --wheel, --no-join, --pose (Blender
+# only), --fit, --length, --height, --paint.
 # Optimiser options: --out, --budgets, --textures, --no-webp, --no-textures, --draco,
 # --name, --blueprint, --source, --kind, --license and its details, --vehicle.
 # --deny goes to both. --keep-raw <file>
@@ -23,13 +25,16 @@ usage="usage: tools/fbx-to-glb/convert.sh <id> <file.fbx|.glb|.gltf|.obj> [optio
 deny='badge|logo|emblem|decal|brand|plate'
 out='vehicles/models'
 keep_raw=''
+force_blender=''
+pose=''
 pos=()
 bl=()
 opt=()
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    --scale|--forward|--wheel|--pose|--fit|--length|--height|--paint) [ $# -ge 2 ] || { echo "convert: $1 needs a value" >&2; exit 1; }; bl+=("$1" "$2"); shift 2 ;;
+    --scale|--forward|--wheel|--pose|--fit|--length|--height|--paint) [ $# -ge 2 ] || { echo "convert: $1 needs a value" >&2; exit 1; }; [ "$1" != --pose ] || pose=1; bl+=("$1" "$2"); shift 2 ;;
+    --blender) force_blender=1; shift ;;
     --no-join) bl+=("$1"); shift ;;
     --out) [ $# -ge 2 ] || { echo "convert: $1 needs a value" >&2; exit 1; }; out="$2"; opt+=("$1" "$2"); shift 2 ;;
     --kind|--budgets|--textures|--lod-step|--name|--blueprint|--source|--license|--license-url|--author|--source-page|--attribution|--checked|--vehicle) [ $# -ge 2 ] || { echo "convert: $1 needs a value" >&2; exit 1; }; opt+=("$1" "$2"); shift 2 ;;
@@ -60,9 +65,16 @@ EOF
   exit 1
 }
 
+step=blender
+case "$fbx" in
+  *.gltf|*.GLTF|*.glb|*.GLB) [ -n "$pose" ] || [ -n "$force_blender" ] || step=node ;;
+esac
+
 blender=''
 python=''
-if [ -n "${BLENDER_PYTHON:-}" ]; then
+if [ "$step" = node ]; then
+  :
+elif [ -n "${BLENDER_PYTHON:-}" ]; then
   [ -x "$BLENDER_PYTHON" ] || no_blender
   python="$BLENDER_PYTHON"
 elif [ -n "${BLENDER:-}" ]; then
@@ -89,12 +101,14 @@ raw="$work/$id.raw.glb"
 fbx_abs="$(cd "$(dirname "$fbx")" && pwd)/$(basename "$fbx")"
 tail=(-- "$fbx_abs" "$raw" --deny "$deny" --report "$work/report.json" ${bl[@]+"${bl[@]}"})
 
-if [ -n "$python" ]; then
+if [ "$step" = node ]; then
+  node "$here/prep-gltf.mjs" "$fbx_abs" "$raw" --deny "$deny" --report "$work/report.json" ${bl[@]+"${bl[@]}"}
+elif [ -n "$python" ]; then
   "$python" "$here/blender_import.py" "${tail[@]}"
 else
   "$blender" -b --factory-startup -noaudio --python-exit-code 1 -P "$here/blender_import.py" "${tail[@]}"
 fi
-[ -f "$raw" ] || { echo "convert: the Blender step wrote no glb" >&2; exit 1; }
+[ -f "$raw" ] || { echo "convert: the preparation step wrote no glb" >&2; exit 1; }
 [ -z "$keep_raw" ] || cp "$raw" "$keep_raw"
 
 node "$here/optimize.mjs" "$id" "$raw" --deny "$deny" ${opt[@]+"${opt[@]}"}

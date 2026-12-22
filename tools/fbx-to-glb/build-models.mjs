@@ -3,19 +3,22 @@
 // Drive Assets - Copyright (C) 2026 Abdul, Hashim. See LICENSE.
 //
 // Builds every third-party model listed in vehicles/models/sources.json:
-// fetches each pack from its author's repository at the listed commit,
-// converts each model with convert.mjs, copies the pack's licence text next
-// to the model, and writes vehicles/models/index.json and the credits table
-// in CREDITS.md.
+// fetches each pack at the listed commit from its repository (only the
+// folders its models and licence files are in, for a pack marked sparse), or
+// as an archive pinned by its sha256, converts each model with convert.mjs,
+// copies the pack's licence text next to the model, and writes
+// vehicles/models/index.json and the credits table in CREDITS.md.
 //
 //   node tools/fbx-to-glb/build-models.mjs [--only <id>] [--cache <dir>] [--index-only]
 //
-// Needs git, Node.js and Blender (or BLENDER_PYTHON), as convert.mjs does.
+// Needs git (or curl and unzip or tar for an archive) and Node.js; Blender
+// (or BLENDER_PYTHON) only for FBX and OBJ models and --pose, as convert.mjs.
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildManifest, licenseProblem, validateId, KINDS } from './lib.mjs';
 
@@ -23,18 +26,44 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '..', '..');
 const modelsDir = join(repo, 'vehicles', 'models');
 
-/** Checks the sources list; returns a list of problems. */
+const GITHUB_REPO = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/;
+const ARCHIVE_URL = /^https:\/\/[^\s?#]+\.(zip|tar\.gz|tgz)$/i;
+const safePath = (f) => typeof f === 'string' && f.length > 0 && !f.startsWith('/') && !f.split(/[\\/]/).includes('..');
+
+/**
+ * Checks the sources list; returns a list of problems. A pack comes either
+ * from a GitHub repository at a full commit sha (download, commit), or from
+ * an https .zip, .tar.gz or .tgz archive pinned by its sha256 (archive: { url,
+ * sha256 }). A pack downloaded from a mirror rather than its author's own
+ * repository names it in mirror (a sentence on who keeps the copy and how its
+ * licence was checked); only CC0 packs may come from a mirror, since a CC BY
+ * credit has to follow the author's own wording.
+ */
 export function checkSources(src) {
   const p = [];
   if (src.format !== 'drive-model-sources' || src.version !== 1) p.push('sources.json is not drive-model-sources version 1');
   for (const [name, pack] of Object.entries(src.packs || {})) {
-    for (const k of ['title', 'author', 'sourcePage', 'download', 'commit', 'license', 'licenseFiles', 'licenseStatement', 'attribution', 'checked']) {
+    for (const k of ['title', 'author', 'sourcePage', 'license', 'licenseFiles', 'licenseStatement', 'attribution', 'checked']) {
       if (!pack[k] || (Array.isArray(pack[k]) && !pack[k].length)) p.push(`${name}: no ${k}`);
     }
     const lp = licenseProblem(pack.license);
     if (lp) p.push(`${name}: ${lp}`);
-    if (pack.commit && !/^[0-9a-f]{40}$/.test(pack.commit)) p.push(`${name}: commit must be a full sha`);
-    if (pack.download && !/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(pack.download)) p.push(`${name}: download must be a GitHub repository address`);
+    if (pack.archive) {
+      if (pack.download || pack.commit) p.push(`${name}: give either archive or download and commit, not both`);
+      if (!ARCHIVE_URL.test(pack.archive.url || '')) p.push(`${name}: archive url must be an https address of a .zip, .tar.gz or .tgz file`);
+      if (!/^[0-9a-f]{64}$/.test(pack.archive.sha256 || '')) p.push(`${name}: archive sha256 must be 64 lower-case hex digits`);
+    } else {
+      if (!pack.download) p.push(`${name}: no download`);
+      if (!pack.commit) p.push(`${name}: no commit`);
+      if (pack.commit && !/^[0-9a-f]{40}$/.test(pack.commit)) p.push(`${name}: commit must be a full sha`);
+      if (pack.download && !GITHUB_REPO.test(pack.download)) p.push(`${name}: download must be a GitHub repository address`);
+    }
+    if (pack.sparse !== undefined && (typeof pack.sparse !== 'boolean' || pack.archive)) p.push(`${name}: sparse is true or false, for a repository download`);
+    if (pack.mirror !== undefined) {
+      if (typeof pack.mirror !== 'string' || pack.mirror.trim().length < 40) p.push(`${name}: mirror must say in a sentence who keeps the copy and how its licence was checked`);
+      if (pack.license !== 'CC0-1.0') p.push(`${name}: only CC0-1.0 packs may come from a mirror`);
+    }
+    for (const f of pack.licenseFiles || []) if (!safePath(f.file)) p.push(`${name}: licence file ${f.file} is not a path inside the pack`);
   }
   const ids = new Set();
   for (const m of src.models || []) {
@@ -44,15 +73,35 @@ export function checkSources(src) {
     if (!src.packs?.[m.pack]) p.push(`${m.id}: unknown pack ${m.pack}`);
     if (!KINDS[m.kind]) p.push(`${m.id}: unknown kind ${m.kind}`);
     if (!m.name || !m.file) p.push(`${m.id}: no name or file`);
+    if (m.file && !safePath(m.file)) p.push(`${m.id}: file ${m.file} is not a path inside the pack`);
+    if (m.licenseFiles !== undefined && !(Array.isArray(m.licenseFiles) && m.licenseFiles.every((f) => safePath(f.file)))) p.push(`${m.id}: licenseFiles must list paths inside the pack`);
   }
   return p;
 }
 
-/** The licence text kept with a model: whole files, or a section from a heading. */
-export function licenseText(pack, read) {
-  const parts = [`${pack.title} by ${pack.author}`, `Source: ${pack.sourcePage}`, `Downloaded from: ${pack.download} at commit ${pack.commit}`,
+/** Folders to check out for a sparse pack: those of its models' files and of its licence files. */
+export function sparsePaths(name, src) {
+  const pack = src.packs[name];
+  const files = [...pack.licenseFiles.map((f) => f.file)];
+  for (const m of src.models || []) if (m.pack === name) files.push(m.file, ...(m.licenseFiles || []).map((f) => f.file));
+  const out = new Set();
+  for (const f of files) {
+    const dir = posix.dirname(f);
+    out.add(dir === '.' ? `/${f}` : `/${dir}/`);
+  }
+  return [...out].sort();
+}
+
+/**
+ * The licence text kept with a model: whole files, or a section from a
+ * heading; the pack's licence files, then the model's own (model.licenseFiles).
+ */
+export function licenseText(pack, read, model = {}) {
+  const from = pack.archive ? `${pack.archive.url} (sha256 ${pack.archive.sha256})` : `${pack.download} at commit ${pack.commit}`;
+  const parts = [`${pack.title} by ${pack.author}`, `Source: ${pack.sourcePage}`, `Downloaded from: ${from}`,
+    ...(pack.mirror ? [`Mirror: ${pack.mirror}`] : []),
     `Licence: ${pack.license}`, `Licence checked on ${pack.checked}. The source page states: "${pack.licenseStatement}"`, ''];
-  for (const f of pack.licenseFiles) {
+  for (const f of [...pack.licenseFiles, ...(model.licenseFiles || [])]) {
     let text = read(f.file);
     if (f.from) {
       const i = text.indexOf(f.from);
@@ -95,8 +144,51 @@ function run(cmd, args, opts = {}) {
   if (r.status !== 0) throw new Error(`${cmd} ${args.slice(0, 2).join(' ')} failed (exit ${r.status})`);
 }
 
-function fetchPack(name, pack, cache) {
+/** sha256 of a file, hex. */
+export const sha256File = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
+
+/**
+ * Downloads an archive pack with curl (which follows the https proxy
+ * settings), checks its sha256 before anything reads it, and unpacks it into
+ * a new folder. The download is data: nothing in it is run.
+ */
+export function fetchArchive(name, pack, cache, { runner = run } = {}) {
+  const dir = join(cache, `${name}-${pack.archive.sha256.slice(0, 12)}`);
+  if (existsSync(join(dir, '.complete'))) return dir;
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(join(dir, 'files'), { recursive: true });
+  const zip = /\.zip$/i.test(pack.archive.url);
+  const file = join(dir, zip ? 'pack.zip' : 'pack.tar.gz');
+  runner('curl', ['-fsSL', '--proto', '=https', '-o', file, pack.archive.url]);
+  const got = sha256File(file);
+  if (got !== pack.archive.sha256) {
+    rmSync(dir, { recursive: true, force: true });
+    throw new Error(`${name}: archive sha256 is ${got}, sources.json pins ${pack.archive.sha256}`);
+  }
+  if (zip) runner('unzip', ['-q', file, '-d', join(dir, 'files')]);
+  else runner('tar', ['-xzf', file, '-C', join(dir, 'files')]);
+  writeFileSync(join(dir, '.complete'), `${pack.archive.sha256}\n`);
+  return dir;
+}
+
+function fetchPack(name, pack, cache, src) {
+  if (pack.archive) return join(fetchArchive(name, pack, cache), 'files');
   const dir = join(cache, `${name}-${pack.commit.slice(0, 12)}`);
+  if (pack.sparse) {
+    // only the folders the models and licence files are in, without the rest of a large repository
+    const fresh = !existsSync(join(dir, '.git'));
+    if (fresh) {
+      mkdirSync(dir, { recursive: true });
+      run('git', ['init', '-q', dir]);
+      run('git', ['-C', dir, 'config', 'core.sparseCheckout', 'true']);
+    }
+    writeFileSync(join(dir, '.git', 'info', 'sparse-checkout'), `${sparsePaths(name, src).join('\n')}\n`);
+    if (fresh) {
+      run('git', ['-C', dir, 'fetch', '-q', '--depth', '1', '--filter=blob:none', pack.download, pack.commit]);
+      run('git', ['-C', dir, 'checkout', '-q', 'FETCH_HEAD']);
+    } else run('git', ['-C', dir, 'read-tree', '-mu', 'HEAD']);
+    return dir;
+  }
   if (existsSync(join(dir, '.git'))) return dir;
   mkdirSync(dir, { recursive: true });
   run('git', ['init', '-q', dir]);
@@ -129,10 +221,10 @@ function main() {
     for (const m of src.models) {
       if (only && m.id !== only) continue;
       const pack = src.packs[m.pack];
-      const dir = fetchPack(m.pack, pack, cache);
+      const dir = fetchPack(m.pack, pack, cache, src);
       const out = join(modelsDir, m.id);
       mkdirSync(out, { recursive: true });
-      writeFileSync(join(out, 'LICENSE-source.txt'), licenseText(pack, (f) => readFileSync(join(dir, f), 'utf8')));
+      writeFileSync(join(out, 'LICENSE-source.txt'), licenseText(pack, (f) => readFileSync(join(dir, f), 'utf8'), m));
       run(process.execPath, [join(here, 'convert.mjs'), m.id, join(dir, m.file), '--out', modelsDir, '--kind', m.kind, '--name', m.name,
         '--license', pack.license, '--author', pack.author, '--source-page', pack.sourcePage, '--attribution', pack.attribution,
         '--checked', pack.checked, ...(m.options || [])], { cwd: repo });
