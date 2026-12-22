@@ -12,7 +12,7 @@
 
 <p>
   <a href="LICENSE"><img alt="licence: AGPL-3.0-or-later" src="https://img.shields.io/badge/licence-AGPL--3.0--or--later-2ee6d6?labelColor=1c2630"></a>
-  <a href="https://github.com/rushdun/drive-assets/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/rushdun/drive-assets/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/rushdun/rushdun-assets/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/rushdun/rushdun-assets/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="CREDITS.md"><img alt="models: CC0 and CC BY" src="https://img.shields.io/badge/models-CC0%20%7C%20CC%20BY-9fd8a8?labelColor=1c2630"></a>
   <a href="https://rushdun.github.io/"><img alt="site: rushdun.github.io" src="https://img.shields.io/badge/site-rushdun.github.io-5fa8ff?labelColor=1c2630"></a>
 </p>

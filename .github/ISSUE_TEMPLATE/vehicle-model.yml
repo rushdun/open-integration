@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Rushdun loads real vehicle models only from this repository. Read the rules in [docs/real-vehicle-models.md](https://github.com/rushdun/drive-assets/blob/main/docs/real-vehicle-models.md) before proposing a model. Fields marked with a red star are required.
+        Rushdun loads real vehicle models only from this repository. Read the rules in [docs/real-vehicle-models.md](https://github.com/rushdun/rushdun-assets/blob/main/docs/real-vehicle-models.md) before proposing a model. Fields marked with a red star are required.
   - type: input
     id: make
     attributes:

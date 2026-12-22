@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: Real vehicle model rules
-    url: https://github.com/rushdun/drive-assets/blob/main/docs/real-vehicle-models.md
+    url: https://github.com/rushdun/rushdun-assets/blob/main/docs/real-vehicle-models.md
     about: File format, scale, node names, budgets, metadata, rights and the pull request format.

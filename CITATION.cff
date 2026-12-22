@@ -6,7 +6,7 @@ authors:
   - family-names: Abdul
     given-names: Hashim
 url: "https://rushdun.github.io"
-repository-code: "https://github.com/rushdun/drive-assets"
+repository-code: "https://github.com/rushdun/rushdun-assets"
 license: AGPL-3.0-or-later
 preferred-citation:
   type: software
