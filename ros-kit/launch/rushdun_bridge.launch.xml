@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Rushdun ROS kit - Copyright (c) 2026 Hashim Abdul. See NOTICE. -->
+<!--
+  Starts the Rushdun bridge with the parameters in config/rushdun_bridge.yaml.
+    ros2 launch rushdun_bridge rushdun_bridge.launch.xml
+    ros2 launch rushdun_bridge rushdun_bridge.launch.xml params_file:=/path/to/my_bridge.yaml
+  To change the port or topics, copy the YAML file, edit it and pass it as params_file.
+-->
+<launch>
+  <arg name="params_file" default="$(find-pkg-share rushdun_bridge)/config/rushdun_bridge.yaml"
+       description="YAML file with the bridge parameters"/>
+  <arg name="use_sim_time" default="false" description="Use /clock for the t field of link messages"/>
+
+  <node pkg="rushdun_bridge" exec="rushdun_bridge_node" name="rushdun_bridge" output="screen">
+    <param from="$(var params_file)"/>
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+  </node>
+</launch>

@@ -6,6 +6,6 @@
   "type": "module",
   "description": "Open generic vehicle models for Rushdun.",
   "homepage": "https://rushdun.github.io/",
-  "repository": { "type": "git", "url": "https://github.com/rushdun/rushdun-assets.git" },
+  "repository": { "type": "git", "url": "https://github.com/rushdun/open-integration.git" },
   "scripts": { "build": "node tools/build-vehicles.mjs", "test": "node --test tests/*.test.mjs", "trace": "node tools/trace.mjs ." }
 }

@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: Apache-2.0
+# Rushdun ROS kit - Copyright (c) 2026 Hashim Abdul. See NOTICE.
+#
+# Parameters for rushdun_bridge_node. Restart the node after changing them.
+# Keep the types as written: numbers with a decimal point are doubles,
+# numbers without one are integers.
+
+/**:
+  ros__parameters:
+    # --- WebSocket server --------------------------------------------------
+    # Address to listen on. 127.0.0.1 accepts connections from this machine
+    # only, which is what the browser app needs. Use 0.0.0.0 only on a
+    # network you trust: anyone who can reach the port can send control.
+    host: "127.0.0.1"
+    # WebSocket port. The app connects to ws://localhost:<port>.
+    port: 8765
+    # Most WebSocket clients served at once.
+    max_clients: 8
+    # Largest message accepted from a client, in bytes.
+    max_message_bytes: 1048576
+    # Browser pages whose Origin may connect. '*' matches any characters;
+    # a lone "*" entry allows every origin. Other websites open in your
+    # browser are refused, so they cannot drive your robot.
+    allowed_origins:
+      - "https://rushdun.pages.dev"
+      - "https://*.rushdun.pages.dev"
+      - "https://rushdun.github.io"
+      - "http://localhost"
+      - "http://localhost:*"
+      - "http://127.0.0.1"
+      - "http://127.0.0.1:*"
+    # Accept clients that send no Origin header (command-line tools and
+    # programs, not browsers). Set false to accept browsers only.
+    allow_missing_origin: true
+    # Forward frame, control and state messages from one WebSocket client to
+    # the others (for example a controller program and the app).
+    relay_between_clients: true
+
+    # --- ROS topics (empty string turns a topic off) ------------------------
+    # nav_msgs/msg/Odometry for the ego car; sent to the app as frame.ego.
+    ego_topic: "/odom"
+    # std_msgs/msg/String holding a full frame JSON; forwarded to the app as is.
+    frame_topic: "/rushdun/frame"
+    # std_msgs/msg/String: the app's state messages (20 Hz) are published here.
+    state_topic: "/rushdun/state"
+    # std_msgs/msg/String: control messages received from WebSocket clients,
+    # clamped, are published here.
+    control_topic: "/rushdun/control"
+    # geometry_msgs/msg/Twist copy of the same control messages:
+    # linear.x = throttle - brake, angular.z = -steer. Empty = off.
+    cmd_vel_topic: ""
+    # std_msgs/msg/String {"steer":..,"throttle":..,"brake":..} from your ROS
+    # controller; sent to the app as control messages to drive the car.
+    control_in_topic: "/rushdun/control_in"
+
+    # --- Rate and bandwidth ----------------------------------------------------
+    # Most frames per second sent to the app for each source topic. Newer
+    # frames replace older ones that are still waiting. 0.0 = no limit.
+    max_rate_hz: 30.0
+    # Send queue limit per client, in bytes. Above it the oldest frames are
+    # dropped first; control, state and link messages are never dropped.
+    max_queue_bytes: 4194304
+    # Link capacity in bit/s. 0.0 = estimate it from the highest sustained
+    # throughput seen while the send queue stayed non-empty.
+    link_capacity_bps: 0.0
+    # Link status turns yellow when demand reaches warn_ratio x capacity
+    # (or the queue grows for 3 seconds in a row), and red at
+    # alarm_ratio x capacity (or when any frame is dropped).
+    warn_ratio: 0.70
+    alarm_ratio: 0.90

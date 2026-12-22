@@ -6,13 +6,13 @@
   </picture>
 </p>
 
-# Rushdun Vehicle Assets
+# Rushdun Open Integration
 
 **Advanced Drive Anywhere Simulator (ADAS/AD)** · Autonomous driving simulator - Don't rush, deliver standards.
 
 <p>
   <a href="LICENSE"><img alt="licence: AGPL-3.0-or-later" src="https://img.shields.io/badge/licence-AGPL--3.0--or--later-2ee6d6?labelColor=1c2630"></a>
-  <a href="https://github.com/rushdun/rushdun-assets/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/rushdun/rushdun-assets/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/rushdun/open-integration/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/rushdun/open-integration/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="CREDITS.md"><img alt="models: CC0 and CC BY" src="https://img.shields.io/badge/models-CC0%20%7C%20CC%20BY-9fd8a8?labelColor=1c2630"></a>
   <a href="https://rushdun.github.io/"><img alt="site: rushdun.github.io" src="https://img.shields.io/badge/site-rushdun.github.io-5fa8ff?labelColor=1c2630"></a>
 </p>
@@ -20,6 +20,17 @@
 **[Rushdun](https://rushdun.github.io/)** · **[Prepare & Drive](https://rushdun.pages.dev/)** · **[Visualize](https://rushdun-console.pages.dev/)** · **[Real vehicle models](docs/real-vehicle-models.md)** · **[Credits](CREDITS.md)** · **[Contributing](CONTRIBUTING.md)**
 
 ## What it is
+
+The open part of Rushdun, in two folders with their own licences:
+
+| Folder | What | Licence |
+|---|---|---|
+| `vehicles/` and `tools/` | vehicle and people models and their tools, described below | AGPL-3.0-or-later for the primitives and tools; each glTF model keeps its own CC0 or CC BY licence (CREDITS.md) |
+| `ros-kit/` | the Rushdun ROS kit: a C++ ROS 2 node that connects your system to the app over WebSocket, on your own machine | Apache-2.0 with a NOTICE that every copy, changed or not, must keep; its README is CC BY 4.0 |
+
+The kit runs on your machine and the app in your browser talks to it directly; each copy you change is your own back end. See [ros-kit/README.md](ros-kit/README.md).
+
+### Vehicle models
 
 Open, generic vehicle models for [Rushdun](https://rushdun.github.io/) ([github.com/rushdun](https://github.com/rushdun)): sedan, SUV, pickup, van and box truck, described as simple primitives so any renderer can rebuild them; and glTF models of cars, SUVs, pickups, a van, box and refuse trucks, an ambulance, a fire engine, police cars, a taxi, a motorcycle and a pedestrian from free CC0 and CC BY packs, converted to levels of detail.
 
