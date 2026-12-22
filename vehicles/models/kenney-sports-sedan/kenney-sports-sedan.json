@@ -1,0 +1,108 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "kenney-sports-sedan",
+ "name": "Sports saloon",
+ "kind": "sedan",
+ "class": "vehicle",
+ "source": "https://www.kenney.nl/assets/car-kit",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Kenney",
+ "sourcePage": "https://www.kenney.nl/assets/car-kit",
+ "licenseChecked": "2026-12-22",
+ "creditRequired": false,
+ "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional.",
+ "paint": {
+  "material": "paint",
+  "colour": [
+   0.3931,
+   0.006,
+   0.0081
+  ],
+  "shade": false
+ },
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 4.7,
+  "width": 1.85,
+  "height": 1.35,
+  "wheelbase": 2.482,
+  "trackFront": 1.423,
+  "trackRear": 1.423,
+  "wheelRadius": 0.368
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.711,
+    0.368,
+    -1.241
+   ],
+   "radius": 0.368
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.711,
+    0.368,
+    -1.241
+   ],
+   "radius": 0.368
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.711,
+    0.368,
+    1.241
+   ],
+   "radius": 0.368
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.711,
+    0.368,
+    1.241
+   ],
+   "radius": 0.368
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "kenney-sports-sedan.lod0.glb",
+   "triangles": 1940,
+   "budget": 8000,
+   "bytes": 27408,
+   "sha256": "2436731494a1ecc95955fbb6a2baf04b7a47c83af1195a850ffa96d7de010189",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "kenney-sports-sedan.lod1.glb",
+   "triangles": 1559,
+   "budget": 3000,
+   "bytes": 25120,
+   "sha256": "ecaab68cff9c72ff371ae32efcef00badf7467f0cd888bdf6fdbd82b070839c0",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "kenney-sports-sedan.lod2.glb",
+   "triangles": 1493,
+   "budget": 1500,
+   "bytes": 24616,
+   "sha256": "8068c74f28cf172ce2cc7ba758b70cb564d163474f8391b4d247d4c60090950e",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  }
+ ]
+}

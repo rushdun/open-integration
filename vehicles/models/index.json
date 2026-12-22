@@ -342,6 +342,303 @@
    "attribution": "KayKit City Builder Bits by Kay Lousberg (www.kaylousberg.com), CC0 1.0; credit is optional."
   },
   {
+   "id": "kenney-ambulance",
+   "name": "Ambulance",
+   "kind": "ambulance",
+   "class": "vehicle",
+   "files": [
+    "kenney-ambulance/kenney-ambulance.lod0.glb",
+    "kenney-ambulance/kenney-ambulance.lod1.glb",
+    "kenney-ambulance/kenney-ambulance.lod2.glb"
+   ],
+   "triangles": [
+    2588,
+    2119,
+    1113
+   ],
+   "bytes": [
+    34668,
+    31848,
+    27660
+   ],
+   "sidecar": "kenney-ambulance/kenney-ambulance.json",
+   "dimensions": {
+    "length": 5.9,
+    "width": 2.1,
+    "height": 2.6,
+    "wheelbase": 3.54,
+    "trackFront": 1.469,
+    "trackRear": 1.469,
+    "wheelRadius": 0.459
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.459
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.459
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.459
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.459
+    }
+   ],
+   "license": "CC0-1.0",
+   "author": "Kenney",
+   "sourcePage": "https://www.kenney.nl/assets/car-kit",
+   "creditRequired": false,
+   "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional."
+  },
+  {
+   "id": "kenney-box-truck",
+   "name": "Box truck",
+   "kind": "truck",
+   "class": "vehicle",
+   "files": [
+    "kenney-box-truck/kenney-box-truck.lod0.glb",
+    "kenney-box-truck/kenney-box-truck.lod1.glb",
+    "kenney-box-truck/kenney-box-truck.lod2.glb"
+   ],
+   "triangles": [
+    2328,
+    1939,
+    1883
+   ],
+   "bytes": [
+    38944,
+    36584,
+    36212
+   ],
+   "sidecar": "kenney-box-truck/kenney-box-truck.json",
+   "dimensions": {
+    "length": 6.8,
+    "width": 2.3,
+    "height": 3,
+    "wheelbase": 3.443,
+    "trackFront": 1.61,
+    "trackRear": 1.61,
+    "wheelRadius": 0.563
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.563
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.563
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.563
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.563
+    }
+   ],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     0.0527,
+     0.2079,
+     0.0516
+    ],
+    "shade": false
+   },
+   "license": "CC0-1.0",
+   "author": "Kenney",
+   "sourcePage": "https://www.kenney.nl/assets/car-kit",
+   "creditRequired": false,
+   "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional."
+  },
+  {
+   "id": "kenney-fire-engine",
+   "name": "Fire engine",
+   "kind": "firetruck",
+   "class": "vehicle",
+   "files": [
+    "kenney-fire-engine/kenney-fire-engine.lod0.glb",
+    "kenney-fire-engine/kenney-fire-engine.lod1.glb",
+    "kenney-fire-engine/kenney-fire-engine.lod2.glb"
+   ],
+   "triangles": [
+    2428,
+    2043,
+    1996
+   ],
+   "bytes": [
+    41816,
+    39620,
+    39500
+   ],
+   "sidecar": "kenney-fire-engine/kenney-fire-engine.json",
+   "dimensions": {
+    "length": 7.6,
+    "width": 2.5,
+    "height": 3.1,
+    "wheelbase": 3.848,
+    "trackFront": 2.018,
+    "trackRear": 2.018,
+    "wheelRadius": 0.547
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.547
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.547
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.547
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.547
+    }
+   ],
+   "license": "CC0-1.0",
+   "author": "Kenney",
+   "sourcePage": "https://www.kenney.nl/assets/car-kit",
+   "creditRequired": false,
+   "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional."
+  },
+  {
+   "id": "kenney-flatbed",
+   "name": "Flatbed pickup",
+   "kind": "pickup",
+   "class": "vehicle",
+   "files": [
+    "kenney-flatbed/kenney-flatbed.lod0.glb",
+    "kenney-flatbed/kenney-flatbed.lod1.glb",
+    "kenney-flatbed/kenney-flatbed.lod2.glb"
+   ],
+   "triangles": [
+    2370,
+    1940,
+    908
+   ],
+   "bytes": [
+    29244,
+    26748,
+    21228
+   ],
+   "sidecar": "kenney-flatbed/kenney-flatbed.json",
+   "dimensions": {
+    "length": 5.4,
+    "width": 1.95,
+    "height": 1.85,
+    "wheelbase": 2.793,
+    "trackFront": 1.365,
+    "trackRear": 1.365,
+    "wheelRadius": 0.427
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.427
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.427
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.427
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.427
+    }
+   ],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     0.4802,
+     0.4844,
+     0.5173
+    ],
+    "shade": false
+   },
+   "license": "CC0-1.0",
+   "author": "Kenney",
+   "sourcePage": "https://www.kenney.nl/assets/car-kit",
+   "creditRequired": false,
+   "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional."
+  },
+  {
+   "id": "kenney-hatchback",
+   "name": "Sports hatchback",
+   "kind": "sedan",
+   "class": "vehicle",
+   "files": [
+    "kenney-hatchback/kenney-hatchback.lod0.glb",
+    "kenney-hatchback/kenney-hatchback.lod1.glb",
+    "kenney-hatchback/kenney-hatchback.lod2.glb"
+   ],
+   "triangles": [
+    1984,
+    1587,
+    1057
+   ],
+   "bytes": [
+    33500,
+    31080,
+    26940
+   ],
+   "sidecar": "kenney-hatchback/kenney-hatchback.json",
+   "dimensions": {
+    "length": 4.2,
+    "width": 1.8,
+    "height": 1.4,
+    "wheelbase": 2.43,
+    "trackFront": 1.384,
+    "trackRear": 1.384,
+    "wheelRadius": 0.382
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.382
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.382
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.382
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.382
+    }
+   ],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     0.0336,
+     0.1902,
+     0.0312
+    ],
+    "shade": false
+   },
+   "license": "CC0-1.0",
+   "author": "Kenney",
+   "sourcePage": "https://www.kenney.nl/assets/car-kit",
+   "creditRequired": false,
+   "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional."
+  },
+  {
    "id": "kenney-motorcycle",
    "name": "Motorcycle",
    "kind": "motorcycle",
@@ -456,6 +753,438 @@
    "sourcePage": "https://store.godotengine.org/asset/kenney/starter-kit-racing/",
    "creditRequired": false,
    "attribution": "Starter Kit Racing models by Kenney (www.kenney.nl), CC0 1.0; credit is optional."
+  },
+  {
+   "id": "kenney-pickup-cab",
+   "name": "Pickup with cab",
+   "kind": "pickup",
+   "class": "vehicle",
+   "files": [
+    "kenney-pickup-cab/kenney-pickup-cab.lod0.glb",
+    "kenney-pickup-cab/kenney-pickup-cab.lod1.glb",
+    "kenney-pickup-cab/kenney-pickup-cab.lod2.glb"
+   ],
+   "triangles": [
+    1960,
+    1505,
+    1427
+   ],
+   "bytes": [
+    26836,
+    24240,
+    23616
+   ],
+   "sidecar": "kenney-pickup-cab/kenney-pickup-cab.json",
+   "dimensions": {
+    "length": 5.3,
+    "width": 1.95,
+    "height": 1.85,
+    "wheelbase": 2.961,
+    "trackFront": 1.3,
+    "trackRear": 1.3,
+    "wheelRadius": 0.427
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.427
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.427
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.427
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.427
+    }
+   ],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     0.0584,
+     0.1902,
+     0.1169
+    ],
+    "shade": false
+   },
+   "license": "CC0-1.0",
+   "author": "Kenney",
+   "sourcePage": "https://www.kenney.nl/assets/car-kit",
+   "creditRequired": false,
+   "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional."
+  },
+  {
+   "id": "kenney-police",
+   "name": "Police car",
+   "kind": "police",
+   "class": "vehicle",
+   "files": [
+    "kenney-police/kenney-police.lod0.glb",
+    "kenney-police/kenney-police.lod1.glb",
+    "kenney-police/kenney-police.lod2.glb"
+   ],
+   "triangles": [
+    2200,
+    1649,
+    1595
+   ],
+   "bytes": [
+    31428,
+    28268,
+    27748
+   ],
+   "sidecar": "kenney-police/kenney-police.json",
+   "dimensions": {
+    "length": 4.9,
+    "width": 1.9,
+    "height": 1.6,
+    "wheelbase": 2.646,
+    "trackFront": 1.266,
+    "trackRear": 1.266,
+    "wheelRadius": 0.369
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.369
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.369
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.369
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.369
+    }
+   ],
+   "license": "CC0-1.0",
+   "author": "Kenney",
+   "sourcePage": "https://www.kenney.nl/assets/car-kit",
+   "creditRequired": false,
+   "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional."
+  },
+  {
+   "id": "kenney-refuse-truck",
+   "name": "Refuse truck",
+   "kind": "truck",
+   "class": "vehicle",
+   "files": [
+    "kenney-refuse-truck/kenney-refuse-truck.lod0.glb",
+    "kenney-refuse-truck/kenney-refuse-truck.lod1.glb",
+    "kenney-refuse-truck/kenney-refuse-truck.lod2.glb"
+   ],
+   "triangles": [
+    2780,
+    2170,
+    1915
+   ],
+   "bytes": [
+    41612,
+    37860,
+    36852
+   ],
+   "sidecar": "kenney-refuse-truck/kenney-refuse-truck.json",
+   "dimensions": {
+    "length": 7.8,
+    "width": 2.5,
+    "height": 3.3,
+    "wheelbase": 3.716,
+    "trackFront": 1.641,
+    "trackRear": 1.641,
+    "wheelRadius": 0.619
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.619
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.619
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.619
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.619
+    }
+   ],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     0.0527,
+     0.2079,
+     0.0516
+    ],
+    "shade": false
+   },
+   "license": "CC0-1.0",
+   "author": "Kenney",
+   "sourcePage": "https://www.kenney.nl/assets/car-kit",
+   "creditRequired": false,
+   "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional."
+  },
+  {
+   "id": "kenney-sports-sedan",
+   "name": "Sports saloon",
+   "kind": "sedan",
+   "class": "vehicle",
+   "files": [
+    "kenney-sports-sedan/kenney-sports-sedan.lod0.glb",
+    "kenney-sports-sedan/kenney-sports-sedan.lod1.glb",
+    "kenney-sports-sedan/kenney-sports-sedan.lod2.glb"
+   ],
+   "triangles": [
+    1940,
+    1559,
+    1493
+   ],
+   "bytes": [
+    27408,
+    25120,
+    24616
+   ],
+   "sidecar": "kenney-sports-sedan/kenney-sports-sedan.json",
+   "dimensions": {
+    "length": 4.7,
+    "width": 1.85,
+    "height": 1.35,
+    "wheelbase": 2.482,
+    "trackFront": 1.423,
+    "trackRear": 1.423,
+    "wheelRadius": 0.368
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.368
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.368
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.368
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.368
+    }
+   ],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     0.3931,
+     0.006,
+     0.0081
+    ],
+    "shade": false
+   },
+   "license": "CC0-1.0",
+   "author": "Kenney",
+   "sourcePage": "https://www.kenney.nl/assets/car-kit",
+   "creditRequired": false,
+   "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional."
+  },
+  {
+   "id": "kenney-suv",
+   "name": "Off-road SUV",
+   "kind": "suv",
+   "class": "vehicle",
+   "files": [
+    "kenney-suv/kenney-suv.lod0.glb",
+    "kenney-suv/kenney-suv.lod1.glb",
+    "kenney-suv/kenney-suv.lod2.glb"
+   ],
+   "triangles": [
+    2328,
+    1762,
+    830
+   ],
+   "bytes": [
+    29336,
+    27828,
+    23492
+   ],
+   "sidecar": "kenney-suv/kenney-suv.json",
+   "dimensions": {
+    "length": 4.7,
+    "width": 1.9,
+    "height": 1.8,
+    "wheelbase": 2.298,
+    "trackFront": 1.266,
+    "trackRear": 1.266,
+    "wheelRadius": 0.415
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.415
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.415
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.415
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.415
+    }
+   ],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     0.1011,
+     0.3424,
+     0.2077
+    ],
+    "shade": false
+   },
+   "license": "CC0-1.0",
+   "author": "Kenney",
+   "sourcePage": "https://www.kenney.nl/assets/car-kit",
+   "creditRequired": false,
+   "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional."
+  },
+  {
+   "id": "kenney-suv-large",
+   "name": "Large SUV",
+   "kind": "suv",
+   "class": "vehicle",
+   "files": [
+    "kenney-suv-large/kenney-suv-large.lod0.glb",
+    "kenney-suv-large/kenney-suv-large.lod1.glb",
+    "kenney-suv-large/kenney-suv-large.lod2.glb"
+   ],
+   "triangles": [
+    1872,
+    1525,
+    1495
+   ],
+   "bytes": [
+    29044,
+    26756,
+    26540
+   ],
+   "sidecar": "kenney-suv-large/kenney-suv-large.json",
+   "dimensions": {
+    "length": 5.1,
+    "width": 2,
+    "height": 1.85,
+    "wheelbase": 2.769,
+    "trackFront": 1.333,
+    "trackRear": 1.333,
+    "wheelRadius": 0.427
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.427
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.427
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.427
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.427
+    }
+   ],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     0.4575,
+     0.3818,
+     0
+    ],
+    "shade": false
+   },
+   "license": "CC0-1.0",
+   "author": "Kenney",
+   "sourcePage": "https://www.kenney.nl/assets/car-kit",
+   "creditRequired": false,
+   "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional."
+  },
+  {
+   "id": "kenney-van",
+   "name": "Van",
+   "kind": "van",
+   "class": "vehicle",
+   "files": [
+    "kenney-van/kenney-van.lod0.glb",
+    "kenney-van/kenney-van.lod1.glb",
+    "kenney-van/kenney-van.lod2.glb"
+   ],
+   "triangles": [
+    1944,
+    1465,
+    1409
+   ],
+   "bytes": [
+    27068,
+    23972,
+    23648
+   ],
+   "sidecar": "kenney-van/kenney-van.json",
+   "dimensions": {
+    "length": 5.2,
+    "width": 2,
+    "height": 2.2,
+    "wheelbase": 2.927,
+    "trackFront": 1.333,
+    "trackRear": 1.333,
+    "wheelRadius": 0.508
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.508
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.508
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.508
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.508
+    }
+   ],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     0.0574,
+     0.0657,
+     0.1107
+    ],
+    "shade": false
+   },
+   "license": "CC0-1.0",
+   "author": "Kenney",
+   "sourcePage": "https://www.kenney.nl/assets/car-kit",
+   "creditRequired": false,
+   "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional."
   }
  ]
 }

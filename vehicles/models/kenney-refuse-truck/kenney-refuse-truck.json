@@ -1,0 +1,108 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "kenney-refuse-truck",
+ "name": "Refuse truck",
+ "kind": "truck",
+ "class": "vehicle",
+ "source": "https://www.kenney.nl/assets/car-kit",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Kenney",
+ "sourcePage": "https://www.kenney.nl/assets/car-kit",
+ "licenseChecked": "2026-12-22",
+ "creditRequired": false,
+ "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional.",
+ "paint": {
+  "material": "paint",
+  "colour": [
+   0.0527,
+   0.2079,
+   0.0516
+  ],
+  "shade": false
+ },
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 7.8,
+  "width": 2.5,
+  "height": 3.3,
+  "wheelbase": 3.716,
+  "trackFront": 1.641,
+  "trackRear": 1.641,
+  "wheelRadius": 0.619
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.82,
+    0.619,
+    -1.858
+   ],
+   "radius": 0.619
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.82,
+    0.619,
+    -1.858
+   ],
+   "radius": 0.619
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.82,
+    0.619,
+    1.858
+   ],
+   "radius": 0.619
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.82,
+    0.619,
+    1.858
+   ],
+   "radius": 0.619
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "kenney-refuse-truck.lod0.glb",
+   "triangles": 2780,
+   "budget": 12000,
+   "bytes": 41612,
+   "sha256": "edb41d7a064162b5cd19db9a3e70abc83ecc58362ce052b9c51b533f0b46460d",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "kenney-refuse-truck.lod1.glb",
+   "triangles": 2170,
+   "budget": 4000,
+   "bytes": 37860,
+   "sha256": "d46308d2fb5b030ee79119e9867ed86c35225182327acc822fed0b77b5c04d6a",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "kenney-refuse-truck.lod2.glb",
+   "triangles": 1915,
+   "budget": 2000,
+   "bytes": 36852,
+   "sha256": "bf6b3dcb1faeffc362a501bc378be1800712069f47658a653231343e634cea99",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  }
+ ]
+}

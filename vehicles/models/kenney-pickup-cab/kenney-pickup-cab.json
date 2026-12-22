@@ -1,0 +1,108 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "kenney-pickup-cab",
+ "name": "Pickup with cab",
+ "kind": "pickup",
+ "class": "vehicle",
+ "source": "https://www.kenney.nl/assets/car-kit",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Kenney",
+ "sourcePage": "https://www.kenney.nl/assets/car-kit",
+ "licenseChecked": "2026-12-22",
+ "creditRequired": false,
+ "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional.",
+ "paint": {
+  "material": "paint",
+  "colour": [
+   0.0584,
+   0.1902,
+   0.1169
+  ],
+  "shade": false
+ },
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 5.3,
+  "width": 1.95,
+  "height": 1.85,
+  "wheelbase": 2.961,
+  "trackFront": 1.3,
+  "trackRear": 1.3,
+  "wheelRadius": 0.427
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.65,
+    0.427,
+    -1.48
+   ],
+   "radius": 0.427
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.65,
+    0.427,
+    -1.48
+   ],
+   "radius": 0.427
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.65,
+    0.427,
+    1.48
+   ],
+   "radius": 0.427
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.65,
+    0.427,
+    1.48
+   ],
+   "radius": 0.427
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "kenney-pickup-cab.lod0.glb",
+   "triangles": 1960,
+   "budget": 8000,
+   "bytes": 26836,
+   "sha256": "6a8bdee6606522cbabbd8fb441e207fdc08beaa5f92b3403992ca44dc46b2b38",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "kenney-pickup-cab.lod1.glb",
+   "triangles": 1505,
+   "budget": 3000,
+   "bytes": 24240,
+   "sha256": "4eadb01e907afe7128a4f37ef1e54f8283b9debd2b0893a57ee53ea075ca2537",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "kenney-pickup-cab.lod2.glb",
+   "triangles": 1427,
+   "budget": 1500,
+   "bytes": 23616,
+   "sha256": "0762429c3a2bdd1d4025b442955bf6360b0e06779da594348625ff8d87912544",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  }
+ ]
+}

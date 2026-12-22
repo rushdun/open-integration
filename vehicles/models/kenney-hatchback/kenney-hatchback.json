@@ -1,0 +1,108 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "kenney-hatchback",
+ "name": "Sports hatchback",
+ "kind": "sedan",
+ "class": "vehicle",
+ "source": "https://www.kenney.nl/assets/car-kit",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Kenney",
+ "sourcePage": "https://www.kenney.nl/assets/car-kit",
+ "licenseChecked": "2026-12-22",
+ "creditRequired": false,
+ "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional.",
+ "paint": {
+  "material": "paint",
+  "colour": [
+   0.0336,
+   0.1902,
+   0.0312
+  ],
+  "shade": false
+ },
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 4.2,
+  "width": 1.8,
+  "height": 1.4,
+  "wheelbase": 2.43,
+  "trackFront": 1.384,
+  "trackRear": 1.384,
+  "wheelRadius": 0.382
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.692,
+    0.382,
+    -1.215
+   ],
+   "radius": 0.382
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.692,
+    0.382,
+    -1.215
+   ],
+   "radius": 0.382
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.692,
+    0.382,
+    1.215
+   ],
+   "radius": 0.382
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.692,
+    0.382,
+    1.215
+   ],
+   "radius": 0.382
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "kenney-hatchback.lod0.glb",
+   "triangles": 1984,
+   "budget": 8000,
+   "bytes": 33500,
+   "sha256": "d448ff879a41f0ebca0451ac20373dc8aa28ddfa2c1a0c51c69beb89c33bf68e",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "kenney-hatchback.lod1.glb",
+   "triangles": 1587,
+   "budget": 3000,
+   "bytes": 31080,
+   "sha256": "067847288980461b5691b4d9dd594bb9a77f6a0fb5799fcf37a9805ca89a53c0",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "kenney-hatchback.lod2.glb",
+   "triangles": 1057,
+   "budget": 1500,
+   "bytes": 26940,
+   "sha256": "93f5c7d74443128d75ff844a6767d0fe1daaf095fc903f47ac5af253fb407aba",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  }
+ ]
+}

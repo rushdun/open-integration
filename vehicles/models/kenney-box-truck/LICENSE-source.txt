@@ -1,0 +1,23 @@
+Car Kit (models from before the 2.0 remake) by Kenney
+Source: https://www.kenney.nl/assets/car-kit
+Downloaded from: https://github.com/pmndrs/market-assets at commit c9cfa0236a012093edd5affe200808752375bd90
+Mirror: Kenney publishes Car Kit only as a download from kenney.nl and itch.io, not in a repository; pmndrs/market-assets, the asset files of the Poimandres collective's market (market.pmnd.rs), republishes its models, and each model's info.json there names creator kenney and licence 1, which pmndrs/market defines as CC0 (src/helpers/constants/licenses.js at commit abc5681ed3a2d6593d770bc80e8671a98ec1ce97).
+Licence: CC0-1.0
+Licence checked on 2026-12-22. The source page states: "License: Creative Commons CC0"
+
+----- files/creators/kenney/info.json -----
+{
+  "name": "Kenney",
+  "link": "https://www.kenney.nl/",
+  "logo": "logo.png",
+  "donateLink": "https://www.patreon.com/kenney"
+}
+
+----- files/models/delivery-truck/info.json -----
+{
+  "name": "Delivery Van",
+  "creator": "kenney",
+  "license": 1,
+  "category": "vehicles"
+}
+

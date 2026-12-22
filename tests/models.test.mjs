@@ -84,6 +84,7 @@ test('packs come from a pinned commit, a sparse checkout of one, a mirror of a C
     { id: 'b', pack: 'p', file: 'files/models/bus/model.gltf' }, { id: 'c', pack: 'q', file: 'other/x.glb' },
   ]);
   assert.deepEqual(sparsePaths('p', sparse), ['/LICENSE', '/docs/', '/files/models/bus/', '/files/models/van/']);
+  assert.deepEqual(sparsePaths('kenney-car-kit', sources), [...new Set(['/files/creators/kenney/', ...sources.models.filter((m) => m.pack === 'kenney-car-kit').map((m) => `/${m.file.replace(/[^/]+$/, '')}`)])].sort());
   // the licence text names a mirror and adds the model's own licence files
   const text = licenseText({ ...base, download: 'https://github.com/b/copy', commit: 'f'.repeat(40), mirror: 'A copy kept by B, whose metadata names A and CC0.' },
     (f) => ({ LICENSE: 'CC0 text', 'm/info.json': '{"license": 1}' })[f], { licenseFiles: [{ file: 'm/info.json' }] });
@@ -156,7 +157,7 @@ test('every listed model is built, within its budgets, with its licence text kep
   }
   // one model at least for these kinds
   const kinds = new Set(manifest.models.map((m) => m.kind));
-  for (const k of ['sedan', 'suv', 'pickup', 'police', 'motorcycle', 'pedestrian']) assert.ok(kinds.has(k), k);
+  for (const k of ['sedan', 'suv', 'pickup', 'van', 'truck', 'police', 'taxi', 'ambulance', 'firetruck', 'motorcycle', 'pedestrian']) assert.ok(kinds.has(k), k);
 });
 
 test('the manifest lists files, size, wheels, paint and credit per model', () => {

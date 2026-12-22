@@ -1,0 +1,108 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "kenney-suv",
+ "name": "Off-road SUV",
+ "kind": "suv",
+ "class": "vehicle",
+ "source": "https://www.kenney.nl/assets/car-kit",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Kenney",
+ "sourcePage": "https://www.kenney.nl/assets/car-kit",
+ "licenseChecked": "2026-12-22",
+ "creditRequired": false,
+ "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional.",
+ "paint": {
+  "material": "paint",
+  "colour": [
+   0.1011,
+   0.3424,
+   0.2077
+  ],
+  "shade": false
+ },
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 4.7,
+  "width": 1.9,
+  "height": 1.8,
+  "wheelbase": 2.298,
+  "trackFront": 1.266,
+  "trackRear": 1.266,
+  "wheelRadius": 0.415
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.633,
+    0.415,
+    -1.149
+   ],
+   "radius": 0.415
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.633,
+    0.415,
+    -1.149
+   ],
+   "radius": 0.415
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.633,
+    0.415,
+    1.149
+   ],
+   "radius": 0.415
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.633,
+    0.415,
+    1.149
+   ],
+   "radius": 0.415
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "kenney-suv.lod0.glb",
+   "triangles": 2328,
+   "budget": 8000,
+   "bytes": 29336,
+   "sha256": "c0b350f114881fbe9497597512a3fe12d6136dd3b95d643225487df479243725",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "kenney-suv.lod1.glb",
+   "triangles": 1762,
+   "budget": 3000,
+   "bytes": 27828,
+   "sha256": "dc983e8ae593ff0140302f8e5be9ac81928ae1994c1335a69e23c70993d628b2",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "kenney-suv.lod2.glb",
+   "triangles": 830,
+   "budget": 1500,
+   "bytes": 23492,
+   "sha256": "79b0939444d8a5a5df442d0528a0f6ac7528e765acd4cd53e65e90f6d39b872d",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  }
+ ]
+}
