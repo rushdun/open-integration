@@ -52,4 +52,4 @@ Row format:
 
 ## Tools
 
-The conversion tools in `tools/fbx-to-glb` use Blender (GPL), glTF Transform (MIT), meshoptimizer (MIT), sharp (Apache-2.0) and, for Draco, draco3dgltf (Apache-2.0), installed separately.
+The conversion tools in `tools/fbx-to-glb` use glTF Transform (MIT), meshoptimizer (MIT), sharp (Apache-2.0) and draco3dgltf (Apache-2.0), installed separately with `npm ci --prefix tools/fbx-to-glb`, and, for FBX, OBJ and posed models only, Blender (GPL).

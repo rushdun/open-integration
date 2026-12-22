@@ -17,7 +17,18 @@ Other models work too with `--name` and `--kind`, and either `--license` with it
 
 ## What it does
 
-1. **Blender step** (`blender_import.py`, headless Blender)
+1. **Preparation step.** glTF and GLB files are prepared in Node by `prep-gltf.mjs`, with no Blender needed; FBX and OBJ files, a skinned model posed with `--pose`, or any file with `--blender`, go through Blender (`blender_import.py`). Both steps take the same options and write the same kind of glb; on the KayKit and Kenney models listed in `sources.json` the two give the same size, wheels, paint colour and LOD0 triangle count.
+
+   **Node step** (`prep-gltf.mjs`, with the pure geometry in `prep-lib.mjs`)
+   - reads glTF and GLB, including Draco- and meshopt-compressed files (Draco needs `draco3dgltf`, installed by `npm ci`), and applies the node transforms (mirrored nodes keep their faces the right way out);
+   - drops cameras, lights, animations, morph targets, collision meshes and level-of-detail copies, and objects, meshes and materials whose names match the name filter, listing each removal; points and lines are dropped, strips and fans turned into triangles;
+   - finds wheels by node or mesh name (`--wheel`), groups their parts by position, and keeps a wheel that does not reach the ground (a spare on a tailgate) with the body;
+   - with `--paint material:<regex>`, renames the matching materials `paint`, `paint.2`, ...; with `--paint texture:auto|#rrggbb`, moves the atlas faces in that colour to a new `paint` material with their shading in vertex colours, as the Blender step does; in every case it renames any other material whose name starts with `paint` (`paintWhite`, `paintRed`) to `fixed_<name>`, because the apps repaint every material whose name starts with the paint material's;
+   - drops `KHR_materials_transmission` and `KHR_materials_volume`: glass is drawn with its base colour, which saves a render pass per frame on phones;
+   - then, as the Blender step: units, turning, one `body` node with one primitive per material (or separate nodes with `--no-join`), wheel nodes with their origin at the wheel centre, the origin on the ground under the middle of the axles, and `--fit`, `--length` or `--height`;
+   - refuses skinned models, which need the Blender step.
+
+   **Blender step** (`blender_import.py`, headless Blender)
    - imports the FBX, glTF, GLB or OBJ file; Unreal exports are in centimetres and are converted to metres; objects an importer keeps out of the scene (bone shapes) are dropped;
    - for a skinned model with `--pose`, bakes one frame of one animation (a person standing, for example) instead of the rest pose;
    - with `--paint`, moves the body colour to a material named `paint`: either named materials, or, for a texture atlas, the faces painted in one colour (the largest saturated colour, or one given), keeping their light-to-dark shading in a vertex colour, so an app can give each copy its own colour;
@@ -44,8 +55,8 @@ Same as the rest of Drive Assets: metres, x right, y up, forward is -z. The orig
 
 ## Requirements
 
-- Blender, tested with 5.0. The convert scripts look for it in `BLENDER`, on `PATH`, then in the usual folders (`/Applications/Blender.app` on macOS, `C:\Program Files\Blender Foundation\Blender <version>` on Windows, `/usr/bin`, `/usr/local/bin`, `/snap/bin`, `/opt/blender` on Linux). A Python with the `bpy` module (`pip install bpy`, which needs the Python version that release of `bpy` was built for) also works: set `BLENDER_PYTHON` to that python.
-- Node.js 20 or newer. The optimiser's packages are listed in `tools/fbx-to-glb/package.json`; the convert scripts run `npm ci` in that folder the first time, or run it yourself: `npm ci --prefix tools/fbx-to-glb`. `sharp` resizes and converts textures; `draco3dgltf` is only needed for `--draco`.
+- Blender, tested with 5.0, only for FBX and OBJ files, `--pose` and `--blender`. The convert scripts look for it in `BLENDER`, on `PATH`, then in the usual folders (`/Applications/Blender.app` on macOS, `C:\Program Files\Blender Foundation\Blender <version>` on Windows, `/usr/bin`, `/usr/local/bin`, `/snap/bin`, `/opt/blender` on Linux). A Python with the `bpy` module (`pip install bpy`, which needs the Python version that release of `bpy` was built for) also works: set `BLENDER_PYTHON` to that python.
+- Node.js 20 or newer. The optimiser's packages are listed in `tools/fbx-to-glb/package.json`; the convert scripts run `npm ci` in that folder the first time, or run it yourself: `npm ci --prefix tools/fbx-to-glb`. `sharp` resizes and converts textures; `draco3dgltf` reads Draco-compressed input and is needed for `--draco`.
 
 ## Convert
 
@@ -85,11 +96,12 @@ LOD2       1420    1500   26.5     256px
 | `--license <id>` | optimiser | CARLA's CC-BY | `CC0-1.0`, `CC-BY-4.0` or `CC-BY-3.0` |
 | `--author`, `--source-page`, `--checked` | optimiser | none | author, the author's own page and the date the licence was checked (YYYY-MM-DD); needed with `--license` |
 | `--license-url`, `--attribution` | optimiser | Creative Commons page; a credit line | licence text address and the credit wording the source asks for |
-| `--pose <action>[@frame]` | Blender | rest pose | bake one frame of an animation of a skinned model |
-| `--fit L,W,H` | Blender | none | scale to this length, width and height in metres; wheels stay round |
-| `--length L`, `--height H` | Blender | none | scale evenly to this length or height |
-| `--paint material:<regex>` | Blender | none | materials that become the `paint` material |
-| `--paint texture:auto\|#rrggbb` | Blender | none | atlas faces in that colour become the `paint` material, shading kept in vertex colours |
+| `--pose <action>[@frame]` | Blender | rest pose | bake one frame of an animation of a skinned model (uses the Blender step) |
+| `--blender` | convert | off | use the Blender step for glTF and GLB too |
+| `--fit L,W,H` | preparation | none | scale to this length, width and height in metres; wheels stay round |
+| `--length L`, `--height H` | preparation | none | scale evenly to this length or height |
+| `--paint material:<regex>` | preparation | none | materials that become the `paint` material |
+| `--paint texture:auto\|#rrggbb` | preparation | none | atlas faces in that colour become the `paint` material, shading kept in vertex colours |
 | `--no-webp` | optimiser | off | keep PNG/JPEG textures (still resized) |
 | `--no-textures` | optimiser | off | drop all textures, keeping material colours |
 | `--draco` | optimiser | off | Draco (`KHR_draco_mesh_compression`) instead of meshopt |
@@ -97,16 +109,17 @@ LOD2       1420    1500   26.5     256px
 | `--blueprint <id>` | optimiser | from the table above | CARLA blueprint id for the source line |
 | `--source <text>` | optimiser | `CARLA <blueprint>, exported by the author` | source line |
 | `--vehicle <file.json>` | optimiser | none | real vehicle metadata (make, model, year, body type, stated dimensions, licence, provenance, contributor, markings), written into the sidecar; see [docs/real-vehicle-models.md](../../docs/real-vehicle-models.md#metadata) |
-| `--deny <regex>` | both | `badge\|logo\|emblem\|decal\|brand\|plate` | names to remove, case-insensitive; `''` turns it off |
-| `--scale auto\|<factor>` | Blender | `auto` | extra scale after import; `auto` rescales a model over 40 m (centimetres read as metres) or under 0.2 m |
-| `--forward +x\|-x\|+y\|-y` | Blender | `+x` | the axis the front faces after Blender's import; the model is turned so that axis becomes -z |
-| `--wheel <regex>` | Blender | `^(?!.*steer).*(?<![a-z])(wheel\|tire\|tyre\|rim)` | names of wheel objects, bones or vertex groups |
-| `--no-join` | Blender | off | keep body objects separate |
-| `--keep-raw <file>` | convert | off | keep the Blender step's glb |
+| `--deny <regex>` | all | `badge\|logo\|emblem\|decal\|brand\|plate` | names to remove, case-insensitive; `''` turns it off |
+| `--scale auto\|<factor>` | preparation | `auto` | extra scale after import; `auto` rescales a model over 40 m (centimetres read as metres) or under 0.2 m |
+| `--forward +x\|-x\|+y\|-y` | preparation | `+x` | the axis the front faces, named as after Blender's import (for glTF, `+y` is -z and `-y` is +z); the model is turned so that axis becomes -z |
+| `--wheel <regex>` | preparation | `^(?!.*steer).*(?<![a-z])(wheel\|tire\|tyre\|rim)` | names of wheel objects, bones or vertex groups |
+| `--no-join` | preparation | off | keep body objects separate |
+| `--keep-raw <file>` | convert | off | keep the preparation step's glb |
 
 The steps also run on their own:
 
 ```sh
+node tools/fbx-to-glb/prep-gltf.mjs in.glb raw.glb [--forward +x] [--fit L,W,H] [--paint ...] [--report report.json]
 blender -b -P tools/fbx-to-glb/blender_import.py -- in.fbx raw.glb [--scale auto] [--forward +x] [--report report.json]
 node tools/fbx-to-glb/optimize.mjs fire-truck raw.glb [--out vehicles/models]
 node tools/fbx-to-glb/check.mjs vehicles/models/fire-truck
@@ -182,7 +195,12 @@ Expected: the camera, light, `UCX_body`, `Cargo_LOD1`, the badge and the decal f
 
 ## Third-party models
 
-`vehicles/models/sources.json` lists each pack (title, author, the author's own page, the GitHub repository and commit it is fetched from, licence, the licence statement as the page words it, the date it was checked, the credit wording and the licence files to keep) and each model (id, display name, kind, pack, file in the pack and conversion options). To build them all:
+`vehicles/models/sources.json` lists each pack (title, author, the author's own page, where it is fetched from, licence, the licence statement as the page words it, the date it was checked, the credit wording and the licence files to keep) and each model (id, display name, kind, pack, file in the pack, any licence files of its own and conversion options). A pack is fetched from:
+
+- a GitHub repository at a full commit sha (`download`, `commit`); with `"sparse": true` only the folders of its models and licence files are checked out, for a large repository;
+- or an https `.zip`, `.tar.gz` or `.tgz` archive pinned by its sha256 (`"archive": { "url": ..., "sha256": ... }`), downloaded with curl and checked before it is unpacked with unzip or tar.
+
+To build them all:
 
 ```sh
 node tools/fbx-to-glb/build-models.mjs                  # all models
@@ -192,7 +210,7 @@ node tools/fbx-to-glb/build-models.mjs --index-only     # only index.json and th
 
 It fetches each pack at its commit into a cache folder (`--cache <dir>`, default in the system temporary folder), writes the pack's licence text to `vehicles/models/<id>/LICENSE-source.txt`, converts the model, and rewrites `vehicles/models/index.json` and the table in [CREDITS.md](../../CREDITS.md).
 
-A pack can be added when its licence, read on the author's own page, is CC0 1.0 or CC BY and the files come from the author's own site or repository. Packs under non-commercial, no-derivatives or share-alike terms, editorial-only or store licences that forbid redistribution, re-uploads by someone other than the author, and models of real branded vehicles or with real police or emergency service markings are not used as packs; real vehicle models come in one by one under [docs/real-vehicle-models.md](../../docs/real-vehicle-models.md).
+A pack can be added when its licence, read on the author's own page, is CC0 1.0 or CC BY and the files come from the author's own site or repository. One exception: a CC0 pack that its author publishes only as a download the build cannot fetch may come from a public mirror at a pinned commit whose own metadata names the author and the CC0 licence, marked with a `mirror` statement (who keeps the copy and how its licence was checked); `LICENSE-source.txt` then names the mirror and keeps its metadata for each model. Kenney's Car Kit comes this way, from pmndrs/market-assets; where the author's archive can be fetched, prefer it. Packs under non-commercial, no-derivatives or share-alike terms, editorial-only or store licences that forbid redistribution, other re-uploads by someone other than the author, and models of real branded vehicles or with real police or emergency service markings are not used as packs; real vehicle models come in one by one under [docs/real-vehicle-models.md](../../docs/real-vehicle-models.md).
 
 `index.json` (`drive-vehicle-models`, version 1) lists per model: `id`, `name`, `kind`, `class`, `files` (LOD0 to LOD2, relative to `vehicles/models/`), `triangles`, `bytes`, `sidecar`, `dimensions`, `wheels` (node names and radii), `paint`, `license`, `author`, `sourcePage`, `creditRequired` and `attribution`.
 

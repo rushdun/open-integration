@@ -21,7 +21,7 @@
 
 ## What it is
 
-Open, generic vehicle models for [Rushdun](https://rushdun.github.io/) ([github.com/rushdun](https://github.com/rushdun)): sedan, SUV, pickup, van and box truck, described as simple primitives so any renderer can rebuild them; and glTF models of cars, a police car, a taxi, a pickup, a motorcycle and a pedestrian from free third-party packs, converted to levels of detail.
+Open, generic vehicle models for [Rushdun](https://rushdun.github.io/) ([github.com/rushdun](https://github.com/rushdun)): sedan, SUV, pickup, van and box truck, described as simple primitives so any renderer can rebuild them; and glTF models of cars, SUVs, pickups, a van, box and refuse trucks, an ambulance, a fire engine, police cars, a taxi, a motorcycle and a pedestrian from free CC0 and CC BY packs, converted to levels of detail.
 
 | File | Contents |
 |---|---|
@@ -49,9 +49,10 @@ Contributors must own each model or hold rights that allow its distribution here
 
 ```sh
 node tools/build-vehicles.mjs   # regenerate the primitive models
-node tools/fbx-to-glb/build-models.mjs   # fetch and convert the third-party models (needs git and Blender)
+npm ci --prefix tools/fbx-to-glb          # the converter's packages (glTF Transform, meshoptimizer, sharp, Draco)
+node tools/fbx-to-glb/build-models.mjs   # fetch and convert the third-party models (needs git; Blender only for FBX, OBJ and posed models)
 node tools/fbx-to-glb/check.mjs vehicles/models/<id>   # check one converted model
-node --test tests/*.test.mjs    # schema, generator, model and pull request checks
+node --test tests/*.test.mjs    # schema, generator, model, converter and pull request checks
 node tools/trace.mjs .          # requirements traced to tests
 ```
 
