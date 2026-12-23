@@ -2,14 +2,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Drive Assets - Copyright (C) 2026 Abdul, Hashim. See LICENSE.
 //
-// Builds every third-party model listed in vehicles/models/sources.json:
+// Builds every third-party model listed in vehicles/models/sources.json (or
+// in <dir>/sources.json with --dir, such as aircraft/models):
 // fetches each pack at the listed commit from its repository (only the
 // folders its models and licence files are in, for a pack marked sparse), or
 // as an archive pinned by its sha256, converts each model with convert.mjs,
 // copies the pack's licence text next to the model, and writes
-// vehicles/models/index.json and the credits table in CREDITS.md.
+// vehicles/models/index.json and the credits table in CREDITS.md. A model
+// listed with a sha256 is checked against it before it is converted, and its
+// source file, address and sha256 are recorded in its sidecar.
 //
-//   node tools/fbx-to-glb/build-models.mjs [--only <id>] [--cache <dir>] [--index-only]
+//   node tools/fbx-to-glb/build-models.mjs [--dir <folder>] [--only <id>] [--cache <dir>] [--index-only]
 //
 // Needs git (or curl and unzip or tar for an archive) and Node.js; Blender
 // (or BLENDER_PYTHON) only for FBX and OBJ models and --pose, as convert.mjs.
@@ -24,7 +27,7 @@ import { buildManifest, licenseProblem, validateId, KINDS } from './lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '..', '..');
-const modelsDir = join(repo, 'vehicles', 'models');
+const DEFAULT_DIR = 'vehicles/models';
 
 const GITHUB_REPO = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/;
 const ARCHIVE_URL = /^https:\/\/[^\s?#]+\.(zip|tar\.gz|tgz)$/i;
@@ -64,6 +67,7 @@ export function checkSources(src) {
       if (pack.license !== 'CC0-1.0') p.push(`${name}: only CC0-1.0 packs may come from a mirror`);
     }
     for (const f of pack.licenseFiles || []) if (!safePath(f.file)) p.push(`${name}: licence file ${f.file} is not a path inside the pack`);
+    if (pack.licenseNote !== undefined && (typeof pack.licenseNote !== 'string' || pack.licenseNote.trim().length < 20)) p.push(`${name}: licenseNote must say in a sentence what else the source asks of users`);
   }
   const ids = new Set();
   for (const m of src.models || []) {
@@ -75,6 +79,7 @@ export function checkSources(src) {
     if (!m.name || !m.file) p.push(`${m.id}: no name or file`);
     if (m.file && !safePath(m.file)) p.push(`${m.id}: file ${m.file} is not a path inside the pack`);
     if (m.licenseFiles !== undefined && !(Array.isArray(m.licenseFiles) && m.licenseFiles.every((f) => safePath(f.file)))) p.push(`${m.id}: licenseFiles must list paths inside the pack`);
+    if (m.sha256 !== undefined && !/^[0-9a-f]{64}$/.test(m.sha256)) p.push(`${m.id}: sha256 must be 64 lower-case hex digits`);
   }
   return p;
 }
@@ -100,7 +105,8 @@ export function licenseText(pack, read, model = {}) {
   const from = pack.archive ? `${pack.archive.url} (sha256 ${pack.archive.sha256})` : `${pack.download} at commit ${pack.commit}`;
   const parts = [`${pack.title} by ${pack.author}`, `Source: ${pack.sourcePage}`, `Downloaded from: ${from}`,
     ...(pack.mirror ? [`Mirror: ${pack.mirror}`] : []),
-    `Licence: ${pack.license}`, `Licence checked on ${pack.checked}. The source page states: "${pack.licenseStatement}"`, ''];
+    `Licence: ${pack.license}`, ...(pack.licenseNote ? [`Note: ${pack.licenseNote}`] : []),
+    `Licence checked on ${pack.checked}. The source page states: "${pack.licenseStatement}"`, ''];
   for (const f of [...pack.licenseFiles, ...(model.licenseFiles || [])]) {
     let text = read(f.file);
     if (f.from) {
@@ -119,14 +125,26 @@ export function licenseText(pack, read, model = {}) {
 
 const cell = (s) => String(s).replace(/\|/g, '\\|');
 
+/** The address of one file of a GitHub pack at its pinned commit. */
+export function sourceFileUrl(pack, file) {
+  const repoPath = pack.download.replace(/^https:\/\/github\.com\//, '');
+  return `https://raw.githubusercontent.com/${repoPath}/${pack.commit}/${file.split('/').map(encodeURIComponent).join('/')}`;
+}
+
+/** Comment markers around a folder's table in CREDITS.md: models for vehicles/models, <top folder>-models otherwise. */
+export function creditMarkers(folder = DEFAULT_DIR) {
+  const tag = folder === DEFAULT_DIR ? 'models' : `${folder.split('/')[0]}-models`;
+  return [`<!-- ${tag}:start -->`, `<!-- ${tag}:end -->`];
+}
+
 /** The credits table for CREDITS.md. */
-export function creditsTable(manifest, src) {
+export function creditsTable(manifest, src, folder = DEFAULT_DIR) {
   const rows = ['| Kind | Model | Folder | Author | Source page | Licence | Credit |', '|---|---|---|---|---|---|---|'];
   for (const m of manifest.models) {
     const entry = (src.models || []).find((x) => x.id === m.id);
     const pack = entry ? src.packs[entry.pack] : null;
-    const credit = m.creditRequired ? m.attribution : `CC0, no credit required; thanks to ${m.author}.`;
-    rows.push(`| ${m.kind} | ${cell(m.name)} | vehicles/models/${m.id} | ${cell(m.author)} | ${pack ? pack.sourcePage : m.sourcePage || 'own work'} | ${m.license} | ${cell(credit)} |`);
+    const credit = m.creditRequired || m.license !== 'CC0-1.0' ? m.attribution : `CC0, no credit required; thanks to ${m.author}.`;
+    rows.push(`| ${m.kind} | ${cell(m.name)} | ${folder}/${m.id} | ${cell(m.author)} | ${pack ? pack.sourcePage : m.sourcePage || 'own work'} | ${m.license} | ${cell(credit)} |`);
   }
   return rows.join('\n');
 }
@@ -197,7 +215,8 @@ function fetchPack(name, pack, cache, src) {
   return dir;
 }
 
-function writeIndex(src) {
+function writeIndex(src, folder) {
+  const modelsDir = join(repo, folder);
   const sidecars = readdirSync(modelsDir, { withFileTypes: true })
     .filter((d) => d.isDirectory() && existsSync(join(modelsDir, d.name, `${d.name}.json`)))
     .map((d) => JSON.parse(readFileSync(join(modelsDir, d.name, `${d.name}.json`), 'utf8')))
@@ -205,8 +224,8 @@ function writeIndex(src) {
   const manifest = buildManifest(sidecars);
   writeFileSync(join(modelsDir, 'index.json'), `${JSON.stringify(manifest, null, 1)}\n`);
   const credits = join(repo, 'CREDITS.md');
-  writeFileSync(credits, replaceBetween(readFileSync(credits, 'utf8'), '<!-- models:start -->', '<!-- models:end -->', creditsTable(manifest, src)));
-  console.log(`[build-models] wrote vehicles/models/index.json (${manifest.models.length} models) and the CREDITS.md table`);
+  writeFileSync(credits, replaceBetween(readFileSync(credits, 'utf8'), ...creditMarkers(folder), creditsTable(manifest, src, folder)));
+  console.log(`[build-models] wrote ${folder}/index.json (${manifest.models.length} models) and the CREDITS.md table`);
 }
 
 function main() {
@@ -214,6 +233,9 @@ function main() {
   const arg = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null; };
   const only = arg('--only');
   const cache = resolve(arg('--cache') || join(tmpdir(), 'drive-assets-sources'));
+  const folder = posix.normalize((arg('--dir') || DEFAULT_DIR).replace(/\\/g, '/')).replace(/\/$/, '');
+  if (!safePath(folder)) throw new Error(`--dir ${folder} must be a folder inside the repository`);
+  const modelsDir = join(repo, folder);
   const src = JSON.parse(readFileSync(join(modelsDir, 'sources.json'), 'utf8'));
   const problems = checkSources(src);
   if (problems.length) throw new Error(problems.join('\n'));
@@ -224,13 +246,21 @@ function main() {
       const dir = fetchPack(m.pack, pack, cache, src);
       const out = join(modelsDir, m.id);
       mkdirSync(out, { recursive: true });
+      const sha = sha256File(join(dir, m.file));
+      if (m.sha256 && sha !== m.sha256) throw new Error(`${m.id}: ${m.file} has sha256 ${sha}, sources.json pins ${m.sha256}`);
       writeFileSync(join(out, 'LICENSE-source.txt'), licenseText(pack, (f) => readFileSync(join(dir, f), 'utf8'), m));
       run(process.execPath, [join(here, 'convert.mjs'), m.id, join(dir, m.file), '--out', modelsDir, '--kind', m.kind, '--name', m.name,
         '--license', pack.license, '--author', pack.author, '--source-page', pack.sourcePage, '--attribution', pack.attribution,
-        '--checked', pack.checked, ...(m.options || [])], { cwd: repo });
+        '--checked', pack.checked, ...(pack.licenseNote ? ['--license-note', pack.licenseNote] : []), ...(m.options || [])], { cwd: repo });
+      if (m.sha256) {
+        const sidecarFile = join(out, `${m.id}.json`);
+        const side = JSON.parse(readFileSync(sidecarFile, 'utf8'));
+        side.sourceFile = { path: m.file, ...(pack.archive ? {} : { url: sourceFileUrl(pack, m.file) }), sha256: sha };
+        writeFileSync(sidecarFile, `${JSON.stringify(side, null, 1)}\n`);
+      }
     }
   }
-  writeIndex(src);
+  writeIndex(src, folder);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

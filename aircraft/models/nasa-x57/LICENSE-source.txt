@@ -1,0 +1,36 @@
+NASA 3D Resources by NASA
+Source: https://github.com/nasa/NASA-3D-Resources
+Downloaded from: https://github.com/nasa/NASA-3D-Resources at commit 11ebb4ee043715aefbba6aeec8a61746fad67fa7
+Licence: Public domain (NASA)
+Note: NASA describes its 3D resources as free and without copyright; no NASA logo kept and no endorsement implied
+Licence checked on 2026-12-23. The source page states: "These assets are free and without copyright."
+
+----- README.md (from "Welcome to the 3D Resources") -----
+Welcome to the 3D Resources github site. This is a growing collection of 3D models, textures, and images from inside NASA. Our goal is to provide a comprehensive repository for 3D models, images, textures, and visualizations. These assets are free and without copyright.
+
+Please read the [usage guidelines][usage]. NASA [intranet interface][webinterface] for these resources.
+
+We welcome feedback and comments. Tell us how you're using our models and let us know what you think: arc-special-proj@lists.nasa.gov
+
+----- README.md (from "[usage]:") -----
+[usage]: https://www.nasa.gov/nasa-brand-center/images-and-media
+[webinterface]: https://nasa3d.arc.nasa.gov
+
+----- meta.json -----
+{
+"title": "NASA-3D-Resources", 
+"visibility": "public", 
+"type": "GIT", 
+"description": "collection of 3D models, textures, and images from inside NASA", 
+"url": "https://github.com/nasa/NASA-3D-Resources",
+"repo": "nasa/NASA-3D-Resources",
+"missions":["OCIO", "ARC", "Code I"], 
+"categories": ["NASA", "Open Data", "Models", "3d Printing"], 
+"languages": [],
+"operating_systems": ["Linux", "Windows", "Unix", "Mac"],  
+"poc": "ARC Special Projects", 
+"poc_mbox": " arc-special-proj@lists.nasa.gov", 
+"license": "NASA Open Source Agreement Version 1.3", 
+"software_types": ["3D Models", "3D Printing", "Graphics", "Assets"]
+}
+

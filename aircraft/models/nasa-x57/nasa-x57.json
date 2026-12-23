@@ -1,0 +1,64 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "nasa-x57",
+ "name": "X-57 Maxwell",
+ "kind": "plane",
+ "class": "aircraft",
+ "source": "https://github.com/nasa/NASA-3D-Resources",
+ "license": "Public domain (NASA)",
+ "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+ "author": "NASA",
+ "sourcePage": "https://github.com/nasa/NASA-3D-Resources",
+ "licenseChecked": "2026-12-23",
+ "licenseNote": "NASA describes its 3D resources as free and without copyright; no NASA logo kept and no endorsement implied",
+ "creditRequired": false,
+ "attribution": "X-57 Maxwell model from NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources), public domain (NASA); reduced and compressed by Abdul, Hashim. No NASA insignia or logo is kept, and no NASA endorsement is implied.",
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 8.702,
+  "width": 10.984,
+  "height": 2.34
+ },
+ "wheels": [],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "nasa-x57.lod0.glb",
+   "triangles": 7595,
+   "budget": 8000,
+   "bytes": 76192,
+   "sha256": "b6ffa251ef44724c0a96240bcedda2817abb11fa79b1ece442fb7db8db5cff56",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "permissive"
+  },
+  {
+   "lod": 1,
+   "file": "nasa-x57.lod1.glb",
+   "triangles": 2832,
+   "budget": 3000,
+   "bytes": 18404,
+   "sha256": "66e09915544796e5701632ff51b3d9aa78257dd7044067918e5fb2f6371668ef",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "sloppy"
+  },
+  {
+   "lod": 2,
+   "file": "nasa-x57.lod2.glb",
+   "triangles": 1495,
+   "budget": 1500,
+   "bytes": 10780,
+   "sha256": "922d6723c7c0307447b51e1c0e99256f202bb772839d237eafdaddd6b8d90e94",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  }
+ ],
+ "sourceFile": {
+  "path": "3D Models/X-57/X-57.glb",
+  "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/X-57/X-57.glb",
+  "sha256": "f7e36ef23425ab2aae808a2f19883b8d52a5c8b46fb7d92deb3449431f04333a"
+ }
+}

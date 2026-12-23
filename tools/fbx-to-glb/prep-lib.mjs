@@ -33,11 +33,12 @@ export const elementSize = (semantic) => ELEMENT[semantic] ?? (/^TEXCOORD_/.test
 
 /** Options of prep-gltf.mjs, the same as the Blender step's where they overlap. */
 export function parsePrepArgs(argv) {
-  const opts = { scale: 'auto', forward: '+x', deny: DEFAULTS.deny, wheel: DEFAULTS.wheel, join: true, report: null, fit: null, length: null, height: null, paint: null };
+  const opts = { scale: 'auto', forward: '+x', deny: DEFAULTS.deny, wheel: DEFAULTS.wheel, join: true, rootTransform: true, report: null, fit: null, length: null, height: null, paint: null };
   const pos = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--no-join') opts.join = false;
+    else if (a === '--no-root-transform') opts.rootTransform = false;
     else if (['--scale', '--forward', '--deny', '--wheel', '--report', '--fit', '--length', '--height', '--paint'].includes(a)) {
       if (i + 1 >= argv.length) throw new Error(`${a} needs a value`);
       opts[a.slice(2)] = argv[++i];
@@ -45,7 +46,7 @@ export function parsePrepArgs(argv) {
     else if (a.startsWith('--')) throw new Error(`unknown option ${a}`);
     else pos.push(a);
   }
-  if (pos.length !== 2) throw new Error('usage: node tools/fbx-to-glb/prep-gltf.mjs in.(gltf|glb) out.glb [--scale auto|N] [--forward +x|-x|+y|-y] [--deny REGEX] [--wheel REGEX] [--no-join] [--fit L,W,H | --length L | --height H] [--paint material:REGEX|texture:auto|texture:#RRGGBB] [--report FILE]');
+  if (pos.length !== 2) throw new Error('usage: node tools/fbx-to-glb/prep-gltf.mjs in.(gltf|glb) out.glb [--scale auto|N] [--forward +x|-x|+y|-y] [--deny REGEX] [--wheel REGEX] [--no-join] [--no-root-transform] [--fit L,W,H | --length L | --height H] [--paint material:REGEX|texture:auto|texture:#RRGGBB] [--report FILE]');
   if (!/\.(gltf|glb)$/i.test(pos[0])) throw new Error('the input must be .gltf or .glb (FBX and OBJ go through the Blender step)');
   if (!FORWARD_TURN.hasOwnProperty(opts.forward)) throw new Error('--forward must be +x, -x, +y or -y');
   if (opts.scale !== 'auto' && !(Number(opts.scale) > 0)) throw new Error('--scale must be auto or a positive factor');

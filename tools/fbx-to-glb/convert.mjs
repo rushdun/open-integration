@@ -10,9 +10,10 @@
 // GLB input the preparation step is prep-gltf.mjs (Node, no Blender needed);
 // for FBX and OBJ input, with --pose, or with --blender it is blender_import.py
 // in headless Blender. Preparation options: --scale, --forward, --wheel,
-// --no-join, --pose (Blender only), --fit, --length, --height, --paint. Optimiser options: --out, --kind,
+// --no-join, --pose (Blender only), --no-root-transform (Node only), --fit,
+// --length, --height, --paint. Optimiser options: --out, --kind,
 // --budgets, --textures, --lod-step, --no-webp, --no-textures, --draco, --name,
-// --blueprint, --source, --license, --license-url, --author, --source-page,
+// --blueprint, --source, --license, --license-url, --license-note, --author, --source-page,
 // --attribution, --checked, --vehicle. --deny goes to both. --keep-raw <file>
 // keeps the intermediate glb. --blender uses the Blender step for glTF and
 // GLB too. Set BLENDER to the Blender executable, or BLENDER_PYTHON to a
@@ -28,14 +29,16 @@ import { DEFAULTS, NO_BLENDER, blenderCandidates, validateId } from './lib.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const BLENDER_OPTS = new Set(['--scale', '--forward', '--wheel', '--pose', '--fit', '--length', '--height', '--paint']);
 const BLENDER_FLAGS = new Set(['--no-join']);
+// options of the Node preparation step only
+const NODE_FLAGS = new Set(['--no-root-transform']);
 
 /** Which preparation step a file takes: 'node' for glTF and GLB (unless --pose or --blender), else 'blender'. */
 export function prepStep(input, { pose = false, blender = false } = {}) {
   return /\.(gltf|glb)$/i.test(input) && !pose && !blender ? 'node' : 'blender';
 }
 const OPT_OPTS = new Set(['--out', '--kind', '--budgets', '--textures', '--lod-step', '--name', '--blueprint', '--source',
-  '--license', '--license-url', '--author', '--source-page', '--attribution', '--checked', '--vehicle']);
-const OPT_FLAGS = new Set(['--no-webp', '--no-textures', '--draco']);
+  '--license', '--license-url', '--license-note', '--author', '--source-page', '--attribution', '--checked', '--vehicle']);
+const OPT_FLAGS = new Set(['--no-webp', '--no-textures', '--chain', '--draco']);
 
 function isFile(p) {
   try { return statSync(p).isFile(); } catch { return false; }
@@ -71,7 +74,7 @@ function main() {
       return argv[++i];
     };
     if (BLENDER_OPTS.has(a)) bl.push(a, val());
-    else if (BLENDER_FLAGS.has(a)) bl.push(a);
+    else if (BLENDER_FLAGS.has(a) || NODE_FLAGS.has(a)) bl.push(a);
     else if (OPT_OPTS.has(a)) opt.push(a, val());
     else if (OPT_FLAGS.has(a)) opt.push(a);
     else if (a === '--deny') deny = val();
@@ -87,6 +90,8 @@ function main() {
 
   const step = prepStep(input, { pose: bl.includes('--pose'), blender: forceBlender });
   const found = step === 'blender' ? findBlender() : null;
+  const nodeOnly = bl.filter((a) => NODE_FLAGS.has(a));
+  if (step === 'blender' && nodeOnly.length) throw new Error(`${nodeOnly.join(', ')} is an option of the Node preparation step, for glTF and GLB input without --pose or --blender`);
   if (step === 'blender' && !found) throw new Error(NO_BLENDER);
   if (!existsSync(join(here, 'node_modules', '@gltf-transform', 'core'))) {
     console.log('[convert] installing the optimiser packages (once)');

@@ -22,6 +22,11 @@
     51868,
     51688
    ],
+   "sha256": [
+    "4800a2f1cb6441b0a56d5edcbf015656ce1bc14e28f78c5fd9910b6180043be5",
+    "28e29b286d3b2620eab659bc0e84b233a423281d56b017292ad15398c27bba4c",
+    "8e54f78a3e48df029fb410538564aff1c34de6899e1aee40965c54d689591041"
+   ],
    "sidecar": "gdquest-mannequin/gdquest-mannequin.json",
    "dimensions": {
     "length": 0.415,
@@ -63,6 +68,11 @@
     29480,
     27088,
     25920
+   ],
+   "sha256": [
+    "ec925b47a12a067333caf4d2bbf8e8168be6f5cff6c3d06c669ea6847a8dd269",
+    "4cb7dc88750f8b9d3145c65b6c0bb302a23166d87c9e3683b1dc17b0db96930b",
+    "1e6fe7677b72d60f20f9dc89349ed281f3995b28b543489bcec7c2b7050fb320"
    ],
    "sidecar": "kaykit-hatchback/kaykit-hatchback.json",
    "dimensions": {
@@ -127,6 +137,11 @@
     27732,
     26564
    ],
+   "sha256": [
+    "999ae7e0c9c80943909953e68ed55f39b36685a42b8934faec26236986e8f977",
+    "9496b2ca5b28b1fa3f35f63275c6064273ba87f9c84472762f6fbd63f7b72cce",
+    "efade2ebb3a052915980255c926a5f1e99136737c21b6a2c6c7a6a741ee893d0"
+   ],
    "sidecar": "kaykit-police/kaykit-police.json",
    "dimensions": {
     "length": 4.6,
@@ -180,6 +195,11 @@
     30048,
     27408,
     26240
+   ],
+   "sha256": [
+    "8806acfcc9fae92b7daa2641847a931d4acfde2b7ecb8d82694d330e76eb8e26",
+    "4fc0c04ecc21514f8bd76cbfe075f28b46221668b2db046702002d8296507f14",
+    "d8a8a49ec50fd445c61a1fb3aa43f8785f4c2cb090ceab410c5bd4af36a4e29e"
    ],
    "sidecar": "kaykit-sedan/kaykit-sedan.json",
    "dimensions": {
@@ -244,6 +264,11 @@
     26468,
     25300
    ],
+   "sha256": [
+    "74a40c3ef9fe35328f7d3407a10aee8122873697e83a24269b69c65827c95f77",
+    "08700ae6824adbd33aff508a94d84bc7ae08cec12482ba623dddee5f29152376",
+    "cd01775a7b247db2c9357f0169fe780990965d4c7774bd3e15b40e3b2c4aa923"
+   ],
    "sidecar": "kaykit-taxi/kaykit-taxi.json",
    "dimensions": {
     "length": 4.6,
@@ -297,6 +322,11 @@
     30372,
     27836,
     26668
+   ],
+   "sha256": [
+    "ed7f18d5a5b7235f17d75f9e57056a8ed844a776d0498447b49b3c9dfd233d26",
+    "cc1df51fa75cc93df68cc7b8521d1c31e81298a06caffe959e756739f5e684e8",
+    "d3b9a199a384409e032ab86c384def1ad17bac5b636e22aca2e1827a1a357613"
    ],
    "sidecar": "kaykit-wagon/kaykit-wagon.json",
    "dimensions": {
@@ -361,6 +391,11 @@
     31848,
     27660
    ],
+   "sha256": [
+    "97b9d2213ba618c605c6c18f7f33ea0b8e666fc79c4e6362a8a79103983c54f1",
+    "8b96ee9b5bd1725de9c68921e6c72ce2ab9f58be84e1be8497c9455fe784c022",
+    "a15b1bd2126e00e6f4e554c2cf42f5505b561c1d161b01602a461b49b4077743"
+   ],
    "sidecar": "kenney-ambulance/kenney-ambulance.json",
    "dimensions": {
     "length": 5.9,
@@ -414,6 +449,11 @@
     38944,
     36584,
     36212
+   ],
+   "sha256": [
+    "3ece3fc93bef38a9709fa3f3c0ad08024cf1008c629272f0874ac003809e96a9",
+    "6940cda108c8d5b1d85a3e0b36f2fb4ed0d1e2f5ff4b8666f5953cdf13590385",
+    "0b8fe47e436298e75d6d971c24e3e41d78b585f8ee4943d4183b0217c8abe3c4"
    ],
    "sidecar": "kenney-box-truck/kenney-box-truck.json",
    "dimensions": {
@@ -478,6 +518,11 @@
     39620,
     39500
    ],
+   "sha256": [
+    "121551a3633c0b128b8dd96bd2e01102152346404e97c69b7cfa8bbd86a9774c",
+    "994a77ab417628e0cbc9a3adac54a1e6581199382ca630d25ce26580e54ea47b",
+    "8f0843b963ed299794f441298b3eb904f023d37e6a60a72c881604daa1f2d904"
+   ],
    "sidecar": "kenney-fire-engine/kenney-fire-engine.json",
    "dimensions": {
     "length": 7.6,
@@ -531,6 +576,11 @@
     29244,
     26748,
     21228
+   ],
+   "sha256": [
+    "95e8d777b17b8d010f6c2a1fc3fca60fb17853d88e7db433d1c107096b1e36a6",
+    "587c8d1943a309f063e4cb71fb224c657562726dee36bec0a73c8be3257c5cf2",
+    "624d1e52351be32d6fbfbdcb208560d381ff7bbfdbe1bede00f6d8ca495ad1b9"
    ],
    "sidecar": "kenney-flatbed/kenney-flatbed.json",
    "dimensions": {
@@ -595,6 +645,11 @@
     31080,
     26940
    ],
+   "sha256": [
+    "d448ff879a41f0ebca0451ac20373dc8aa28ddfa2c1a0c51c69beb89c33bf68e",
+    "067847288980461b5691b4d9dd594bb9a77f6a0fb5799fcf37a9805ca89a53c0",
+    "93f5c7d74443128d75ff844a6767d0fe1daaf095fc903f47ac5af253fb407aba"
+   ],
    "sidecar": "kenney-hatchback/kenney-hatchback.json",
    "dimensions": {
     "length": 4.2,
@@ -658,6 +713,11 @@
     21708,
     20084
    ],
+   "sha256": [
+    "18568cc7a0481871f99b93726cd5df4a0c3bafb00ab8ccee1c9fc8bc489e02f8",
+    "c70be8998e80f7f3e42c0894d91253abca43288a3b730ee3c3fd21fdf19599b9",
+    "46344f77d7e86692c0ffdd14a7cbbf7ba2509da171619011f3c36d34b7d792a1"
+   ],
    "sidecar": "kenney-motorcycle/kenney-motorcycle.json",
    "dimensions": {
     "length": 2.15,
@@ -710,6 +770,11 @@
     31672,
     30684,
     30264
+   ],
+   "sha256": [
+    "b3b2cb1abc4c5214dcd325962ded3ac27c9e587ed474f043928b41cbfa9977fb",
+    "6ee95a1bbc5f5d725dc9cf27955563049e0eae7047611f43aa2fa44bda73f99b",
+    "0b427f4be0b6951466e1ad87398db39e2fe6bdfd5505d1f36b035ec776939a74"
    ],
    "sidecar": "kenney-pickup/kenney-pickup.json",
    "dimensions": {
@@ -774,6 +839,11 @@
     24240,
     23616
    ],
+   "sha256": [
+    "6a8bdee6606522cbabbd8fb441e207fdc08beaa5f92b3403992ca44dc46b2b38",
+    "4eadb01e907afe7128a4f37ef1e54f8283b9debd2b0893a57ee53ea075ca2537",
+    "0762429c3a2bdd1d4025b442955bf6360b0e06779da594348625ff8d87912544"
+   ],
    "sidecar": "kenney-pickup-cab/kenney-pickup-cab.json",
    "dimensions": {
     "length": 5.3,
@@ -837,6 +907,11 @@
     28268,
     27748
    ],
+   "sha256": [
+    "e008102b570a96bfa365c33bbf4aad238e32da9a27eb5bb7a3598143b9c13ba5",
+    "ec72b422af795dacbb08bca6da440072224b1b4969e078faa1f32a3401ad4a53",
+    "6d36bc599ab599393705eac8764dda8e20fbc10325b5139955fdddff028243c7"
+   ],
    "sidecar": "kenney-police/kenney-police.json",
    "dimensions": {
     "length": 4.9,
@@ -890,6 +965,11 @@
     41612,
     37860,
     36852
+   ],
+   "sha256": [
+    "edb41d7a064162b5cd19db9a3e70abc83ecc58362ce052b9c51b533f0b46460d",
+    "d46308d2fb5b030ee79119e9867ed86c35225182327acc822fed0b77b5c04d6a",
+    "bf6b3dcb1faeffc362a501bc378be1800712069f47658a653231343e634cea99"
    ],
    "sidecar": "kenney-refuse-truck/kenney-refuse-truck.json",
    "dimensions": {
@@ -954,6 +1034,11 @@
     25120,
     24616
    ],
+   "sha256": [
+    "2436731494a1ecc95955fbb6a2baf04b7a47c83af1195a850ffa96d7de010189",
+    "ecaab68cff9c72ff371ae32efcef00badf7467f0cd888bdf6fdbd82b070839c0",
+    "8068c74f28cf172ce2cc7ba758b70cb564d163474f8391b4d247d4c60090950e"
+   ],
    "sidecar": "kenney-sports-sedan/kenney-sports-sedan.json",
    "dimensions": {
     "length": 4.7,
@@ -1016,6 +1101,11 @@
     29336,
     27828,
     23492
+   ],
+   "sha256": [
+    "c0b350f114881fbe9497597512a3fe12d6136dd3b95d643225487df479243725",
+    "dc983e8ae593ff0140302f8e5be9ac81928ae1994c1335a69e23c70993d628b2",
+    "79b0939444d8a5a5df442d0528a0f6ac7528e765acd4cd53e65e90f6d39b872d"
    ],
    "sidecar": "kenney-suv/kenney-suv.json",
    "dimensions": {
@@ -1080,6 +1170,11 @@
     26756,
     26540
    ],
+   "sha256": [
+    "d3d46db1c41009b26abfbbe633a330a2f288fdece31ba4062db53207fb8a5559",
+    "f956588cffd6c98ed0b17c2bb690886664044392595577a005b091a9694dc94b",
+    "106bebe92441057e59bc9ac030a8bfb059f91e7f6a5c498a41f464b999d5d29c"
+   ],
    "sidecar": "kenney-suv-large/kenney-suv-large.json",
    "dimensions": {
     "length": 5.1,
@@ -1142,6 +1237,11 @@
     27068,
     23972,
     23648
+   ],
+   "sha256": [
+    "a973b6772a3af9d47177d696a38c29b0901602c942fd0d42429aacbaded8d5fe",
+    "3e6e35dd254d6ed8565f22916cdd8a9e7cc2c456550c9bdb236f633beb29953d",
+    "6035deb5e8907c905f8e8b3b956fc8a1bff05513090848b02a052893cf729105"
    ],
    "sidecar": "kenney-van/kenney-van.json",
    "dimensions": {

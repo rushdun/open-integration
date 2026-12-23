@@ -26,6 +26,7 @@ Other models work too with `--name` and `--kind`, and either `--license` with it
    - with `--paint material:<regex>`, renames the matching materials `paint`, `paint.2`, ...; with `--paint texture:auto|#rrggbb`, moves the atlas faces in that colour to a new `paint` material with their shading in vertex colours, as the Blender step does; in every case it renames any other material whose name starts with `paint` (`paintWhite`, `paintRed`) to `fixed_<name>`, because the apps repaint every material whose name starts with the paint material's;
    - drops `KHR_materials_transmission` and `KHR_materials_volume`: glass is drawn with its base colour, which saves a render pass per frame on phones;
    - then, as the Blender step: units, turning, one `body` node with one primitive per material (or separate nodes with `--no-join`), wheel nodes with their origin at the wheel centre, the origin on the ground under the middle of the axles, and `--fit`, `--length` or `--height`;
+   - with `--no-root-transform` (Node step only), ignores the rotation, scale and offset of the scene's top nodes, for exports that tilt the model for display (NASA's X-57 is tilted 5.4 degrees nose down on a level fuselage);
    - refuses skinned models, which need the Blender step.
 
    **Blender step** (`blender_import.py`, headless Blender)
@@ -43,7 +44,8 @@ Other models work too with `--name` and `--kind`, and either `--license` with it
    - names wheels by position: `wheel_fl`, `wheel_fr`, `wheel_rl`, `wheel_rr` (`wheel_m1l` ... for middle axles, `wheel_rl2` ... for twin tyres);
    - dedup, prune, resample, weld;
    - drops vertex colours that are all white and texture coordinates the paint material does not use;
-   - simplifies each level towards half the triangles of the one before, as far as the shape allows, and always to the level's triangle budget (meshoptimizer; when UV or normal seams stop it above budget it retries allowing collapses across seams, then a topology-free pass, and records which pass was used);
+   - simplifies each level towards half the triangles of the one before, as far as the shape allows, and always to the level's triangle budget (meshoptimizer; when UV or normal seams stop it above budget it tries both a pass allowing collapses across seams ("permissive") and a topology-free pass ("sloppy") from that point, keeps the one that reaches the budget with the smaller error, goes on with the sloppy pass from the permissive result when neither does, and records which pass was used);
+   - with `--chain`, simplifies each level from the level before it rather than from the source, which keeps the shape of a source of a million triangles or more at the lowest levels;
    - resizes textures and converts them to WebP (`EXT_texture_webp`), or keeps PNG/JPEG with `--no-webp`;
    - compresses meshes with `EXT_meshopt_compression` (Draco with `--draco`);
    - writes the sidecar `<id>.json`.
@@ -89,11 +91,12 @@ LOD2       1420    1500   26.5     256px
 | Option | Step | Default | Meaning |
 |---|---|---|---|
 | `--out <dir>` | optimiser | `vehicles/models` | output folder; files go to `<dir>/<id>/` |
-| `--kind <kind>` | optimiser | none | road-user kind: `sedan`, `suv`, `pickup`, `van`, `truck`, `bus`, `police`, `taxi`, `ambulance`, `firetruck`, `motorcycle`, `cyclist`, `pedestrian`, `child`; sets the class and the default budgets below |
+| `--kind <kind>` | optimiser | none | road-user kind: `sedan`, `suv`, `pickup`, `van`, `truck`, `bus`, `police`, `taxi`, `ambulance`, `firetruck`, `motorcycle`, `cyclist`, `pedestrian`, `child`; or aircraft kind: `drone`, `plane`, `heli`, `airliner` (class `aircraft`, budgets of a motorcycle, a car, a car and a truck; a span may be wider than the length); sets the class and the default budgets below |
 | `--budgets a,b,c` | optimiser | by kind, else `20000,6000,1500` | most triangles for LOD0, LOD1, LOD2 |
 | `--textures a,b,c` | optimiser | by kind, else `1024,512,256` | largest texture side for LOD0, LOD1, LOD2 |
 | `--lod-step <f>` | optimiser | `0.5` | each level aims at no more than this share of the triangles of the one before |
-| `--license <id>` | optimiser | CARLA's CC-BY | `CC0-1.0`, `CC-BY-4.0` or `CC-BY-3.0` |
+| `--license <id>` | optimiser | CARLA's CC-BY | `CC0-1.0`, `CC-BY-4.0`, `CC-BY-3.0` or `Public domain (NASA)` |
+| `--license-note <text>` | optimiser | none | what else the source asks of users, kept in the sidecar and the manifest (for NASA: no NASA logo kept and no endorsement implied) |
 | `--author`, `--source-page`, `--checked` | optimiser | none | author, the author's own page and the date the licence was checked (YYYY-MM-DD); needed with `--license` |
 | `--license-url`, `--attribution` | optimiser | Creative Commons page; a credit line | licence text address and the credit wording the source asks for |
 | `--pose <action>[@frame]` | Blender | rest pose | bake one frame of an animation of a skinned model (uses the Blender step) |
@@ -102,6 +105,8 @@ LOD2       1420    1500   26.5     256px
 | `--length L`, `--height H` | preparation | none | scale evenly to this length or height |
 | `--paint material:<regex>` | preparation | none | materials that become the `paint` material |
 | `--paint texture:auto\|#rrggbb` | preparation | none | atlas faces in that colour become the `paint` material, shading kept in vertex colours |
+| `--chain` | optimiser | off | simplify each level from the one before instead of from the source |
+| `--no-root-transform` | preparation (Node only) | off | ignore the transform of the scene's top nodes |
 | `--no-webp` | optimiser | off | keep PNG/JPEG textures (still resized) |
 | `--no-textures` | optimiser | off | drop all textures, keeping material colours |
 | `--draco` | optimiser | off | Draco (`KHR_draco_mesh_compression`) instead of meshopt |
@@ -206,14 +211,17 @@ To build them all:
 node tools/fbx-to-glb/build-models.mjs                  # all models
 node tools/fbx-to-glb/build-models.mjs --only kaykit-sedan
 node tools/fbx-to-glb/build-models.mjs --index-only     # only index.json and the CREDITS.md table
+node tools/fbx-to-glb/build-models.mjs --dir aircraft/models   # the aircraft models, from aircraft/models/sources.json
 ```
+
+A model may give the `sha256` of its source file; the build then checks the file against it before converting, and records the file's path, its address at the pinned commit and its sha256 as `sourceFile` in the sidecar and the manifest. A pack may give a `licenseNote` (what else the source asks of users), passed to the optimiser with `--license-note`.
 
 It fetches each pack at its commit into a cache folder (`--cache <dir>`, default in the system temporary folder), writes the pack's licence text to `vehicles/models/<id>/LICENSE-source.txt`, converts the model, and rewrites `vehicles/models/index.json` and the table in [CREDITS.md](../../CREDITS.md).
 
-A pack can be added when its licence, read on the author's own page, is CC0 1.0 or CC BY and the files come from the author's own site or repository. One exception: a CC0 pack that its author publishes only as a download the build cannot fetch may come from a public mirror at a pinned commit whose own metadata names the author and the CC0 licence, marked with a `mirror` statement (who keeps the copy and how its licence was checked); `LICENSE-source.txt` then names the mirror and keeps its metadata for each model. Kenney's Car Kit comes this way, from pmndrs/market-assets; where the author's archive can be fetched, prefer it. Packs under non-commercial, no-derivatives or share-alike terms, editorial-only or store licences that forbid redistribution, other re-uploads by someone other than the author, and models of real branded vehicles or with real police or emergency service markings are not used as packs; real vehicle models come in one by one under [docs/real-vehicle-models.md](../../docs/real-vehicle-models.md).
+A pack can be added when its licence, read on the author's own page, is CC0 1.0 or CC BY, or the files are a public-domain work of the US government such as NASA 3D Resources (`Public domain (NASA)`, with NASA's insignia and logos removed or absent and no endorsement implied), and the files come from the author's own site or repository. One exception: a CC0 pack that its author publishes only as a download the build cannot fetch may come from a public mirror at a pinned commit whose own metadata names the author and the CC0 licence, marked with a `mirror` statement (who keeps the copy and how its licence was checked); `LICENSE-source.txt` then names the mirror and keeps its metadata for each model. Kenney's Car Kit comes this way, from pmndrs/market-assets; where the author's archive can be fetched, prefer it. Packs under non-commercial, no-derivatives or share-alike terms, editorial-only or store licences that forbid redistribution, other re-uploads by someone other than the author, and models of real branded vehicles or with real police or emergency service markings are not used as packs; real vehicle models come in one by one under [docs/real-vehicle-models.md](../../docs/real-vehicle-models.md).
 
-`index.json` (`drive-vehicle-models`, version 1) lists per model: `id`, `name`, `kind`, `class`, `files` (LOD0 to LOD2, relative to `vehicles/models/`), `triangles`, `bytes`, `sidecar`, `dimensions`, `wheels` (node names and radii), `paint`, `license`, `author`, `sourcePage`, `creditRequired` and `attribution`.
+`index.json` (`drive-vehicle-models`, version 1, the same for `aircraft/models/`) lists per model: `id`, `name`, `kind`, `class`, `files` (LOD0 to LOD2, relative to the folder), `triangles`, `bytes`, `sha256`, `sidecar`, `dimensions`, `wheels` (node names and radii), `paint`, `license`, `licenseNote` where the source has one, `author`, `sourcePage`, `creditRequired`, `attribution` and, where it was recorded, `sourceFile` (path, address and sha256 of the source file).
 
 ## Credits
 
-Converted models are not AGPL: each keeps its source's licence. CC BY models need their `attribution` line wherever the model is shown; CC0 models need no credit. All are listed in [CREDITS.md](../../CREDITS.md).
+Converted models are not AGPL: each keeps its source's licence. CC BY models need their `attribution` line wherever the model is shown; CC0 and public-domain models need no credit, though NASA's models keep their credit line and the note that NASA does not endorse their use. All are listed in [CREDITS.md](../../CREDITS.md).

@@ -1,0 +1,25 @@
+{
+ "format": "drive-model-sources",
+ "version": 1,
+ "packs": {
+  "nasa-3d-resources": {
+   "title": "NASA 3D Resources",
+   "author": "NASA",
+   "sourcePage": "https://github.com/nasa/NASA-3D-Resources",
+   "download": "https://github.com/nasa/NASA-3D-Resources",
+   "commit": "11ebb4ee043715aefbba6aeec8a61746fad67fa7",
+   "sparse": true,
+   "license": "Public domain (NASA)",
+   "licenseNote": "NASA describes its 3D resources as free and without copyright; no NASA logo kept and no endorsement implied",
+   "licenseFiles": [{ "file": "README.md", "from": "Welcome to the 3D Resources", "to": "## Contributors" }, { "file": "README.md", "from": "[usage]:" }, { "file": "meta.json" }],
+   "licenseStatement": "These assets are free and without copyright.",
+   "attribution": "X-57 Maxwell model from NASA 3D Resources (https://github.com/nasa/NASA-3D-Resources), public domain (NASA); reduced and compressed by Abdul, Hashim. No NASA insignia or logo is kept, and no NASA endorsement is implied.",
+   "checked": "2026-12-23"
+  }
+ },
+ "models": [
+  { "id": "nasa-x57", "name": "X-57 Maxwell", "kind": "plane", "pack": "nasa-3d-resources", "file": "3D Models/X-57/X-57.glb",
+    "sha256": "f7e36ef23425ab2aae808a2f19883b8d52a5c8b46fb7d92deb3449431f04333a",
+    "options": ["--forward", "-x", "--scale", "0.0254", "--no-root-transform", "--chain"] }
+ ]
+}

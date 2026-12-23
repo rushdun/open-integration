@@ -17,6 +17,8 @@
 //   --deny <regex>            names to remove (case-insensitive)
 //   --wheel <regex>           names of wheel nodes or meshes
 //   --no-join                 keep body nodes separate
+//   --no-root-transform       ignore the rotation, scale and offset of the scene's
+//                             top nodes (an export's display tilt); Node step only
 //   --fit L,W,H               scale to this length, width and height in metres
 //                             (body per axis; wheels stay round)
 //   --length L | --height H   scale evenly to this length or height
@@ -111,6 +113,15 @@ export function readParts(doc, opts) {
   for (const a of root.listAnimations()) { report.removed.push({ name: a.getName() || 'animation', kind: 'animation' }); a.dispose(); }
   const scene = root.getDefaultScene() || root.listScenes()[0];
   if (!scene) throw new Error('the file has no scene');
+  if (opts.rootTransform === false) {
+    for (const top of scene.listChildren()) {
+      const m = top.getMatrix();
+      if (m.some((v, i) => Math.abs(v - (i % 5 === 0 ? 1 : 0)) > 1e-9)) {
+        report.warnings.push(`ignored the transform of top node ${top.getName() || 'unnamed'} (--no-root-transform)`);
+        top.setMatrix([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+      }
+    }
+  }
   const parts = [];
   scene.traverse((node) => {
     if (node.getExtension('KHR_lights_punctual')) report.removed.push({ name: node.getName() || 'light', kind: 'light' });

@@ -12,7 +12,8 @@
 //   --out <dir>            output folder (default vehicles/models)
 //   --kind <kind>          road-user kind (sedan, suv, pickup, van, truck, bus, police,
 //                          taxi, ambulance, firetruck, motorcycle, cyclist, pedestrian,
-//                          child); sets the class and the default budgets
+//                          child) or aircraft kind (drone, plane, heli, airliner);
+//                          sets the class and the default budgets
 //   --budgets a,b,c        triangle budgets for LOD0..LOD2 (default from the kind,
 //                          else 20000,6000,1500)
 //   --textures a,b,c       largest texture side for LOD0..LOD2 (default from the
@@ -20,11 +21,16 @@
 //   --lod-step <f>         each level has at most this share of the one before (0.5)
 //   --no-webp              keep PNG/JPEG textures (resized) instead of WebP
 //   --no-textures          drop all textures, keeping material colours
+//   --chain                simplify each level from the level before it instead of
+//                          from the source, which keeps the shape of a very large
+//                          source (a million triangles) at the lowest levels
 //   --draco                Draco compression instead of meshopt (needs draco3dgltf)
 //   --name <text>          display name (default from the presets)
 //   --blueprint <id>       CARLA blueprint id (default from the presets)
 //   --source <text>        source line, replaces "CARLA <blueprint>, exported by the author"
-//   --license <id>         CC0-1.0, CC-BY-4.0 or CC-BY-3.0 (third-party models)
+//   --license <id>         CC0-1.0, CC-BY-4.0, CC-BY-3.0 or "Public domain (NASA)"
+//                          (third-party models)
+//   --license-note <text>  what else the source asks of users (kept in the sidecar)
 //   --license-url <url>    licence text (default: the Creative Commons page)
 //   --author <text>        author as the source page names them
 //   --source-page <url>    the author's own page the model was taken from
@@ -41,7 +47,7 @@ import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   DEFAULTS, PRESETS, KINDS, validateId, parseList, planLods, nextRatio, denyPattern, nameWheels,
-  buildSidecar, lodFile, formatTable,
+  buildSidecar, lodFile, formatTable, pickPass,
 } from './lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -72,6 +78,7 @@ function parseArgs(argv) {
     };
     if (a === '--no-webp') o.webp = false;
     else if (a === '--no-textures') o.textures0 = true;
+    else if (a === '--chain') o.chain = true;
     else if (a === '--draco') o.draco = true;
     else if (a === '--out') o.out = val();
     else if (a === '--budgets') o.budgets = parseList(val(), 3, '--budgets');
@@ -87,12 +94,13 @@ function parseArgs(argv) {
     else if (a === '--author') lic.author = val();
     else if (a === '--source-page') lic.sourcePage = val();
     else if (a === '--attribution') lic.attribution = val();
+    else if (a === '--license-note') lic.note = val();
     else if (a === '--checked') lic.checked = val();
     else if (a === '--vehicle') o.vehicleFile = val();
     else if (a.startsWith('--')) throw new Error(`unknown option ${a}`);
     else pos.push(a);
   }
-  if (pos.length !== 2) throw new Error('usage: node tools/fbx-to-glb/optimize.mjs <id> <in.glb> [--kind k] [--out dir] [--budgets a,b,c] [--lod-step f] [--textures a,b,c] [--no-webp] [--no-textures] [--draco] [--name text] [--blueprint id] [--source text] [--license id --author text --source-page url --checked date [--license-url url] [--attribution text]] [--vehicle file.json] [--deny regex]');
+  if (pos.length !== 2) throw new Error('usage: node tools/fbx-to-glb/optimize.mjs <id> <in.glb> [--kind k] [--out dir] [--budgets a,b,c] [--lod-step f] [--textures a,b,c] [--no-webp] [--no-textures] [--chain] [--draco] [--name text] [--blueprint id] [--source text] [--license id --author text --source-page url --checked date [--license-url url] [--attribution text] [--license-note text]] [--vehicle file.json] [--deny regex]');
   o.id = validateId(pos[0]);
   o.input = pos[1];
   if (o.kind && !KINDS[o.kind]) throw new Error(`--kind must be one of ${Object.keys(KINDS).join(', ')}`);
@@ -124,8 +132,10 @@ function countTriangles(doc) {
 
 // Fallback reduction per primitive with meshoptimizer directly, for meshes
 // whose UV or normal seams stop the regular pass: "permissive" may collapse
-// across seams, "sloppy" ignores topology.
+// across seams, "sloppy" ignores topology. Returns the largest error in
+// metres (meshoptimizer's relative error times the primitive's size).
 function reduce(doc, fn, simplifier, factor, mode) {
+  let worst = 0;
   for (const mesh of doc.getRoot().listMeshes()) {
     for (const prim of mesh.listPrimitives()) {
       const idx = prim.getIndices();
@@ -134,15 +144,17 @@ function reduce(doc, fn, simplifier, factor, mode) {
       const indices = Uint32Array.from(idx.getArray());
       const positions = pos.getArray() instanceof Float32Array ? pos.getArray() : Float32Array.from(pos.getArray());
       const target = Math.max(3, Math.floor((indices.length * factor) / 3) * 3);
-      const [out] = mode === 'sloppy'
+      const [out, error] = mode === 'sloppy'
         ? simplifier.simplifySloppy(indices, positions, 3, null, target, 1)
         : simplifier.simplify(indices, positions, 3, target, 1, ['Permissive']);
+      worst = Math.max(worst, error * simplifier.getScale(positions, 3));
       if (!out.length) { prim.dispose(); continue; }
       idx.setArray(pos.getCount() > 65535 ? out : Uint16Array.from(out));
       fn.compactPrimitive(prim);
     }
     if (!mesh.listPrimitives().length) for (const node of mesh.listParents()) if (node.propertyType === 'Node') node.setMesh(null);
   }
+  return worst;
 }
 
 // Wheel names, a root node named after the model, and the name filter.
@@ -256,14 +268,15 @@ async function main() {
   const results = [];
   let bounds = null;
   mkdirSync(resolve(o.out, o.id), { recursive: true });
+  let from = { bytes: base, triangles: source };
   for (const step of plan) {
-    let ratio = step.ratio;
+    let ratio = o.chain ? Math.min(1, step.target / from.triangles) : step.ratio;
     let error = 0.01;
     let lodDoc = null;
     let tris = Infinity;
     let method = ratio < 1 ? 'simplify' : 'none';
     for (let attempt = 0; attempt < 6 && tris > step.budget; attempt++) {
-      lodDoc = await io.readBinary(base);
+      lodDoc = await io.readBinary(from.bytes);
       lodDoc.setLogger(new core.Logger(core.Logger.Verbosity.WARN));
       if (ratio < 1) await lodDoc.transform(fn.simplify({ simplifier: mo.MeshoptSimplifier, ratio, error, lockBorder: false }), fn.prune());
       tris = countTriangles(lodDoc);
@@ -272,20 +285,37 @@ async function main() {
         error = Math.min(1, error * 4);
       }
     }
-    for (const mode of ['permissive', 'sloppy']) {
-      let factor = step.budget / Math.max(tris, 1);
-      for (let attempt = 0; attempt < 6 && tris > step.budget; attempt++) {
-        const before = tris;
-        reduce(lodDoc, fn, mo.MeshoptSimplifier, factor * 0.95, mode);
-        await lodDoc.transform(fn.prune());
-        tris = countTriangles(lodDoc);
-        method = mode;
-        if (tris >= before) break;
-        factor = step.budget / Math.max(tris, 1);
+    if (tris > step.budget) {
+      // both fallback passes start from where the regular pass stopped; the one
+      // that reaches the budget with the smaller error is kept; when neither
+      // does, the sloppy pass goes on from the permissive one's result
+      const pass = async (d, n, err, mode) => {
+        let factor = step.budget / Math.max(n, 1);
+        for (let attempt = 0; attempt < 6 && n > step.budget; attempt++) {
+          const before = n;
+          err += reduce(d, fn, mo.MeshoptSimplifier, factor * 0.95, mode);
+          await d.transform(fn.prune());
+          n = countTriangles(d);
+          if (n >= before) break;
+          factor = step.budget / Math.max(n, 1);
+        }
+        return { mode, doc: d, tris: n, err };
+      };
+      const start = await io.writeBinary(lodDoc);
+      const tries = [];
+      for (const mode of ['permissive', 'sloppy']) {
+        const d = await io.readBinary(start);
+        d.setLogger(new core.Logger(core.Logger.Verbosity.WARN));
+        tries.push(await pass(d, tris, 0, mode));
       }
+      const best = pickPass(tries, step.budget) || await pass(tries[0].doc, tries[0].tris, tries[0].err, 'sloppy');
+      lodDoc = best.doc;
+      tris = best.tris;
+      method = best.mode;
+      log(`LOD${step.lod}: regular simplification stopped above budget; used the ${method} pass (${tries.map((t) => `${t.mode} ${t.tris} triangles, error ${t.err.toFixed(3)} m`).join('; ')})`);
     }
-    if (method !== 'simplify' && method !== 'none') log(`LOD${step.lod}: regular simplification stopped above budget; used the ${method} pass`);
     if (tris > step.budget) throw new Error(`LOD${step.lod} has ${tris} triangles, over its ${step.budget} budget; raise --budgets or reduce the model first`);
+    if (o.chain) from = { bytes: await io.writeBinary(lodDoc), triangles: tris };
     if (step.lod === 0) {
       const b = fn.getBounds(lodDoc.getRoot().getDefaultScene() || lodDoc.getRoot().listScenes()[0]);
       bounds = [b.min, b.max];

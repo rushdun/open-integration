@@ -25,13 +25,19 @@ const CAR = { class: 'vehicle', budgets: [8000, 3000, 1500], textures: [512, 256
 const BIG = { class: 'vehicle', budgets: [12000, 4000, 2000], textures: [512, 256, 128] };
 const SMALL = { class: 'vehicle', budgets: [4000, 1500, 800], textures: [256, 128, 64] };
 const PERSON = { class: 'pedestrian', budgets: [4000, 1500, 800], textures: [256, 128, 64] };
+// Aircraft (aircraft/models/) share the road users' budget classes: a drone
+// like a two-wheeler, a light plane or helicopter like a car, an airliner like
+// a truck. Their class is aircraft.
+const air = (k) => ({ ...k, class: 'aircraft' });
 export const KINDS = Object.freeze({
   sedan: CAR, suv: CAR, pickup: CAR, van: CAR, police: CAR, taxi: CAR, ambulance: CAR,
   truck: BIG, bus: BIG, firetruck: BIG,
   motorcycle: SMALL, cyclist: SMALL,
   pedestrian: PERSON, child: PERSON,
+  drone: air(SMALL), plane: air(CAR), heli: air(CAR), airliner: air(BIG),
 });
 export const isPersonKind = (kind) => kind === 'pedestrian' || kind === 'child';
+export const isAircraftKind = (kind) => KINDS[kind]?.class === 'aircraft';
 
 // Licences a model may carry here: the files are redistributed in a public
 // repository and reduced, converted and rendered by other software, so the
@@ -41,6 +47,10 @@ export const LICENSES = Object.freeze({
   'CC-BY-4.0': { url: 'https://creativecommons.org/licenses/by/4.0/', credit: true },
   'CC-BY-3.0': { url: 'https://creativecommons.org/licenses/by/3.0/', credit: true },
   'CC-BY': { url: 'https://github.com/carla-simulator/carla#licenses', credit: true },
+  // Works of the US government, such as NASA 3D Resources, which NASA
+  // describes as "free and without copyright"; NASA's media guidelines still
+  // forbid its insignia and any implied endorsement.
+  'Public domain (NASA)': { url: 'https://www.nasa.gov/nasa-brand-center/images-and-media/', credit: false, publicDomain: true },
 });
 
 /** Why a licence id cannot be used here, or null when it can. */
@@ -288,6 +298,13 @@ export function nextRatio(ratio, triangles, budget) {
   return Math.max(1e-4, ratio * (budget / triangles) * 0.95);
 }
 
+// Of the fallback simplification passes tried for one level ({ mode, tris,
+// err } each, err in metres), the one that reaches the budget with the
+// smaller error; null when none does.
+export function pickPass(tries, budget) {
+  return tries.filter((t) => t.tris <= budget).sort((a, b) => a.err - b.err)[0] || null;
+}
+
 export function denyPattern(pattern = DEFAULTS.deny) {
   if (!pattern) return null;
   return new RegExp(pattern, 'i');
@@ -364,6 +381,7 @@ export function attribution(name, blueprint) {
 
 // The credit line for a model from a third-party author.
 export function creditLine({ name, author, license, sourcePage }) {
+  if (LICENSES[license]?.publicDomain) return `${name} by ${author} (${sourcePage}), ${license}; no credit required. Converted and reduced by ${AUTHOR}.`;
   if (!LICENSES[license]?.credit) return `${name} by ${author} (${sourcePage}), ${license}; no credit required. Converted and reduced by ${AUTHOR}.`;
   return `${name} by ${author} (${sourcePage}), licensed ${license} (${LICENSES[license].url}); converted and reduced by ${AUTHOR}.`;
 }
@@ -425,6 +443,7 @@ export function buildSidecar({ id, name, kind, blueprint, source, license, bound
       author: license.author,
       sourcePage: license.sourcePage,
       licenseChecked: license.checked,
+      ...(license.note ? { licenseNote: license.note } : {}),
       creditRequired: LICENSES[license.id].credit,
       attribution: license.attribution || creditLine({ name: label, author: license.author, license: license.id, sourcePage: license.sourcePage }),
     }
@@ -562,6 +581,11 @@ export function checkModel(sidecar, lods, { deny = DEFAULTS.deny, groundToleranc
   if (isPersonKind(sidecar.kind)) {
     if (!(d.height >= 0.8 && d.height <= 2.2)) p.push(`height ${d.height} m is outside 0.8..2.2 m for a person (units?)`);
     if (!(d.length > 0.1 && d.length <= 1.5)) p.push(`length ${d.length} m is outside 0.1..1.5 m for a person (units?)`);
+  } else if (isAircraftKind(sidecar.kind)) {
+    // a wing span may be wider than the aircraft is long
+    if (!(d.length >= 0.1 && d.length <= 80)) p.push(`length ${d.length} m is outside 0.1..80 m for an aircraft (units?)`);
+    if (!(d.height >= 0.05 && d.height <= 25)) p.push(`height ${d.height} m is outside 0.05..25 m for an aircraft (units?)`);
+    if (!(d.width >= 0.1 && d.width <= 90)) p.push(`width ${d.width} m is outside 0.1..90 m for an aircraft (units?)`);
   } else {
     if (!(d.length >= 1 && d.length <= 30)) p.push(`length ${d.length} m is outside 1..30 m (units?)`);
     if (!(d.height >= 0.5 && d.height <= 8)) p.push(`height ${d.height} m is outside 0.5..8 m (units?)`);
@@ -614,8 +638,10 @@ export function checkModel(sidecar, lods, { deny = DEFAULTS.deny, groundToleranc
   return p;
 }
 
-// The manifest apps load: vehicles/models/index.json, one entry per model
-// with its kind, class, level files, size, wheels, paint and credit.
+// The manifest apps load: vehicles/models/index.json (and aircraft/models/index.json,
+// in the same format), one entry per model with its kind, class, level files,
+// their sizes and sha256, size, wheels, paint and credit, and the pinned source
+// file where build-models.mjs recorded one.
 export function buildManifest(sidecars) {
   const models = [...sidecars].sort((a, b) => a.id.localeCompare(b.id)).map((s) => {
     if (!s.kind) throw new Error(`${s.id}: the sidecar has no kind`);
@@ -627,15 +653,18 @@ export function buildManifest(sidecars) {
       files: s.lods.map((l) => `${s.id}/${l.file}`),
       triangles: s.lods.map((l) => l.triangles),
       bytes: s.lods.map((l) => l.bytes),
+      sha256: s.lods.map((l) => l.sha256),
       sidecar: `${s.id}/${s.id}.json`,
       dimensions: s.dimensions,
       wheels: s.wheels.map((w) => ({ node: w.node, radius: w.radius })),
       ...(s.paint ? { paint: s.paint } : {}),
       license: s.license,
+      ...(s.licenseNote && s.license !== LICENSE.id ? { licenseNote: s.licenseNote } : {}),
       author: s.author || null,
       sourcePage: s.sourcePage || null,
       creditRequired: s.creditRequired !== false,
       attribution: s.attribution,
+      ...(s.sourceFile ? { sourceFile: s.sourceFile } : {}),
       ...(s.vehicle ? { vehicle: { make: s.vehicle.make, model: s.vehicle.model, modelYear: s.vehicle.modelYear, bodyType: s.vehicle.bodyType } } : {}),
     };
   });

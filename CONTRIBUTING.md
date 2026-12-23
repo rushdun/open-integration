@@ -22,7 +22,7 @@ If that person is the author of the pull request, the contributor with the next 
 
 - Generic shapes only. No real makes, models, badges, logos or recognisable designs.
 - Models are `drive-vehicle` JSON (version 1): primitives (`box`, `taper`, `wheel`) in metres, origin on the ground at the body centre, x right, y up, forward is -z.
-- Edit `tools/build-vehicles.mjs` and run `node tools/build-vehicles.mjs`; do not hand-edit the generated JSON.
+- Edit `tools/build-vehicles.mjs` or `tools/build-aircraft.mjs` and run it (`node tools/build-vehicles.mjs`, `node tools/build-aircraft.mjs`); do not hand-edit the generated JSON.
 - Run `node --test tests/*.test.mjs` and `node tools/trace.mjs .` before opening a pull request.
 
 ### Real vehicle models

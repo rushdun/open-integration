@@ -10,7 +10,7 @@
 # input is prepared by prep-gltf.mjs (Node, no Blender needed); FBX and OBJ
 # input, --pose or --blender use blender_import.py in headless Blender.
 # Preparation options: --scale, --forward, --wheel, --no-join, --pose (Blender
-# only), --fit, --length, --height, --paint.
+# only), --no-root-transform (Node only), --fit, --length, --height, --paint.
 # Optimiser options: --out, --budgets, --textures, --no-webp, --no-textures, --draco,
 # --name, --blueprint, --source, --kind, --license and its details, --vehicle.
 # --deny goes to both. --keep-raw <file>
@@ -27,6 +27,7 @@ out='vehicles/models'
 keep_raw=''
 force_blender=''
 pose=''
+node_only=''
 pos=()
 bl=()
 opt=()
@@ -36,9 +37,10 @@ while [ $# -gt 0 ]; do
     --scale|--forward|--wheel|--pose|--fit|--length|--height|--paint) [ $# -ge 2 ] || { echo "convert: $1 needs a value" >&2; exit 1; }; [ "$1" != --pose ] || pose=1; bl+=("$1" "$2"); shift 2 ;;
     --blender) force_blender=1; shift ;;
     --no-join) bl+=("$1"); shift ;;
+    --no-root-transform) node_only="$1"; bl+=("$1"); shift ;;
     --out) [ $# -ge 2 ] || { echo "convert: $1 needs a value" >&2; exit 1; }; out="$2"; opt+=("$1" "$2"); shift 2 ;;
-    --kind|--budgets|--textures|--lod-step|--name|--blueprint|--source|--license|--license-url|--author|--source-page|--attribution|--checked|--vehicle) [ $# -ge 2 ] || { echo "convert: $1 needs a value" >&2; exit 1; }; opt+=("$1" "$2"); shift 2 ;;
-    --no-webp|--no-textures|--draco) opt+=("$1"); shift ;;
+    --kind|--budgets|--textures|--lod-step|--name|--blueprint|--source|--license|--license-url|--license-note|--author|--source-page|--attribution|--checked|--vehicle) [ $# -ge 2 ] || { echo "convert: $1 needs a value" >&2; exit 1; }; opt+=("$1" "$2"); shift 2 ;;
+    --no-webp|--no-textures|--chain|--draco) opt+=("$1"); shift ;;
     --deny) [ $# -ge 2 ] || { echo "convert: $1 needs a value" >&2; exit 1; }; deny="$2"; shift 2 ;;
     --keep-raw) [ $# -ge 2 ] || { echo "convert: $1 needs a value" >&2; exit 1; }; keep_raw="$2"; shift 2 ;;
     -h|--help) echo "$usage"; exit 0 ;;
@@ -69,6 +71,9 @@ step=blender
 case "$fbx" in
   *.gltf|*.GLTF|*.glb|*.GLB) [ -n "$pose" ] || [ -n "$force_blender" ] || step=node ;;
 esac
+if [ "$step" = blender ] && [ -n "$node_only" ]; then
+  echo "convert: $node_only is an option of the Node preparation step, for glTF and GLB input without --pose or --blender" >&2; exit 1
+fi
 
 blender=''
 python=''

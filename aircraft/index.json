@@ -1,0 +1,32 @@
+{
+ "format": "drive-aircraft-index",
+ "version": 1,
+ "license": "AGPL-3.0-or-later",
+ "copyright": "Copyright (c) 2026 Hashim Abdul",
+ "aircraft": [
+  {
+   "id": "drone",
+   "label": "Drone",
+   "class": "drone",
+   "file": "drone.json"
+  },
+  {
+   "id": "plane",
+   "label": "Light plane",
+   "class": "plane",
+   "file": "plane.json"
+  },
+  {
+   "id": "heli",
+   "label": "Helicopter",
+   "class": "heli",
+   "file": "heli.json"
+  },
+  {
+   "id": "airliner",
+   "label": "Airliner",
+   "class": "airliner",
+   "file": "airliner.json"
+  }
+ ]
+}

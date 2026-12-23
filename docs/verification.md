@@ -2,8 +2,13 @@
 
 ### TC-AST-03: Generic designs
 Verifies: AST-03
-1. Open each generic model (vehicles/*.json) and each third-party pack model in Drive Studio's side camera.
-2. Pass when none shows a maker's name, badge, logo or a design recognisable as a real vehicle.
+1. Open each generic model (vehicles/*.json, aircraft/*.json) and each third-party pack model in Drive Studio's side camera.
+2. Pass when none shows a maker's name, badge, logo or a design recognisable as a real vehicle or aircraft.
+
+### TC-AST-24: X-57 levels of detail viewed
+Verifies: AST-24, AST-25
+1. Open aircraft/models/nasa-x57/nasa-x57.lod0.glb, lod1.glb and lod2.glb in a glTF viewer that decodes EXT_meshopt_compression, from the side, above, front and a three-quarter view.
+2. Pass when each level reads as the X-57 (fuselage, straight wing with the row of small propellers and a large propeller at each tip, fin and tailplane), the nose faces -z, the fuselage is level and its belly is on the ground plane, and no insignia, logo, number or text is visible.
 
 ### TC-AST-09: Synthetic vehicle end to end
 Verifies: AST-04, AST-05, AST-06, AST-09
