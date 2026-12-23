@@ -164,7 +164,7 @@ node tools/fbx-to-glb/check.mjs vehicles/models/<id>
 node tools/fbx-to-glb/build-models.mjs --index-only
 ```
 
-The first command writes the three levels and the sidecar (Blender is needed; see the [converter's README](../tools/fbx-to-glb/README.md#requirements)). `--forward +y` keeps a glTF source's -z front. The second command checks the levels, the sidecar, the metadata and the source file, and must end with `all checks pass`. The third adds the model to `vehicles/models/index.json` and the table in `CREDITS.md`.
+The first command writes the three levels and the sidecar (a .glb source is prepared in Node, without Blender; run `npm ci --prefix tools/fbx-to-glb` once, see the [converter's README](../tools/fbx-to-glb/README.md#requirements)). `--forward +y` keeps a glTF source's -z front. The second command checks the levels, the sidecar, the metadata and the source file, and must end with `all checks pass`. The third adds the model to `vehicles/models/index.json` and the table in `CREDITS.md`.
 
 ## Folder layout and file names
 

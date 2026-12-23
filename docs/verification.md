@@ -19,7 +19,7 @@ Verifies: AST-10
 
 ### TC-AST-12: Third-party models end to end
 Verifies: AST-09, AST-11, AST-12, AST-14
-1. With git and Blender (or a Python with the bpy module) installed, run `node tools/fbx-to-glb/build-models.mjs`.
+1. With git installed, and Blender (or a Python with the bpy module) for the posed pedestrian, run `node tools/fbx-to-glb/build-models.mjs` (glTF and GLB models take the Node preparation step; `--only <id>` builds one model).
 2. Pass when every model ends with "all checks pass", vehicles/models/index.json and the CREDITS.md table are rewritten without other changes, and `git status` shows no change to the committed glb files beyond the build's own hashes.
 3. Open each LOD0 file in a glTF viewer that decodes EXT_meshopt_compression. Pass when the front faces -z, the wheels sit on the ground, no model shows a maker's name, logo, badge or the markings of a real police or emergency service, and LOD1 and LOD2 still read as the same model.
 
@@ -35,3 +35,10 @@ Verifies: AST-17
 1. In a fork, add a real vehicle model folder that passes `node tools/fbx-to-glb/check.mjs`, commit it with `git commit -s` and the subject `vehicle(<id>): add model`, and open a pull request with the vehicle-model template filled in and the title `vehicle(<id>): add <body type>`.
 2. Pass when the vehicle-model-pr check passes and its log shows the title, template, commits, folder and metadata passing and "all checks pass" for the model.
 3. Edit the pull request title to drop "add", then uncheck one box in the body. Pass when the check runs again on each edit and fails, naming the title and then the unchecked box.
+
+### TC-AST-20: glTF models prepared without Blender
+Verifies: AST-20
+1. On a machine without Blender, run `npm ci --prefix tools/fbx-to-glb`, then `node tools/fbx-to-glb/build-models.mjs --only kenney-van` and the same for each other `kenney-car-kit` model in vehicles/models/sources.json.
+2. Pass when each ends with "all checks pass", `git status` shows no change to the committed files of those models, and the run of kenney-suv warns that the spare wheel does not reach the ground and keeps it with the body.
+3. Run `node tools/fbx-to-glb/convert.mjs kaykit-sedan <pack>/addons/kaykit_city_builder_bits/Assets/gltf/car_sedan.gltf --out /tmp/models --kind sedan --name Sedan --license CC0-1.0 --author "Kay Lousberg" --source-page https://kaylousberg.itch.io/city-builder-bits --checked 2026-12-19 --forward -y --fit 4.6,1.85,1.45 --paint texture:auto` with the KayKit pack fetched at its pinned commit. Pass when the sidecar's dimensions, wheels and paint colour equal those of the committed vehicles/models/kaykit-sedan/kaykit-sedan.json, which the Blender step made.
+4. Open each LOD0 file in a glTF viewer that decodes EXT_meshopt_compression. Pass when the front faces -z, wheel_fl is on the left (-x), the wheels are round and sit on the ground, only the body colour of the painted models is in the paint material, and the ambulance, fire engine and police car keep their fixed colours.

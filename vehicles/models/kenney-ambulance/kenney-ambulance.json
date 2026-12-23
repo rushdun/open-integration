@@ -1,0 +1,99 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "kenney-ambulance",
+ "name": "Ambulance",
+ "kind": "ambulance",
+ "class": "vehicle",
+ "source": "https://www.kenney.nl/assets/car-kit",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Kenney",
+ "sourcePage": "https://www.kenney.nl/assets/car-kit",
+ "licenseChecked": "2026-12-22",
+ "creditRequired": false,
+ "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional.",
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 5.9,
+  "width": 2.1,
+  "height": 2.6,
+  "wheelbase": 3.54,
+  "trackFront": 1.469,
+  "trackRear": 1.469,
+  "wheelRadius": 0.459
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.735,
+    0.459,
+    -1.77
+   ],
+   "radius": 0.459
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.735,
+    0.459,
+    -1.77
+   ],
+   "radius": 0.459
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.735,
+    0.459,
+    1.77
+   ],
+   "radius": 0.459
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.735,
+    0.459,
+    1.77
+   ],
+   "radius": 0.459
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "kenney-ambulance.lod0.glb",
+   "triangles": 2588,
+   "budget": 8000,
+   "bytes": 34668,
+   "sha256": "97b9d2213ba618c605c6c18f7f33ea0b8e666fc79c4e6362a8a79103983c54f1",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "kenney-ambulance.lod1.glb",
+   "triangles": 2119,
+   "budget": 3000,
+   "bytes": 31848,
+   "sha256": "8b96ee9b5bd1725de9c68921e6c72ce2ab9f58be84e1be8497c9455fe784c022",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "kenney-ambulance.lod2.glb",
+   "triangles": 1113,
+   "budget": 1500,
+   "bytes": 27660,
+   "sha256": "a15b1bd2126e00e6f4e554c2cf42f5505b561c1d161b01602a461b49b4077743",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  }
+ ]
+}

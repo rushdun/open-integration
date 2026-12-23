@@ -13,5 +13,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm ci --no-audit --no-fund --prefix tools/fbx-to-glb
       - run: node --test tests/*.test.mjs
       - run: node tools/trace.mjs .
+  ros-kit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: cmake -S ros-kit/test -B build/ros-kit && cmake --build build/ros-kit
+      - run: ./build/ros-kit/ws_server_test
+      - run: node ros-kit/test/ws-client.mjs build/ros-kit/ws_server_test

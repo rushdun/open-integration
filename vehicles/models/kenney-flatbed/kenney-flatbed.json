@@ -1,0 +1,108 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "kenney-flatbed",
+ "name": "Flatbed pickup",
+ "kind": "pickup",
+ "class": "vehicle",
+ "source": "https://www.kenney.nl/assets/car-kit",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Kenney",
+ "sourcePage": "https://www.kenney.nl/assets/car-kit",
+ "licenseChecked": "2026-12-22",
+ "creditRequired": false,
+ "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional.",
+ "paint": {
+  "material": "paint",
+  "colour": [
+   0.4802,
+   0.4844,
+   0.5173
+  ],
+  "shade": false
+ },
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 5.4,
+  "width": 1.95,
+  "height": 1.85,
+  "wheelbase": 2.793,
+  "trackFront": 1.365,
+  "trackRear": 1.365,
+  "wheelRadius": 0.427
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.682,
+    0.427,
+    -1.397
+   ],
+   "radius": 0.427
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.682,
+    0.427,
+    -1.397
+   ],
+   "radius": 0.427
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.682,
+    0.427,
+    1.397
+   ],
+   "radius": 0.427
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.682,
+    0.427,
+    1.397
+   ],
+   "radius": 0.427
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "kenney-flatbed.lod0.glb",
+   "triangles": 2370,
+   "budget": 8000,
+   "bytes": 29244,
+   "sha256": "95e8d777b17b8d010f6c2a1fc3fca60fb17853d88e7db433d1c107096b1e36a6",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "kenney-flatbed.lod1.glb",
+   "triangles": 1940,
+   "budget": 3000,
+   "bytes": 26748,
+   "sha256": "587c8d1943a309f063e4cb71fb224c657562726dee36bec0a73c8be3257c5cf2",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "kenney-flatbed.lod2.glb",
+   "triangles": 908,
+   "budget": 1500,
+   "bytes": 21228,
+   "sha256": "624d1e52351be32d6fbfbdcb208560d381ff7bbfdbe1bede00f6d8ca495ad1b9",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  }
+ ]
+}

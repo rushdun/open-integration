@@ -1,0 +1,99 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "kenney-police",
+ "name": "Police car",
+ "kind": "police",
+ "class": "vehicle",
+ "source": "https://www.kenney.nl/assets/car-kit",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Kenney",
+ "sourcePage": "https://www.kenney.nl/assets/car-kit",
+ "licenseChecked": "2026-12-22",
+ "creditRequired": false,
+ "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional.",
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 4.9,
+  "width": 1.9,
+  "height": 1.6,
+  "wheelbase": 2.646,
+  "trackFront": 1.266,
+  "trackRear": 1.266,
+  "wheelRadius": 0.369
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.633,
+    0.369,
+    -1.323
+   ],
+   "radius": 0.369
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.633,
+    0.369,
+    -1.323
+   ],
+   "radius": 0.369
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.633,
+    0.369,
+    1.323
+   ],
+   "radius": 0.369
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.633,
+    0.369,
+    1.323
+   ],
+   "radius": 0.369
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "kenney-police.lod0.glb",
+   "triangles": 2200,
+   "budget": 8000,
+   "bytes": 31428,
+   "sha256": "e008102b570a96bfa365c33bbf4aad238e32da9a27eb5bb7a3598143b9c13ba5",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "kenney-police.lod1.glb",
+   "triangles": 1649,
+   "budget": 3000,
+   "bytes": 28268,
+   "sha256": "ec72b422af795dacbb08bca6da440072224b1b4969e078faa1f32a3401ad4a53",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "kenney-police.lod2.glb",
+   "triangles": 1595,
+   "budget": 2000,
+   "bytes": 27748,
+   "sha256": "6d36bc599ab599393705eac8764dda8e20fbc10325b5139955fdddff028243c7",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  }
+ ]
+}

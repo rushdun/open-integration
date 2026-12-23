@@ -1,0 +1,99 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "kenney-fire-engine",
+ "name": "Fire engine",
+ "kind": "firetruck",
+ "class": "vehicle",
+ "source": "https://www.kenney.nl/assets/car-kit",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Kenney",
+ "sourcePage": "https://www.kenney.nl/assets/car-kit",
+ "licenseChecked": "2026-12-22",
+ "creditRequired": false,
+ "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional.",
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 7.6,
+  "width": 2.5,
+  "height": 3.1,
+  "wheelbase": 3.848,
+  "trackFront": 2.018,
+  "trackRear": 2.018,
+  "wheelRadius": 0.547
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -1.009,
+    0.547,
+    -1.924
+   ],
+   "radius": 0.547
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    1.009,
+    0.547,
+    -1.924
+   ],
+   "radius": 0.547
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -1.009,
+    0.547,
+    1.924
+   ],
+   "radius": 0.547
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    1.009,
+    0.547,
+    1.924
+   ],
+   "radius": 0.547
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "kenney-fire-engine.lod0.glb",
+   "triangles": 2428,
+   "budget": 12000,
+   "bytes": 41816,
+   "sha256": "121551a3633c0b128b8dd96bd2e01102152346404e97c69b7cfa8bbd86a9774c",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "kenney-fire-engine.lod1.glb",
+   "triangles": 2043,
+   "budget": 4000,
+   "bytes": 39620,
+   "sha256": "994a77ab417628e0cbc9a3adac54a1e6581199382ca630d25ce26580e54ea47b",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "kenney-fire-engine.lod2.glb",
+   "triangles": 1996,
+   "budget": 2000,
+   "bytes": 39500,
+   "sha256": "8f0843b963ed299794f441298b3eb904f023d37e6a60a72c881604daa1f2d904",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  }
+ ]
+}

@@ -22,7 +22,7 @@ Wheels stay separate nodes with their origin at the wheel centre, named wheel_fl
 Each converted model has a <id>.json sidecar with id, generic display name, source, licence, attribution, dimensions, wheelbase and track, and per level the triangle count, file size and sha256; check.mjs reads the files back and confirms them. Method: T.
 
 ### AST-08: Blender located
-convert.sh and convert.mjs find Blender from BLENDER, PATH or the usual Linux, macOS and Windows install folders, and stop with install instructions when it is missing. Method: T.
+convert.sh and convert.mjs find Blender from BLENDER, PATH or the usual Linux, macOS and Windows install folders when the Blender step is used (FBX and OBJ input, --pose or --blender), and stop with install instructions when it is missing. Method: T.
 
 ### AST-09: Converted models in the Rushdun frame
 A converted model is in metres with y up, x right and forward -z, its origin on the ground under the middle of the axles, compressed with EXT_meshopt_compression (or Draco on request). Method: D.
@@ -31,7 +31,7 @@ A converted model is in metres with y up, x right and forward -z, its origin on 
 Models converted from CARLA content carry CARLA's CC-BY attribution in their sidecar and in CREDITS.md. Method: I.
 
 ### AST-11: Third-party model licences
-Every third-party model comes from its author's own page or repository at a pinned commit, listed in vehicles/models/sources.json with the author, source page, licence statement, the date the licence was checked and the credit wording; only CC0-1.0 and CC BY licences are accepted (no non-commercial, no-derivatives or share-alike terms). Method: T.
+Every third-party model comes from its author's own page or repository at a pinned commit, or from an https archive pinned by its sha256, listed in vehicles/models/sources.json with the author, source page, licence statement, the date the licence was checked and the credit wording; only CC0-1.0 and CC BY licences are accepted (no non-commercial, no-derivatives or share-alike terms). A CC0 pack that its author publishes only as a download the build cannot fetch may come from a public mirror at a pinned commit, marked mirror in sources.json with a statement of who keeps the copy and how its licence was checked; its LICENSE-source.txt names the mirror and keeps the mirror's licence metadata for each model. A download is checked against its pinned commit or sha256 before anything reads it, and paths in sources.json stay inside the pack. Method: T.
 
 ### AST-12: Model manifest
 vehicles/models/index.json lists each converted model with its road-user kind, class, three level files, triangle counts, sizes, dimensions, wheels, paint material and credit; every file exists and matches its sidecar hash, and each level stays within its budget and under 300 KB. Method: T.
@@ -40,7 +40,7 @@ vehicles/models/index.json lists each converted model with its road-user kind, c
 CREDITS.md lists every converted model with its author, source page and licence, the full credit for CC BY models and a thank-you for CC0 models, and the README states that each model keeps its own licence apart from the repository's AGPL licence. Method: T.
 
 ### AST-14: Pipeline inputs, size, pose and paint
-The pipeline reads FBX, glTF, GLB and OBJ files; it can scale a model to a length, width and height (wheels stay round), bake one frame of a skinned model's animation, and move the faces painted in the body colour of a texture atlas, or named materials, to a "paint" material whose shading is kept in vertex colours. Method: T.
+The pipeline reads FBX, glTF, GLB and OBJ files (glTF and GLB without Blender, see AST-20); it can scale a model to a length, width and height (wheels stay round), bake one frame of a skinned model's animation, and move the faces painted in the body colour of a texture atlas, or named materials, to a "paint" material whose shading is kept in vertex colours. Method: T.
 
 ### AST-15: Real vehicle model metadata and scale
 A real vehicle model's sidecar carries a vehicle block (make, model, model year, body type, stated length, width, height, wheelbase and front and rear track, mass or null) and its licence (AGPL-3.0-or-later, CC0-1.0, CC-BY-4.0 or CC-BY-3.0), licence URL, author, source page for CC licences, provenance statement, contributor and markings; its id is <make>-<model>-<year>, its kind is a vehicle kind, it has a paint material and at least four wheels (two for a motorcycle); measured length, wheelbase and track are within 2 % or 3 cm of the stated values, width within that under and 35 cm over, height within that under and 10 cm over; each level stays within its kind's triangle budget and texture size and under 300 KB. Sidecars without a vehicle block are checked as before. Method: T.
@@ -56,3 +56,6 @@ docs/real-vehicle-models.md states the file format, units, scale tolerances, axe
 
 ### AST-19: Real vehicle model review
 A reviewer confirms for each real vehicle model that part origins and axes match the pivot table, no badge, logo, wordmark, number plate or livery remains in a texture unless its rights are documented, the shape matches the stated vehicle, the collision hulls cover the body and LOD1 and LOD2 read as the same vehicle at 20 m and 60 m. Method: I.
+
+### AST-20: Node preparation step for glTF and GLB
+For glTF and GLB input, convert.mjs and convert.sh prepare the model with tools/fbx-to-glb/prep-gltf.mjs in Node, without Blender, unless --pose or --blender is given; it takes the Blender step's options (--scale, --forward with the same axis names, --deny, --wheel, --no-join, --fit, --length, --height, --paint material:<regex> and texture:auto or #rrggbb), reads Draco- and meshopt-compressed files, drops cameras, lights, animations, collision meshes, level-of-detail copies and names matching the filter, finds wheels by name and groups their parts by position, keeps wheels that do not reach the ground (spare wheels) with the body, gives each wheel its own node with its origin at the wheel centre, joins the rest into one body with one primitive per material, turns the model so the front faces -z, puts the origin on the ground under the middle of the axles, scales it to the asked size with round wheels, renames other materials whose names start with paint so only the paint material takes the paint colour, drops transmission and volume, and writes a glb that optimize.mjs and check.mjs accept; it refuses skinned models, which need the Blender step. Method: T.

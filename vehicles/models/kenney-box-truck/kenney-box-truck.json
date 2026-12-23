@@ -1,0 +1,108 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "kenney-box-truck",
+ "name": "Box truck",
+ "kind": "truck",
+ "class": "vehicle",
+ "source": "https://www.kenney.nl/assets/car-kit",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Kenney",
+ "sourcePage": "https://www.kenney.nl/assets/car-kit",
+ "licenseChecked": "2026-12-22",
+ "creditRequired": false,
+ "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional.",
+ "paint": {
+  "material": "paint",
+  "colour": [
+   0.0527,
+   0.2079,
+   0.0516
+  ],
+  "shade": false
+ },
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 6.8,
+  "width": 2.3,
+  "height": 3,
+  "wheelbase": 3.443,
+  "trackFront": 1.61,
+  "trackRear": 1.61,
+  "wheelRadius": 0.563
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.805,
+    0.563,
+    -1.721
+   ],
+   "radius": 0.563
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.805,
+    0.563,
+    -1.721
+   ],
+   "radius": 0.563
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.805,
+    0.563,
+    1.721
+   ],
+   "radius": 0.563
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.805,
+    0.563,
+    1.721
+   ],
+   "radius": 0.563
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "kenney-box-truck.lod0.glb",
+   "triangles": 2328,
+   "budget": 12000,
+   "bytes": 38944,
+   "sha256": "3ece3fc93bef38a9709fa3f3c0ad08024cf1008c629272f0874ac003809e96a9",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "kenney-box-truck.lod1.glb",
+   "triangles": 1939,
+   "budget": 4000,
+   "bytes": 36584,
+   "sha256": "6940cda108c8d5b1d85a3e0b36f2fb4ed0d1e2f5ff4b8666f5953cdf13590385",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "kenney-box-truck.lod2.glb",
+   "triangles": 1883,
+   "budget": 2000,
+   "bytes": 36212,
+   "sha256": "0b8fe47e436298e75d6d971c24e3e41d78b585f8ee4943d4183b0217c8abe3c4",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  }
+ ]
+}

@@ -15,11 +15,25 @@ Converted to glTF levels of detail, scaled to Rushdun's sizes and reduced by Abd
 | sedan | Sedan | vehicles/models/kaykit-sedan | Kay Lousberg | https://kaylousberg.itch.io/city-builder-bits | CC0-1.0 | CC0, no credit required; thanks to Kay Lousberg. |
 | taxi | Taxi | vehicles/models/kaykit-taxi | Kay Lousberg | https://kaylousberg.itch.io/city-builder-bits | CC0-1.0 | CC0, no credit required; thanks to Kay Lousberg. |
 | suv | Station wagon | vehicles/models/kaykit-wagon | Kay Lousberg | https://kaylousberg.itch.io/city-builder-bits | CC0-1.0 | CC0, no credit required; thanks to Kay Lousberg. |
+| ambulance | Ambulance | vehicles/models/kenney-ambulance | Kenney | https://www.kenney.nl/assets/car-kit | CC0-1.0 | CC0, no credit required; thanks to Kenney. |
+| truck | Box truck | vehicles/models/kenney-box-truck | Kenney | https://www.kenney.nl/assets/car-kit | CC0-1.0 | CC0, no credit required; thanks to Kenney. |
+| firetruck | Fire engine | vehicles/models/kenney-fire-engine | Kenney | https://www.kenney.nl/assets/car-kit | CC0-1.0 | CC0, no credit required; thanks to Kenney. |
+| pickup | Flatbed pickup | vehicles/models/kenney-flatbed | Kenney | https://www.kenney.nl/assets/car-kit | CC0-1.0 | CC0, no credit required; thanks to Kenney. |
+| sedan | Sports hatchback | vehicles/models/kenney-hatchback | Kenney | https://www.kenney.nl/assets/car-kit | CC0-1.0 | CC0, no credit required; thanks to Kenney. |
 | motorcycle | Motorcycle | vehicles/models/kenney-motorcycle | Kenney | https://store.godotengine.org/asset/kenney/starter-kit-racing/ | CC0-1.0 | CC0, no credit required; thanks to Kenney. |
 | pickup | Pickup | vehicles/models/kenney-pickup | Kenney | https://store.godotengine.org/asset/kenney/starter-kit-racing/ | CC0-1.0 | CC0, no credit required; thanks to Kenney. |
+| pickup | Pickup with cab | vehicles/models/kenney-pickup-cab | Kenney | https://www.kenney.nl/assets/car-kit | CC0-1.0 | CC0, no credit required; thanks to Kenney. |
+| police | Police car | vehicles/models/kenney-police | Kenney | https://www.kenney.nl/assets/car-kit | CC0-1.0 | CC0, no credit required; thanks to Kenney. |
+| truck | Refuse truck | vehicles/models/kenney-refuse-truck | Kenney | https://www.kenney.nl/assets/car-kit | CC0-1.0 | CC0, no credit required; thanks to Kenney. |
+| sedan | Sports saloon | vehicles/models/kenney-sports-sedan | Kenney | https://www.kenney.nl/assets/car-kit | CC0-1.0 | CC0, no credit required; thanks to Kenney. |
+| suv | Off-road SUV | vehicles/models/kenney-suv | Kenney | https://www.kenney.nl/assets/car-kit | CC0-1.0 | CC0, no credit required; thanks to Kenney. |
+| suv | Large SUV | vehicles/models/kenney-suv-large | Kenney | https://www.kenney.nl/assets/car-kit | CC0-1.0 | CC0, no credit required; thanks to Kenney. |
+| van | Van | vehicles/models/kenney-van | Kenney | https://www.kenney.nl/assets/car-kit | CC0-1.0 | CC0, no credit required; thanks to Kenney. |
 <!-- models:end -->
 
-The table is written by `node tools/fbx-to-glb/build-models.mjs` from `vehicles/models/sources.json` and the sidecars. Real vehicle models (see [docs/real-vehicle-models.md](docs/real-vehicle-models.md)) are listed in the same table with their author, licence and credit line.
+The table is written by `node tools/fbx-to-glb/build-models.mjs` from `vehicles/models/sources.json` and the sidecars.
+
+The Kenney models from Car Kit (`kenney-ambulance`, `kenney-box-truck`, `kenney-fire-engine`, `kenney-flatbed`, `kenney-hatchback`, `kenney-pickup-cab`, `kenney-police`, `kenney-refuse-truck`, `kenney-sports-sedan`, `kenney-suv`, `kenney-suv-large`, `kenney-van`) are the Car Kit models from before Kenney's 2.0 remake, taken from the copy that pmndrs/market-assets keeps, at a pinned commit, because Kenney publishes the kit only as a download from kenney.nl and itch.io. Each model's metadata there names Kenney and CC0, and Kenney's page states CC0; `LICENSE-source.txt` beside each model keeps that metadata and names the copy. Real vehicle models (see [docs/real-vehicle-models.md](docs/real-vehicle-models.md)) are listed in the same table with their author, licence and credit line.
 
 ## Vehicle models from CARLA
 
@@ -38,4 +52,4 @@ Row format:
 
 ## Tools
 
-The conversion tools in `tools/fbx-to-glb` use Blender (GPL), glTF Transform (MIT), meshoptimizer (MIT), sharp (Apache-2.0) and, for Draco, draco3dgltf (Apache-2.0), installed separately.
+The conversion tools in `tools/fbx-to-glb` use glTF Transform (MIT), meshoptimizer (MIT), sharp (Apache-2.0) and draco3dgltf (Apache-2.0), installed separately with `npm ci --prefix tools/fbx-to-glb`, and, for FBX, OBJ and posed models only, Blender (GPL).

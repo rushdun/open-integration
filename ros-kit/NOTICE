@@ -1,0 +1,15 @@
+Rushdun ROS kit - Copyright (c) 2026 Hashim Abdul.
+Includes software developed for Rushdun (https://rushdun.github.io).
+Cite as: Abdul, Hashim. (2026). Rushdun: An interactive road game simulator in real cities [Computer software].
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Attribution required. Any redistribution of this kit, in source or compiled
+form, modified or not, must keep this NOTICE file (Apache-2.0, section 4(d))
+and must show the attribution and citation above in the documentation or
+"about" information that ships with it. Modified files must carry a notice
+saying that they were changed (Apache-2.0, section 4(b)).
+
+The documentation in README.md is licensed under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/

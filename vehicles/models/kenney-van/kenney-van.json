@@ -1,0 +1,108 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "kenney-van",
+ "name": "Van",
+ "kind": "van",
+ "class": "vehicle",
+ "source": "https://www.kenney.nl/assets/car-kit",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Kenney",
+ "sourcePage": "https://www.kenney.nl/assets/car-kit",
+ "licenseChecked": "2026-12-22",
+ "creditRequired": false,
+ "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional.",
+ "paint": {
+  "material": "paint",
+  "colour": [
+   0.0574,
+   0.0657,
+   0.1107
+  ],
+  "shade": false
+ },
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 5.2,
+  "width": 2,
+  "height": 2.2,
+  "wheelbase": 2.927,
+  "trackFront": 1.333,
+  "trackRear": 1.333,
+  "wheelRadius": 0.508
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.667,
+    0.508,
+    -1.464
+   ],
+   "radius": 0.508
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.667,
+    0.508,
+    -1.464
+   ],
+   "radius": 0.508
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.667,
+    0.508,
+    1.464
+   ],
+   "radius": 0.508
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.667,
+    0.508,
+    1.464
+   ],
+   "radius": 0.508
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "kenney-van.lod0.glb",
+   "triangles": 1944,
+   "budget": 8000,
+   "bytes": 27068,
+   "sha256": "a973b6772a3af9d47177d696a38c29b0901602c942fd0d42429aacbaded8d5fe",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "kenney-van.lod1.glb",
+   "triangles": 1465,
+   "budget": 3000,
+   "bytes": 23972,
+   "sha256": "3e6e35dd254d6ed8565f22916cdd8a9e7cc2c456550c9bdb236f633beb29953d",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "kenney-van.lod2.glb",
+   "triangles": 1409,
+   "budget": 1500,
+   "bytes": 23648,
+   "sha256": "6035deb5e8907c905f8e8b3b956fc8a1bff05513090848b02a052893cf729105",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Rushdun ROS kit - Copyright (c) 2026 Hashim Abdul. See NOTICE. -->
+<package format="3">
+  <name>rushdun_bridge</name>
+  <version>1.0.0</version>
+  <description>
+    Connects ROS 2 to the Rushdun driving app in the browser over a local WebSocket,
+    using the Rushdun JSON protocol, with link bandwidth monitoring.
+  </description>
+  <!-- Set a real contact address before publishing; package.xml requires one. -->
+  <maintainer email="43304397+im-hashim@users.noreply.github.com">Hashim Abdul</maintainer>
+  <license>Apache-2.0</license>
+  <url type="website">https://rushdun.github.io</url>
+  <author>Hashim Abdul</author>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>std_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>geometry_msgs</depend>
+
+  <exec_depend>ros2launch</exec_depend>
+  <exec_depend>launch_xml</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
