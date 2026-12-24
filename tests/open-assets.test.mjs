@@ -57,3 +57,24 @@ test('the landmark builder stands a model on the ground, centred, and keeps ever
   const fn = await import(req.resolve('@gltf-transform/functions')), b = fn.getBounds(back.getRoot().listScenes()[0]);
   assert.ok(Math.abs(b.min[1]) < 0.05 && Math.abs(b.min[0] + 5) < 0.05 && Math.abs(b.max[2] - 5) < 0.05, 'on the ground, centred');
 });
+
+test('the landmark builder widens three-byte colours to floats so meshopt can compress them', async () => {
+  // @verifies AST-27
+  const { createRequire } = await import('node:module');
+  const req = createRequire(new URL('../tools/fbx-to-glb/package.json', import.meta.url));
+  const core = await import(req.resolve('@gltf-transform/core'));
+  const { buildLandmark, widenAttributes } = await import('../tools/open-assets/landmark.mjs');
+  const doc = new core.Document(), buf = doc.createBuffer();
+  const prim = doc.createPrimitive()
+    .setAttribute('POSITION', doc.createAccessor().setType('VEC3').setArray(new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0])).setBuffer(buf))
+    .setAttribute('COLOR_0', doc.createAccessor().setType('VEC3').setArray(new Uint8Array([255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255])).setNormalized(true).setBuffer(buf))
+    .setIndices(doc.createAccessor().setType('SCALAR').setArray(new Uint16Array([0, 1, 2, 1, 3, 2])).setBuffer(buf));
+  doc.createScene().addChild(doc.createNode().setMesh(doc.createMesh().addPrimitive(prim)));
+  const glb = await new core.NodeIO().writeBinary(doc);
+  const out = await buildLandmark(glb, { budgets: [2, 2, 2] });
+  assert.equal(out.levels.length, 3);
+  const d2 = new core.Document(), b2 = d2.createBuffer(), c = d2.createAccessor().setType('VEC3').setArray(new Uint8Array([255, 0, 128])).setNormalized(true).setBuffer(b2);
+  d2.createMesh().addPrimitive(d2.createPrimitive().setAttribute('COLOR_0', c));
+  assert.equal(widenAttributes(d2), 1);
+  assert.ok(c.getArray() instanceof Float32Array && Math.abs(c.getArray()[0] - 1) < 1e-6 && Math.abs(c.getArray()[2] - 128 / 255) < 1e-3);
+});

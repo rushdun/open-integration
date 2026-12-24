@@ -22,6 +22,19 @@ export function lodTargets(source, budgets = LANDMARK_BUDGETS) {
   return budgets.map((b) => Math.min(b, source));
 }
 
+/** Attributes whose vertex size is not a multiple of 4 bytes (meshopt cannot encode them) turned into floats. */
+export function widenAttributes(doc) {
+  let n = 0;
+  for (const m of doc.getRoot().listMeshes()) for (const p of m.listPrimitives()) for (const a of p.listAttributes()) {
+    if ((a.getElementSize() * a.getComponentSize()) % 4 === 0) continue;
+    const src = a.getArray(), out = new Float32Array(src.length), norm = a.getNormalized();
+    const max = src instanceof Int8Array ? 127 : src instanceof Uint8Array ? 255 : src instanceof Int16Array ? 32767 : src instanceof Uint16Array ? 65535 : 1;
+    for (let i = 0; i < src.length; i++) out[i] = norm ? Math.max(-1, src[i] / max) : src[i];
+    a.setArray(out).setNormalized(false); n++;
+  }
+  return n;
+}
+
 function triangles(doc) {
   let n = 0;
   for (const m of doc.getRoot().listMeshes()) for (const p of m.listPrimitives()) {
@@ -73,6 +86,7 @@ export async function buildLandmark(glb, { budgets = LANDMARK_BUDGETS, textures 
     }
     from = await io.writeBinary(d); fromTris = tris;
     if (sharp && d.getRoot().listTextures().length) await d.transform(fn.textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [textures[lod], textures[lod]] }));
+    widenAttributes(d);
     await d.transform(fn.meshopt({ encoder: mo.MeshoptEncoder, level: 'medium' }));
     d.getRoot().getAsset().generator = 'Rushdun open-integration landmark pipeline';
     levels.push({ lod, bytes: Buffer.from(await io.writeBinary(d)), triangles: tris });
