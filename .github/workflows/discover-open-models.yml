@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Lists what the model pages in tools/open-assets/discover.txt offer for download (read only).
+name: Discover open models
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/open-assets/discover.txt]
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/open-assets/discover.mjs $(grep -v '^#' tools/open-assets/discover.txt)
