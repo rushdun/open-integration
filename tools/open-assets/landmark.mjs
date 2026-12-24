@@ -57,6 +57,8 @@ export async function buildLandmark(glb, { budgets = LANDMARK_BUDGETS, textures 
   const doc = await io.readBinary(new Uint8Array(glb));
   doc.setLogger(new core.Logger(core.Logger.Verbosity.WARN));
   for (const a of doc.getRoot().listAnimations()) a.dispose();
+  for (const sk of doc.getRoot().listSkins()) sk.dispose();
+  for (const m of doc.getRoot().listMeshes()) for (const p of m.listPrimitives()) for (const t of p.listTargets()) { p.removeTarget(t); t.dispose(); }
   await doc.transform(fn.flatten(), fn.dedup(), fn.prune(), fn.weld(), fn.join());
   // stand it on the ground, centred, through one new top node
   const scene = doc.getRoot().getDefaultScene() || doc.getRoot().listScenes()[0];
@@ -87,9 +89,21 @@ export async function buildLandmark(glb, { budgets = LANDMARK_BUDGETS, textures 
     from = await io.writeBinary(d); fromTris = tris;
     if (sharp && d.getRoot().listTextures().length) await d.transform(fn.textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [textures[lod], textures[lod]] }));
     widenAttributes(d);
-    await d.transform(fn.meshopt({ encoder: mo.MeshoptEncoder, level: 'medium' }));
     d.getRoot().getAsset().generator = 'Rushdun open-integration landmark pipeline';
-    levels.push({ lod, bytes: Buffer.from(await io.writeBinary(d)), triangles: tris });
+    const plain = await io.writeBinary(d);
+    let bytes;
+    try {
+      await d.transform(fn.meshopt({ encoder: mo.MeshoptEncoder, level: 'medium' }));
+      bytes = Buffer.from(await io.writeBinary(d));
+    } catch (e) { // keep the level quantized but without meshopt, and say which accessor layouts it has
+      const layouts = new Set();
+      for (const m of d.getRoot().listMeshes()) for (const p of m.listPrimitives()) for (const sem of p.listSemantics()) { const a = p.getAttribute(sem); layouts.add(`${sem} ${a.getType()} ${a.getComponentSize()}B`); }
+      console.log(`landmark LOD${lod}: meshopt compression failed (${e.message}); attribute layouts: ${[...layouts].join(', ')}; writing it quantized instead`);
+      const q = await io.readBinary(plain); q.setLogger(new core.Logger(core.Logger.Verbosity.WARN));
+      await q.transform(fn.quantize());
+      bytes = Buffer.from(await io.writeBinary(q));
+    }
+    levels.push({ lod, bytes, triangles: tris });
   }
   return { levels, source, size: [b.max[0] - b.min[0], b.max[1] - b.min[1], b.max[2] - b.min[2]] };
 }
