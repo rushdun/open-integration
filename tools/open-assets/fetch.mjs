@@ -16,6 +16,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const root = arg('--root', join(here, '..', '..'));
 const only = arg('--only', null);
+/** Size and JPEG quality per map: colour at full 1K, normal and roughness at 512 (they are tiled and seen at an angle). */
+export const MAP_SIZE = Object.freeze({ color: [null, 80], normal: ['512x512', 86], roughness: ['512x512', 78] });
 const UA = 'rushdun-open-integration asset builder';
 
 /** The files of one Poly Haven texture at a resolution: {map: url} for the asked maps, from its files API. */
@@ -69,7 +71,8 @@ async function main() {
           if (!Object.keys(files).length) throw new Error(`${it.id}: no ${g.polyhaven.res} maps`);
           for (const [map, url] of Object.entries(files)) {
             const buf = await get(url);
-            put(`${it.id}_${map}.jpg`, map === 'color' ? resize(buf, null, false, 82) : buf, { ...base, page: it.page, source: url, use: it.use, metres: it.metres });
+            const [size, q] = MAP_SIZE[map] || [null, 82];
+            put(`${it.id}_${map}.jpg`, resize(buf, size, false, q), { ...base, page: it.page, source: url, use: it.use, metres: it.metres });
           }
         } else {
           const png = Boolean(it.png), buf = resize(await get(it.url), it.resize || g.resize, png);
