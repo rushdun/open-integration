@@ -61,6 +61,14 @@ Fetched and resized by `tools/open-assets/fetch.mjs`; each folder's `index.json`
 | `textures/planets/` | Solar System Scope ([textures](https://www.solarsystemscope.com/textures/)): Mercury, Venus, Mars, Jupiter, Saturn and its ring, Uranus, Neptune | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Planet textures: Solar System Scope (solarsystemscope.com), CC BY 4.0, resized to 1024 × 512 |
 | `textures/planets/moon.jpg` | NASA Scientific Visualization Studio, [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720) | NASA media, not copyrighted in the United States; no endorsement implied | Moon colour: NASA's Scientific Visualization Studio, CGI Moon Kit (LROC WAC: NASA/GSFC/Arizona State University) |
 
+## Landmarks
+
+Built by `tools/open-assets/landmark.mjs`; each `landmarks/<id>/model.json` names its source, licence and credit.
+
+| Landmark | Source | Licence | Credit |
+|---|---|---|---|
+| Eiffel Tower (`landmarks/eiffel-tower/`) | [OSM 3D Model Repository, model 4](https://3dmr.eu/model/4), originally [Blend Swap 67944](https://www.blendswap.com/blends/view/67944) by n42k | CC0 1.0 | Eiffel Tower model by n42k (Blend Swap 67944), from the OSM 3D Model Repository, CC0 1.0. Reduced to three levels of detail. The tower is in the public domain; its night lighting is protected, so the model carries no lights. |
+
 ## Vehicle models from CARLA
 
 Vehicle models: CARLA Simulator (https://carla.org), licensed CC-BY as stated in CARLA's README (https://github.com/carla-simulator/carla#licenses; the README gives no version number). Exported from CARLA's Unreal project and converted to glTF, reduced in triangles and texture size, with badges, logos and decals removed, by Abdul, Hashim.

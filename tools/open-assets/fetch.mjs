@@ -66,6 +66,20 @@ async function main() {
     const base = { provider: g.provider, licence: g.licence, credit: g.credit };
     for (const it of g.items) {
       try {
+        if (g.model3dmr) {
+          const info = await get(`https://3dmr.eu/api/info/${it.model}`, true);
+          if (info.license !== 0) throw new Error(`${it.id}: 3DMR model ${it.model} is no longer CC0 (licence code ${info.license})`);
+          const { buildLandmark, LANDMARK_MAX_BYTES } = await import('./landmark.mjs');
+          const built = await buildLandmark(await get(`https://3dmr.eu/api/model/${it.model}`));
+          const total = built.levels.reduce((n, l) => n + l.bytes.length, 0);
+          if (total > LANDMARK_MAX_BYTES) throw new Error(`${it.id}: ${total} bytes over the ${LANDMARK_MAX_BYTES} limit`);
+          const levels = [];
+          for (const l of built.levels) { const file = `${it.id}/lod${l.lod}.glb`; mkdirSync(join(dir, it.id), { recursive: true }); put(file, l.bytes, { ...base, page: it.page, source: `https://3dmr.eu/api/model/${it.model}`, triangles: l.triangles }); levels.push({ file, triangles: l.triangles, bytes: l.bytes.length }); }
+          const meta = { id: it.id, name: it.name, lat: info.lat ?? it.lat, lon: info.lon ?? it.lon, height_m: it.height_m, heading_deg: it.heading_deg, clear_m: it.clear_m, wikidata: it.wikidata, source_triangles: built.source, source_size_m: built.size.map((v) => Math.round(v * 100) / 100), levels, licence: g.licence, credit: g.credit, author: it.author, page: it.page, origin: it.origin, revision: info.revision, note: it.note };
+          writeFileSync(join(dir, it.id, 'model.json'), JSON.stringify(meta, null, 1) + '\n');
+          idx.landmarks = (idx.landmarks || []).filter((x) => x !== it.id).concat(it.id).sort();
+          continue;
+        }
         if (g.polyhaven) {
           const files = polyHavenFiles(await get(`https://api.polyhaven.com/files/${it.id}`, true), g.polyhaven.res, g.polyhaven.maps);
           if (!Object.keys(files).length) throw new Error(`${it.id}: no ${g.polyhaven.res} maps`);
