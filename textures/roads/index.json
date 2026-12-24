@@ -1,3 +1,112 @@
 {
- "files": []
+ "files": [
+  {
+   "file": "aerial_asphalt_01_color.jpg",
+   "bytes": 322554,
+   "sha256": "d5caf9388937456a145b7f49f6ddf7c7e015cbfb716f8fba3d13b5bcaae51eba",
+   "provider": "Poly Haven",
+   "licence": "CC0-1.0",
+   "credit": "Poly Haven (polyhaven.com), CC0",
+   "page": "https://polyhaven.com/a/aerial_asphalt_01",
+   "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_asphalt_01/aerial_asphalt_01_diff_1k.jpg",
+   "use": "the road base seen from height in Fly mode",
+   "metres": 30
+  },
+  {
+   "file": "aerial_asphalt_01_normal.jpg",
+   "bytes": 560227,
+   "sha256": "7a58cb4460f75b66359b8e19bc92585554a79c2b0009e2b9e21eccac0a58d3f6",
+   "provider": "Poly Haven",
+   "licence": "CC0-1.0",
+   "credit": "Poly Haven (polyhaven.com), CC0",
+   "page": "https://polyhaven.com/a/aerial_asphalt_01",
+   "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_asphalt_01/aerial_asphalt_01_nor_gl_1k.jpg",
+   "use": "the road base seen from height in Fly mode",
+   "metres": 30
+  },
+  {
+   "file": "aerial_asphalt_01_roughness.jpg",
+   "bytes": 312445,
+   "sha256": "19ca745417e36a1cd1114411801933b3144a351d1409d0d9caa1046b9a20c0ec",
+   "provider": "Poly Haven",
+   "licence": "CC0-1.0",
+   "credit": "Poly Haven (polyhaven.com), CC0",
+   "page": "https://polyhaven.com/a/aerial_asphalt_01",
+   "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_asphalt_01/aerial_asphalt_01_rough_1k.jpg",
+   "use": "the road base seen from height in Fly mode",
+   "metres": 30
+  },
+  {
+   "file": "asphalt_02_color.jpg",
+   "bytes": 383021,
+   "sha256": "edabc5f98bda8236339060e8f2b3a6fc428ecae97c36dd32a37c7a68a54a1107",
+   "provider": "Poly Haven",
+   "licence": "CC0-1.0",
+   "credit": "Poly Haven (polyhaven.com), CC0",
+   "page": "https://polyhaven.com/a/asphalt_02",
+   "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg",
+   "use": "streets and residential roads",
+   "metres": 3
+  },
+  {
+   "file": "asphalt_02_normal.jpg",
+   "bytes": 1240122,
+   "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3",
+   "provider": "Poly Haven",
+   "licence": "CC0-1.0",
+   "credit": "Poly Haven (polyhaven.com), CC0",
+   "page": "https://polyhaven.com/a/asphalt_02",
+   "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg",
+   "use": "streets and residential roads",
+   "metres": 3
+  },
+  {
+   "file": "asphalt_02_roughness.jpg",
+   "bytes": 544032,
+   "sha256": "70ba3edc65525eb4dc366cf010ca7ae0bd34e0251ff0225c2dad627a873d0712",
+   "provider": "Poly Haven",
+   "licence": "CC0-1.0",
+   "credit": "Poly Haven (polyhaven.com), CC0",
+   "page": "https://polyhaven.com/a/asphalt_02",
+   "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_rough_1k.jpg",
+   "use": "streets and residential roads",
+   "metres": 3
+  },
+  {
+   "file": "asphalt_pit_lane_color.jpg",
+   "bytes": 261592,
+   "sha256": "47f6f90a1d0a7bb33cf36762943f5683eefa77ce80ae62b1f853d81707cd839f",
+   "provider": "Poly Haven",
+   "licence": "CC0-1.0",
+   "credit": "Poly Haven (polyhaven.com), CC0",
+   "page": "https://polyhaven.com/a/asphalt_pit_lane",
+   "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_pit_lane/asphalt_pit_lane_diff_1k.jpg",
+   "use": "fresh dark asphalt: motorways, trunks, car parks",
+   "metres": 2
+  },
+  {
+   "file": "asphalt_pit_lane_normal.jpg",
+   "bytes": 1066208,
+   "sha256": "a215356a1180664fbbf94076f3720a4620a1121e137780ce98059621bf8b444e",
+   "provider": "Poly Haven",
+   "licence": "CC0-1.0",
+   "credit": "Poly Haven (polyhaven.com), CC0",
+   "page": "https://polyhaven.com/a/asphalt_pit_lane",
+   "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_pit_lane/asphalt_pit_lane_nor_gl_1k.jpg",
+   "use": "fresh dark asphalt: motorways, trunks, car parks",
+   "metres": 2
+  },
+  {
+   "file": "asphalt_pit_lane_roughness.jpg",
+   "bytes": 443992,
+   "sha256": "c6341db99340082f93b5f5252e9b0d320379d48783984618812feb238b940b67",
+   "provider": "Poly Haven",
+   "licence": "CC0-1.0",
+   "credit": "Poly Haven (polyhaven.com), CC0",
+   "page": "https://polyhaven.com/a/asphalt_pit_lane",
+   "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_pit_lane/asphalt_pit_lane_rough_1k.jpg",
+   "use": "fresh dark asphalt: motorways, trunks, car parks",
+   "metres": 2
+  }
+ ]
 }

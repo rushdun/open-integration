@@ -1,3 +1,104 @@
 {
- "files": []
+ "files": [
+  {
+   "file": "jupiter.jpg",
+   "bytes": 91924,
+   "sha256": "ff120633f04dbf02a3792affb9c21cdffd307cce3dd11b3240e0e45747c5afeb",
+   "provider": "Solar System Scope",
+   "licence": "CC-BY-4.0",
+   "credit": "Planet textures: Solar System Scope (solarsystemscope.com), CC BY 4.0, resized",
+   "page": "https://www.solarsystemscope.com/textures/",
+   "source": "https://www.solarsystemscope.com/textures/download/2k_jupiter.jpg"
+  },
+  {
+   "file": "mars.jpg",
+   "bytes": 122546,
+   "sha256": "9727381bde4a3c502c49c54df514a4508d77f41baae030f9dcee088fa203b648",
+   "provider": "Solar System Scope",
+   "licence": "CC-BY-4.0",
+   "credit": "Planet textures: Solar System Scope (solarsystemscope.com), CC BY 4.0, resized",
+   "page": "https://www.solarsystemscope.com/textures/",
+   "source": "https://www.solarsystemscope.com/textures/download/2k_mars.jpg"
+  },
+  {
+   "file": "mercury.jpg",
+   "bytes": 115555,
+   "sha256": "c7fb856d262e5e4ec1a446aff860bcd93ddafbb160e6a19da245353e09405d8e",
+   "provider": "Solar System Scope",
+   "licence": "CC-BY-4.0",
+   "credit": "Planet textures: Solar System Scope (solarsystemscope.com), CC BY 4.0, resized",
+   "page": "https://www.solarsystemscope.com/textures/",
+   "source": "https://www.solarsystemscope.com/textures/download/2k_mercury.jpg"
+  },
+  {
+   "file": "moon.jpg",
+   "bytes": 114391,
+   "sha256": "3d3a9198eade2f41777450cb6da121a78126911232848f0065897a19177c42fc",
+   "provider": "NASA Scientific Visualization Studio",
+   "licence": "NASA media (not copyrighted in the US; credit requested)",
+   "credit": "Moon colour: NASA's Scientific Visualization Studio, CGI Moon Kit (LROC WAC: NASA/GSFC/Arizona State University)",
+   "page": "https://svs.gsfc.nasa.gov/4720",
+   "source": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_2k.jpg"
+  },
+  {
+   "file": "neptune.jpg",
+   "bytes": 21294,
+   "sha256": "8da94ffda2887ab32bd69984d8d21675c94d8bdea9c1718056c40f2e061c9cf9",
+   "provider": "Solar System Scope",
+   "licence": "CC-BY-4.0",
+   "credit": "Planet textures: Solar System Scope (solarsystemscope.com), CC BY 4.0, resized",
+   "page": "https://www.solarsystemscope.com/textures/",
+   "source": "https://www.solarsystemscope.com/textures/download/2k_neptune.jpg"
+  },
+  {
+   "file": "saturn-ring.png",
+   "bytes": 6524,
+   "sha256": "40ac7378083e31e87038a4401c01d1e467bc0f8254b5723440f7d9c13e2041ef",
+   "provider": "Solar System Scope",
+   "licence": "CC-BY-4.0",
+   "credit": "Planet textures: Solar System Scope (solarsystemscope.com), CC BY 4.0, resized",
+   "page": "https://www.solarsystemscope.com/textures/",
+   "source": "https://www.solarsystemscope.com/textures/download/2k_saturn_ring_alpha.png"
+  },
+  {
+   "file": "saturn.jpg",
+   "bytes": 36951,
+   "sha256": "1e883f09a2639c462eb0d455bf9ef2c0921b59c7b330bd7f9a19a288e04df7cd",
+   "provider": "Solar System Scope",
+   "licence": "CC-BY-4.0",
+   "credit": "Planet textures: Solar System Scope (solarsystemscope.com), CC BY 4.0, resized",
+   "page": "https://www.solarsystemscope.com/textures/",
+   "source": "https://www.solarsystemscope.com/textures/download/2k_saturn.jpg"
+  },
+  {
+   "file": "uranus.jpg",
+   "bytes": 11887,
+   "sha256": "79b3c597a3fa4b5b130b02eff7fefba8b1eba104f4be92ccd20ac710420968db",
+   "provider": "Solar System Scope",
+   "licence": "CC-BY-4.0",
+   "credit": "Planet textures: Solar System Scope (solarsystemscope.com), CC BY 4.0, resized",
+   "page": "https://www.solarsystemscope.com/textures/",
+   "source": "https://www.solarsystemscope.com/textures/download/2k_uranus.jpg"
+  },
+  {
+   "file": "venus-surface.jpg",
+   "bytes": 139533,
+   "sha256": "8f3b7aa37ed8b2188bba1f359094c3d2def48de99234482aef29a3e8ec217e08",
+   "provider": "Solar System Scope",
+   "licence": "CC-BY-4.0",
+   "credit": "Planet textures: Solar System Scope (solarsystemscope.com), CC BY 4.0, resized",
+   "page": "https://www.solarsystemscope.com/textures/",
+   "source": "https://www.solarsystemscope.com/textures/download/2k_venus_surface.jpg"
+  },
+  {
+   "file": "venus.jpg",
+   "bytes": 39817,
+   "sha256": "ada30ccb1e6ae018ace962d856209d1b2e339b1b7e8b2fba66079ca707f8c601",
+   "provider": "Solar System Scope",
+   "licence": "CC-BY-4.0",
+   "credit": "Planet textures: Solar System Scope (solarsystemscope.com), CC BY 4.0, resized",
+   "page": "https://www.solarsystemscope.com/textures/",
+   "source": "https://www.solarsystemscope.com/textures/download/2k_venus_atmosphere.jpg"
+  }
+ ]
 }
