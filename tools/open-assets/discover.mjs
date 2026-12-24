@@ -25,6 +25,7 @@ async function main(urls) {
         const t = await r.text();
         if (/json/.test(type)) console.log(`   ${t.slice(0, 1500).replace(/\s+/g, ' ')}`);
         for (const l of modelLinks(t).slice(0, 40)) console.log(`   link ${l}`);
+        for (const m of t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').matchAll(/.{0,160}(?:licen[cs]e|Creative Commons|CC0|CC-BY|CC BY|Attribution|public domain).{0,160}/gi)) console.log(`   text ${m[0]}`);
       } else await r.body?.cancel();
     } catch (e) { console.log(`== ${u}\n   failed: ${e.message}`); }
   }
