@@ -1,7 +1,0 @@
-# Model pages to look at with discover.mjs (one address a line)
-https://3dmr.eu/model/4
-https://3dmr.eu/api/info/4
-https://www.blendswap.com/blends/view/67944
-https://www.blendswap.com/blend/67944
-https://3dmr.eu/api/search/title/Charminar
-https://3dmr.eu/api/search/full/title=Charminar
