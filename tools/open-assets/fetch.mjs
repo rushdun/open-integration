@@ -3,7 +3,8 @@
 // an index (index.json) beside them with each file's source, licence, credit, size and SHA-256.
 // Runs in GitHub Actions (fetch-open-assets.yml); a source that fails is reported and skipped, and the
 // files it gave before stay as they are.
-//   node tools/open-assets/fetch.mjs [--root .] [--only <dir>]
+//   node tools/open-assets/fetch.mjs [--root .] [--only <dir>] [--force]
+// Items already in a folder's index.json are kept as they are unless --force is given.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -16,6 +17,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const root = arg('--root', join(here, '..', '..'));
 const only = arg('--only', null);
+const force = process.argv.includes('--force');
 /** Size and JPEG quality per map: colour at full 1K, normal and roughness at 512 (they are tiled and seen at an angle). */
 export const MAP_SIZE = Object.freeze({ color: [null, 80], normal: ['512x512', 86], roughness: ['512x512', 78] });
 const UA = 'rushdun-open-integration asset builder';
@@ -65,6 +67,7 @@ async function main() {
     const put = (file, buf, src) => { writeFileSync(join(dir, file), buf); idx.files = idx.files.filter((f) => f.file !== file).concat(entry(file, buf, src)); console.log(`${g.dir}/${file} ${buf.length} bytes`); };
     const base = { provider: g.provider, licence: g.licence, credit: g.credit };
     for (const it of g.items) {
+      if (!force && idx.files.some((f) => f.file === it.id || f.file.startsWith(`${it.id}_`) || f.file.startsWith(`${it.id}.`) || f.file.startsWith(`${it.id}/`))) { console.log(`${g.dir}/${it.id}: already fetched (--force to fetch again)`); continue; }
       try {
         if (g.model3dmr) {
           const info = await get(`https://3dmr.eu/api/info/${it.model}`, true);
@@ -92,7 +95,7 @@ async function main() {
           const png = Boolean(it.png), buf = resize(await get(it.url), it.resize || g.resize, png);
           put(`${it.id}.${png ? 'png' : 'jpg'}`, buf, { ...base, page: g.page, source: it.url });
         }
-      } catch (e) { failed.push(`${g.dir}/${it.id}: ${e.message}`); console.error(`skipped ${g.dir}/${it.id}: ${e.message}`); }
+      } catch (e) { failed.push(`${g.dir}/${it.id}: ${e.message}`); console.error(`skipped ${g.dir}/${it.id}: ${e.stack || e.message}`); }
     }
   }
   for (const [p, idx] of indexes) { idx.files.sort((a, b) => a.file.localeCompare(b.file)); writeFileSync(p, JSON.stringify(idx, null, 1) + '\n'); }
