@@ -74,3 +74,6 @@ A model from NASA 3D Resources is accepted as "Public domain (NASA)", with the n
 
 ### AST-25: Preparation and reduction of very large sources
 prep-gltf.mjs takes --no-root-transform to ignore the transform of the scene's top nodes (an export's display tilt), an option of the Node step that convert.mjs and convert.sh refuse with the Blender step; optimize.mjs takes --chain to simplify each level from the one before instead of from the source; when the regular simplification stops above a level's budget, optimize.mjs tries both the permissive and the sloppy pass from that point and keeps the one that reaches the budget with the smaller error, going on with the sloppy pass from the permissive result when neither does. Method: T.
+
+### AST-26: Open textures
+`tools/open-assets/sources.json` lists every texture the sites may use with its provider, source page, licence and the credit that licence asks for; only CC0, CC BY 4.0 and United States government works are listed. `tools/open-assets/fetch.mjs`, run by the Fetch open assets workflow, downloads them (Poly Haven maps through its files API at 1K), resizes them with ImageMagick and writes `index.json` in each folder with every file's source, licence, credit, size and SHA-256; a source that fails is skipped with a warning and the files it gave before stay. CREDITS.md credits each provider. Method: T.

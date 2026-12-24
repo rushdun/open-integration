@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: Fetch open assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/open-assets/**, .github/workflows/fetch-open-assets.yml]
+permissions:
+  contents: write
+concurrency:
+  group: open-assets
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/open-assets/fetch.mjs
+      - name: Commit what changed
+        run: |
+          git add textures
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update open textures"
+          git push
