@@ -2,8 +2,8 @@
  "files": [
   {
    "file": "aerial_asphalt_01_color.jpg",
-   "bytes": 322554,
-   "sha256": "d5caf9388937456a145b7f49f6ddf7c7e015cbfb716f8fba3d13b5bcaae51eba",
+   "bytes": 296306,
+   "sha256": "78f9ab097b0aea117b8bec3d8576052d7f413af42bdc4f598e616f33cefc5150",
    "provider": "Poly Haven",
    "licence": "CC0-1.0",
    "credit": "Poly Haven (polyhaven.com), CC0",
@@ -14,8 +14,8 @@
   },
   {
    "file": "aerial_asphalt_01_normal.jpg",
-   "bytes": 560227,
-   "sha256": "7a58cb4460f75b66359b8e19bc92585554a79c2b0009e2b9e21eccac0a58d3f6",
+   "bytes": 32185,
+   "sha256": "cd22c1c8fa37b248d1a265b69e1b11e5b97a469f1ae021d21d0e25836914b0c1",
    "provider": "Poly Haven",
    "licence": "CC0-1.0",
    "credit": "Poly Haven (polyhaven.com), CC0",
@@ -26,8 +26,8 @@
   },
   {
    "file": "aerial_asphalt_01_roughness.jpg",
-   "bytes": 312445,
-   "sha256": "19ca745417e36a1cd1114411801933b3144a351d1409d0d9caa1046b9a20c0ec",
+   "bytes": 17443,
+   "sha256": "64c2bcdfbf0b69304a39fb27956e60ded6f4d7bb712bc45da460c27005c48fe9",
    "provider": "Poly Haven",
    "licence": "CC0-1.0",
    "credit": "Poly Haven (polyhaven.com), CC0",
@@ -38,8 +38,8 @@
   },
   {
    "file": "asphalt_02_color.jpg",
-   "bytes": 383021,
-   "sha256": "edabc5f98bda8236339060e8f2b3a6fc428ecae97c36dd32a37c7a68a54a1107",
+   "bytes": 354364,
+   "sha256": "698e9db6b6aea74d02845ffe181df7dbd636011e01cddbde8ded9a9247262e62",
    "provider": "Poly Haven",
    "licence": "CC0-1.0",
    "credit": "Poly Haven (polyhaven.com), CC0",
@@ -50,8 +50,8 @@
   },
   {
    "file": "asphalt_02_normal.jpg",
-   "bytes": 1240122,
-   "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3",
+   "bytes": 101377,
+   "sha256": "ee92553ef0521c8ada80c7a7a118bf0a40a84d7ba1066d0ec7f91506cc4c5518",
    "provider": "Poly Haven",
    "licence": "CC0-1.0",
    "credit": "Poly Haven (polyhaven.com), CC0",
@@ -62,8 +62,8 @@
   },
   {
    "file": "asphalt_02_roughness.jpg",
-   "bytes": 544032,
-   "sha256": "70ba3edc65525eb4dc366cf010ca7ae0bd34e0251ff0225c2dad627a873d0712",
+   "bytes": 48995,
+   "sha256": "0f37b9569fa4a4b680017ca76b6c129c7147657797c6108e88ef3b7d120d9a9e",
    "provider": "Poly Haven",
    "licence": "CC0-1.0",
    "credit": "Poly Haven (polyhaven.com), CC0",
@@ -74,8 +74,8 @@
   },
   {
    "file": "asphalt_pit_lane_color.jpg",
-   "bytes": 261592,
-   "sha256": "47f6f90a1d0a7bb33cf36762943f5683eefa77ce80ae62b1f853d81707cd839f",
+   "bytes": 243270,
+   "sha256": "8bd424461d38540ac880e4e11355b465a3ca2e33f58ead69eecd2cd30d60101c",
    "provider": "Poly Haven",
    "licence": "CC0-1.0",
    "credit": "Poly Haven (polyhaven.com), CC0",
@@ -86,8 +86,8 @@
   },
   {
    "file": "asphalt_pit_lane_normal.jpg",
-   "bytes": 1066208,
-   "sha256": "a215356a1180664fbbf94076f3720a4620a1121e137780ce98059621bf8b444e",
+   "bytes": 50509,
+   "sha256": "1895aff193020f159eeb52e9d2c85e0a07420f1cd7dacc10253b1d005ee1c6d5",
    "provider": "Poly Haven",
    "licence": "CC0-1.0",
    "credit": "Poly Haven (polyhaven.com), CC0",
@@ -98,8 +98,8 @@
   },
   {
    "file": "asphalt_pit_lane_roughness.jpg",
-   "bytes": 443992,
-   "sha256": "c6341db99340082f93b5f5252e9b0d320379d48783984618812feb238b940b67",
+   "bytes": 5919,
+   "sha256": "a5fcf8a78cdcfb4f3ac6a173a6b7ebc316838eba27ef442b4fa71ff54c564c4a",
    "provider": "Poly Haven",
    "licence": "CC0-1.0",
    "credit": "Poly Haven (polyhaven.com), CC0",
