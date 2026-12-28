@@ -58,6 +58,9 @@ Generic aircraft described as primitives in the same way as the vehicles: a quad
 | `aircraft/models/index.json` | List of converted aircraft models, in the same format as `vehicles/models/index.json` |
 | `aircraft/models/sources.json` | Where each aircraft model comes from: source repository, pinned commit, file, its sha256, licence and credit |
 | `aircraft/models/<id>/` | Converted glTF levels of detail, sidecar and the source's licence text, as for the vehicles |
+| `animals/models/index.json` | Animated animal models: file, triangles, bytes, sha256, the animations kept, licence and credit |
+| `animals/models/sources.json` | Where each animal model comes from: pack page, file, its sha256, licence and credit |
+| `animals/models/<id>/` | The compressed, skinned glTF model and the source's licence text |
 
 The converted aircraft use the kinds `drone`, `plane`, `heli` and `airliner`, labelled `aircraft`, with the triangle budgets of a motorcycle, a car, a car and a truck. Build them with `node tools/fbx-to-glb/build-models.mjs --dir aircraft/models`.
 

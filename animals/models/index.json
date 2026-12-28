@@ -1,0 +1,39 @@
+{
+ "format": "drive-animal-models",
+ "version": 1,
+ "models": [
+  {
+   "id": "quaternius-horse",
+   "name": "Horse",
+   "kind": "horse",
+   "class": "animal",
+   "file": "quaternius-horse/quaternius-horse.glb",
+   "triangles": 2182,
+   "bytes": 500308,
+   "sha256": "9578cc2fc69f4c69497c5d924e87b73cb57244ab4268f3d748dc007842dd5927",
+   "animations": [
+    "Idle",
+    "Walk",
+    "Gallop",
+    "Eating"
+   ],
+   "sourceUnits": {
+    "height": 4.813,
+    "length": 5.309
+   },
+   "forward": "+z",
+   "materials": {
+    "coat": "Main",
+    "coatDark": "Main_Dark",
+    "coatLight": "Main_Light",
+    "mane": "Hair",
+    "hoof": "Hooves",
+    "muzzle": "Muzzle"
+   },
+   "license": "CC0 1.0",
+   "author": "Quaternius",
+   "sourcePage": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+   "attribution": "Horse from Quaternius's Ultimate Animated Animal Pack (https://quaternius.com/packs/ultimateanimatedanimals.html), CC0 1.0; animations kept: Idle, Walk, Gallop, Eating; compressed by Abdul, Hashim."
+  }
+ ]
+}

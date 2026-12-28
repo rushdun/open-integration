@@ -74,3 +74,6 @@ A model from NASA 3D Resources is accepted as "Public domain (NASA)", with the n
 
 ### AST-25: Preparation and reduction of very large sources
 prep-gltf.mjs takes --no-root-transform to ignore the transform of the scene's top nodes (an export's display tilt), an option of the Node step that convert.mjs and convert.sh refuse with the Blender step; optimize.mjs takes --chain to simplify each level from the one before instead of from the source; when the regular simplification stops above a level's budget, optimize.mjs tries both the permissive and the sloppy pass from that point and keeps the one that reaches the budget with the smaller error, going on with the sloppy pass from the permissive result when neither does. Method: T.
+
+### AST-26: Animated animal models
+Animal models keep their skin and only the animations the apps use (the horse: Idle, Walk, Gallop and Eating), with helper bones' tracks for inverse kinematics and scale tracks that stay at 1 dropped, resampled and compressed with meshopt's filters on unquantized data, so the rest-pose positions stay in the source's own units. Each is built from a source file whose sha256 is listed with its pack's page, licence and credit; the manifest gives the file, triangles, bytes, sha256 and animations, the credits list it, and the source's licence text sits beside it. Method: T.
