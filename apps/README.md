@@ -16,7 +16,7 @@ An app is a web page. It runs in a locked frame: scripts only, with no access to
    | `entry` | The page: a path beside `index.json`, or an `https://` address. |
    | `icon` | A square picture, same rules as `entry`. Optional. |
    | `permissions` | What the app asks for, from the list below. |
-   | `drivingSafe` | `true` only for an app a driver can glance at: large type, a few large buttons, no video, no typing. Others wait while the car moves above 8 km/h. |
+   | `drivingSafe` | `true` only for an app a driver can glance at: large type, a few large buttons, no video, no typing. Others wait while the driver drives: moving faster than 8 km/h at L0 to L2, or at L3 when it asks the driver to take over. At L3 to L5 driving, and when the car is still, every app shows. |
    | `author`, `licence`, `version`, `description` | Shown to the person before they allow anything. |
 
 3. Keep the licence compatible with this repository (AGPL-3.0-or-later) for files kept here, and credit any outside assets in the app's folder.
