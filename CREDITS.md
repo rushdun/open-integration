@@ -79,3 +79,7 @@ Row format:
 ## Tools
 
 The conversion tools in `tools/fbx-to-glb` use glTF Transform (MIT), meshoptimizer (MIT), sharp (Apache-2.0) and draco3dgltf (Apache-2.0), installed separately with `npm ci --prefix tools/fbx-to-glb`, and, for FBX, OBJ and posed models only, Blender (GPL).
+
+## Automotive engineering agents
+
+The folder `automotive-agents/` holds the agents, skills, rules, commands, knowledge base and workflows of [Automotive Claude Code Agents](https://github.com/theja0473/automotive-claude-code-agents) by Thejeswarareddy R (theja0473) and its contributors, with its history. It is not under this repository's AGPL licence: it keeps its own MIT licence, in `automotive-agents/LICENSE` ("Copyright (c) 2026 Automotive Claude Code Contributors"). The Python code and the Python-only tooling were left out; [automotive-agents/NOTICE.md](automotive-agents/NOTICE.md) lists what.
