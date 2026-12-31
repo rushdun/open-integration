@@ -77,3 +77,6 @@ prep-gltf.mjs takes --no-root-transform to ignore the transform of the scene's t
 
 ### AST-26: Animated animal models
 Animal models keep their skin and only the animations the apps use (the horse: Idle, Walk, Gallop and Eating), with helper bones' tracks for inverse kinematics and scale tracks that stay at 1 dropped, resampled and compressed with meshopt's filters on unquantized data, so the rest-pose positions stay in the source's own units. Each is built from a source file whose sha256 is listed with its pack's page, licence and credit; the manifest gives the file, triangles, bytes, sha256 and animations, the credits list it, and the source's licence text sits beside it. Method: T.
+
+### AST-27: Apps for the centre screen
+apps/index.json lists apps for the ego car's centre screen: each with a unique id of lower-case letters, digits and dashes (2 to 40), a name of at most 40 characters, an entry and icon that are https addresses or files beside the catalogue (present in the repository), and permissions from vehicle, media, route and location. Apps kept here name their licence and use only the message helper (apps/sdk/rushdun-ihu.js), never the parent page, storage or cookies. apps/README.md describes the fields, the permissions and the messages. Method: T.

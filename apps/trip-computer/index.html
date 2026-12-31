@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (c) 2026 Hashim Abdul -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip computer</title>
+<style>
+  :root { color-scheme: light dark; font: 15px/1.4 system-ui, sans-serif; }
+  body { margin: 0; padding: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+  .c { padding: 12px 14px; border-radius: 14px; background: rgba(127, 127, 127, .1); }
+  .c b { display: block; font: 600 26px/1.1 ui-monospace, monospace; }
+  .c small { opacity: .7; }
+  button { grid-column: 1 / -1; justify-self: start; padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(127, 127, 127, .4); background: none; color: inherit; font: inherit; }
+</style></head>
+<body>
+  <div class="c"><small>Distance</small><b id="dist">0.0</b></div>
+  <div class="c"><small>Time</small><b id="time">0:00</b></div>
+  <div class="c"><small>Average</small><b id="avg">0</b></div>
+  <div class="c"><small>Limit here</small><b id="limit">-</b></div>
+  <button id="reset" type="button">Reset</button>
+  <p id="note" style="grid-column:1/-1;opacity:.7"></p>
+<script src="../sdk/rushdun-ihu.js"></script>
+<script>
+  var m = 0, t0 = Date.now(), last = Date.now(), speed = 0, imperial = false;
+  function fmt(kph) { return imperial ? Math.round(kph / 1.609344) + ' mph' : Math.round(kph) + ' km/h'; }
+  function show() {
+    var s = (Date.now() - t0) / 1000, km = m / 1000;
+    document.getElementById('dist').textContent = (imperial ? (km / 1.609344).toFixed(1) + ' mi' : km.toFixed(1) + ' km');
+    document.getElementById('time').textContent = Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    document.getElementById('avg').textContent = fmt(s > 1 ? (km / (s / 3600)) : 0);
+  }
+  function onVehicle(v) { var now = Date.now(); m += (speed / 3.6) * (now - last) / 1000; last = now; speed = v.speedKph; imperial = v.units === 'imperial'; show(); }
+  ihu.call('vehicle.get').then(onVehicle).catch(function (e) { document.getElementById('note').textContent = 'Speed not allowed: ' + e.message; });
+  ihu.on('vehicle', onVehicle);
+  ihu.on('route', function (r) { document.getElementById('limit').textContent = r.limitKph ? fmt(r.limitKph) : '-'; });
+  ihu.call('route.get').then(function (r) { document.getElementById('limit').textContent = r.limitKph ? fmt(r.limitKph) : '-'; }).catch(function () {});
+  setInterval(function () { onVehicle({ speedKph: speed, units: imperial ? 'imperial' : 'metric' }); }, 1000);
+  document.getElementById('reset').onclick = function () { m = 0; t0 = Date.now(); show(); };
+</script>
+</body></html>

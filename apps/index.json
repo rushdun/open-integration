@@ -1,0 +1,33 @@
+{
+  "format": "rushdun-ivi-apps",
+  "version": 1,
+  "license": "AGPL-3.0-or-later",
+  "copyright": "Copyright (c) 2026 Hashim Abdul",
+  "notes": "Apps for the ego car's centre screen in Rushdun's Drive. Each entry is a web page that runs in a locked frame and asks the car only for what its permissions allow. See apps/README.md.",
+  "apps": [
+    {
+      "id": "trip-computer",
+      "name": "Trip computer",
+      "entry": "trip-computer/index.html",
+      "icon": "trip-computer/icon.svg",
+      "permissions": ["vehicle", "route"],
+      "drivingSafe": true,
+      "author": "Rushdun",
+      "licence": "AGPL-3.0-or-later",
+      "version": "1.0.0",
+      "description": "Distance, time and average speed since you opened it, and the limit where you are."
+    },
+    {
+      "id": "now-playing",
+      "name": "Now playing",
+      "entry": "now-playing/index.html",
+      "icon": "now-playing/icon.svg",
+      "permissions": ["media"],
+      "drivingSafe": true,
+      "author": "Rushdun",
+      "licence": "AGPL-3.0-or-later",
+      "version": "1.0.0",
+      "description": "The radio station with large keys to change it."
+    }
+  ]
+}

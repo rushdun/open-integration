@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (c) 2026 Hashim Abdul -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Now playing</title>
+<style>
+  :root { color-scheme: light dark; font: 15px/1.4 system-ui, sans-serif; }
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 18px; text-align: center; }
+  h1 { margin: 0; font-size: 24px; } p { margin: 0; opacity: .7; }
+  .k { display: flex; gap: 18px; justify-content: center; }
+  button { width: 72px; height: 72px; border-radius: 50%; border: 1px solid rgba(127, 127, 127, .4); background: none; color: inherit; font-size: 26px; }
+</style></head>
+<body>
+  <h1 id="name">Radio off</h1><p id="state"></p>
+  <div class="k"><button id="prev" aria-label="Previous station">&#9664;&#9664;</button><button id="play" aria-label="Play or stop">&#9654;</button><button id="next" aria-label="Next station">&#9654;&#9654;</button></div>
+<script src="../sdk/rushdun-ihu.js"></script>
+<script>
+  var live = false;
+  function show(s) {
+    live = s.state === 'playing' || s.state === 'connecting';
+    document.getElementById('name').textContent = s.station ? s.station.name : 'Radio off';
+    document.getElementById('state').textContent = s.state === 'connecting' ? 'Connecting…' : s.state === 'playing' ? 'Playing' : 'Stopped';
+    document.getElementById('play').innerHTML = live ? '&#9632;' : '&#9654;';
+  }
+  ihu.call('media.state').then(show).catch(function (e) { document.getElementById('state').textContent = 'Media not allowed: ' + e.message; });
+  ihu.on('media', show);
+  document.getElementById('play').onclick = function () { ihu.call(live ? 'media.pause' : 'media.play'); };
+  document.getElementById('next').onclick = function () { ihu.call('media.next'); };
+  document.getElementById('prev').onclick = function () { ihu.call('media.prev'); };
+</script>
+</body></html>
