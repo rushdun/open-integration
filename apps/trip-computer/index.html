@@ -28,7 +28,7 @@
     document.getElementById('avg').textContent = fmt(s > 1 ? (km / (s / 3600)) : 0);
   }
   function onVehicle(v) { var now = Date.now(); m += (speed / 3.6) * (now - last) / 1000; last = now; speed = v.speedKph; imperial = v.units === 'imperial'; show(); }
-  ihu.call('vehicle.get').then(onVehicle).catch(function (e) { document.getElementById('note').textContent = 'Speed not allowed: ' + e.message; });
+  ihu.call('vehicle.get').then(onVehicle).catch(function (e) { document.getElementById('note').textContent = 'No speed: ' + e.message; });
   ihu.on('vehicle', onVehicle);
   ihu.on('route', function (r) { document.getElementById('limit').textContent = r.limitKph ? fmt(r.limitKph) : '-'; });
   ihu.call('route.get').then(function (r) { document.getElementById('limit').textContent = r.limitKph ? fmt(r.limitKph) : '-'; }).catch(function () {});

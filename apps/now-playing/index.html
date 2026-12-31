@@ -21,7 +21,7 @@
     document.getElementById('state').textContent = s.state === 'connecting' ? 'Connecting…' : s.state === 'playing' ? 'Playing' : 'Stopped';
     document.getElementById('play').innerHTML = live ? '&#9632;' : '&#9654;';
   }
-  ihu.call('media.state').then(show).catch(function (e) { document.getElementById('state').textContent = 'Media not allowed: ' + e.message; });
+  ihu.call('media.state').then(show).catch(function (e) { document.getElementById('state').textContent = 'No radio: ' + e.message; });
   ihu.on('media', show);
   document.getElementById('play').onclick = function () { ihu.call(live ? 'media.pause' : 'media.play'); };
   document.getElementById('next').onclick = function () { ihu.call('media.next'); };
