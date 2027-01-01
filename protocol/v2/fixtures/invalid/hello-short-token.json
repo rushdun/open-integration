@@ -1,0 +1,12 @@
+{
+  "description": "A token shorter than 32 characters.",
+  "expect": "does not match",
+  "message": {
+    "type": "hello",
+    "version": 2,
+    "role": "rushdun",
+    "client": "rushdun-drive",
+    "capabilities": [],
+    "token": "abc"
+  }
+}

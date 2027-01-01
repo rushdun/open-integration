@@ -1,0 +1,11 @@
+{
+  "description": "Steer outside -1..1.",
+  "expect": "above maximum 1",
+  "message": {
+    "type": "control",
+    "steer": 1.5,
+    "throttle": 0,
+    "brake": 0,
+    "expires_ms": 100
+  }
+}

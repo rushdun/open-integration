@@ -1,0 +1,19 @@
+{
+  "description": "Center and bbox together.",
+  "expect": "allowed form",
+  "message": {
+    "type": "world_load",
+    "id": "w1",
+    "center": {
+      "lat": 1,
+      "lon": 1
+    },
+    "radius_m": 500,
+    "bbox": {
+      "south": 0,
+      "west": 0,
+      "north": 1,
+      "east": 1
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "description": "Negative speed.",
+  "expect": "below minimum 0",
+  "message": {
+    "type": "state",
+    "version": 2,
+    "t": 1,
+    "ego": {
+      "x": 0,
+      "y": 0,
+      "yaw": 0,
+      "v": -1
+    }
+  }
+}

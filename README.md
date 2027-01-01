@@ -27,6 +27,7 @@ The open part of Rushdun, in folders with their own licences:
 |---|---|---|
 | `vehicles/`, `aircraft/` and `tools/` | vehicle, aircraft and people models and their tools, described below | AGPL-3.0-or-later for the primitives and tools; each glTF model keeps its own licence: CC0, CC BY or public domain (CREDITS.md) |
 | `apps/` | apps for the ego car's centre screen in Drive: web pages that run locked away and see only what the person allows; add yours (apps/README.md) | AGPL-3.0-or-later for the apps kept here |
+| `protocol/` | the Rushdun live protocol, version 2: one JSON Schema, conformance fixtures and a checker, followed by Rushdun and by every program that uses it as its world, renderer and sensor source (protocol/v2/README.md) | AGPL-3.0-or-later |
 | `ros-kit/` | the Rushdun ROS kit: a C++ ROS 2 node that connects your system to the app over WebSocket, on your own machine | Apache-2.0 with a NOTICE that every copy, changed or not, must keep; its README is CC BY 4.0 |
 
 The kit runs on your machine and the app in your browser talks to it directly; each copy you change is your own back end. See [ros-kit/README.md](ros-kit/README.md).

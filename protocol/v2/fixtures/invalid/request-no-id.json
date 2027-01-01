@@ -1,0 +1,8 @@
+{
+  "description": "A request without id.",
+  "expect": "missing \"id\"",
+  "message": {
+    "type": "traffic",
+    "density": 0.2
+  }
+}

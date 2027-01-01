@@ -1,0 +1,8 @@
+{
+  "description": "An error for a bad token has no id; the host then closes.",
+  "message": {
+    "type": "error",
+    "code": "unauthorized",
+    "message": "session token does not match"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "description": "Unknown capability.",
+  "expect": "must be one of",
+  "message": {
+    "type": "hello",
+    "version": 2,
+    "role": "host",
+    "client": "x",
+    "capabilities": [
+      "teleport"
+    ]
+  }
+}

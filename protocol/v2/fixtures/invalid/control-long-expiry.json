@@ -1,0 +1,11 @@
+{
+  "description": "Control that would hold for more than a second.",
+  "expect": "above maximum 1000",
+  "message": {
+    "type": "control",
+    "steer": 0,
+    "throttle": 0.2,
+    "brake": 0,
+    "expires_ms": 5000
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "description": "A wrong token: the host sends error unauthorized without id and closes with WebSocket code 1008; nothing else is accepted.",
+  "token": "k3Jq8uV0dT7xZ2mB5nR9pL4sW1yC6hEa",
+  "steps": [
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "hello",
+        "version": 2,
+        "role": "rushdun",
+        "client": "rushdun-drive",
+        "capabilities": [
+          "world",
+          "actors",
+          "traffic",
+          "environment",
+          "sensors",
+          "binary_frames",
+          "ground_truth",
+          "opendrive",
+          "control",
+          "lockstep",
+          "mirror",
+          "link"
+        ],
+        "token": "WRONGtokenWRONGtokenWRONGtoken00"
+      }
+    },
+    {
+      "from": "host",
+      "message": {
+        "type": "error",
+        "code": "unauthorized",
+        "message": "session token does not match"
+      }
+    },
+    {
+      "from": "host",
+      "close": 1008
+    }
+  ]
+}

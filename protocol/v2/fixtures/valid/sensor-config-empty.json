@@ -1,0 +1,8 @@
+{
+  "description": "An empty list removes every sensor.",
+  "message": {
+    "type": "sensor_config",
+    "id": "s2",
+    "sensors": []
+  }
+}

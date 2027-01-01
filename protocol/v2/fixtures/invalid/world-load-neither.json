@@ -1,0 +1,8 @@
+{
+  "description": "Neither center nor bbox.",
+  "expect": "allowed form",
+  "message": {
+    "type": "world_load",
+    "id": "w1"
+  }
+}

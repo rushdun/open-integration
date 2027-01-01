@@ -1,0 +1,10 @@
+{
+  "description": "Control without expires_ms.",
+  "expect": "missing \"expires_ms\"",
+  "message": {
+    "type": "control",
+    "steer": 0,
+    "throttle": 0.2,
+    "brake": 0
+  }
+}

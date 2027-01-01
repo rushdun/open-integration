@@ -1,0 +1,19 @@
+{
+  "description": "A JPEG image: any non-empty payload, width and height give the picture size.",
+  "valid": true,
+  "header": {
+    "version": 1,
+    "kind": 1,
+    "format": 16,
+    "format_name": "jpeg",
+    "flags": 0,
+    "sensor_id": 1,
+    "seq": 1,
+    "t": 0.05,
+    "step_id": 0,
+    "width": 1280,
+    "height": 720,
+    "payload_bytes": 4
+  },
+  "hex": "524446320101100001000000010000009a9999999999a93f0000000000050000d002000004000000ffd8ffd9"
+}

@@ -1,0 +1,8 @@
+{
+  "description": "Unknown message type.",
+  "expect": "unknown message type",
+  "message": {
+    "type": "teleport",
+    "id": "x"
+  }
+}

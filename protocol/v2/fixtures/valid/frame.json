@@ -1,0 +1,28 @@
+{
+  "description": "Version 1 mirror frame from a host that runs its own physics.",
+  "message": {
+    "type": "frame",
+    "t": 3.2,
+    "run_id": "r-17",
+    "ego": {
+      "x": 10,
+      "y": -2,
+      "yaw": 0.1,
+      "v": 8
+    },
+    "objects": [
+      {
+        "id": "carla-24",
+        "cls": "car",
+        "x": 30,
+        "y": -2,
+        "yaw": 0.1,
+        "v": 7,
+        "l": 4.5,
+        "w": 1.8,
+        "h": 1.5
+      }
+    ],
+    "level": 2
+  }
+}

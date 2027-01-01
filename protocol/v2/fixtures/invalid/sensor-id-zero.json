@@ -1,0 +1,19 @@
+{
+  "description": "sensor_id 0 is reserved.",
+  "expect": "below minimum 1",
+  "message": {
+    "type": "sensor_config",
+    "id": "s1",
+    "sensors": [
+      {
+        "sensor_id": 0,
+        "name": "sensor.camera.rgb",
+        "mount": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        }
+      }
+    ]
+  }
+}

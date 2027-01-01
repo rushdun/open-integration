@@ -1,0 +1,19 @@
+{
+  "description": "A sensor name that is not a CARLA blueprint name.",
+  "expect": "must be one of",
+  "message": {
+    "type": "sensor_config",
+    "id": "s1",
+    "sensors": [
+      {
+        "sensor_id": 1,
+        "name": "camera",
+        "mount": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        }
+      }
+    ]
+  }
+}

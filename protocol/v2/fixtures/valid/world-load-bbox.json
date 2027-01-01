@@ -1,0 +1,14 @@
+{
+  "description": "Load a bounding box.",
+  "message": {
+    "type": "world_load",
+    "id": "w2",
+    "bbox": {
+      "south": 48.13,
+      "west": 11.56,
+      "north": 48.15,
+      "east": 11.6
+    },
+    "elevation": false
+  }
+}

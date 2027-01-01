@@ -1,0 +1,19 @@
+{
+  "description": "A 2x2 BGRA camera image for lockstep step 2.",
+  "valid": true,
+  "header": {
+    "version": 1,
+    "kind": 1,
+    "format": 1,
+    "format_name": "bgra8",
+    "flags": 1,
+    "sensor_id": 1,
+    "seq": 2,
+    "t": 0.1,
+    "step_id": 2,
+    "width": 2,
+    "height": 2,
+    "payload_bytes": 16
+  },
+  "hex": "524446320101010101000000020000009a9999999999b93f020000000200000002000000100000000000ffff00ff00ffff0000ffffffffff"
+}

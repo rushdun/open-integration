@@ -1,0 +1,12 @@
+{
+  "description": "Version 1 hello is not version 2.",
+  "expect": "must be 2",
+  "message": {
+    "type": "hello",
+    "version": 1,
+    "role": "rushdun",
+    "client": "rushdun-drive",
+    "capabilities": [],
+    "token": "k3Jq8uV0dT7xZ2mB5nR9pL4sW1yC6hEa"
+  }
+}

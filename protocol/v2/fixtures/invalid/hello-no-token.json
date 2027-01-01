@@ -1,0 +1,11 @@
+{
+  "description": "Rushdun must send the session token.",
+  "expect": "missing \"token\"",
+  "message": {
+    "type": "hello",
+    "version": 2,
+    "role": "rushdun",
+    "client": "rushdun-drive",
+    "capabilities": []
+  }
+}

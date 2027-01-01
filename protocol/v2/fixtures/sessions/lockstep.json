@@ -1,0 +1,273 @@
+{
+  "description": "Lockstep with the default 0.05 s step: for each step the host may send control, then step; Rushdun answers with that step's binary frames, ground_truth and state, then stepped, whose t is step_id times dt. Binary frames name a fixture in ../binary; step_id overrides the one in its header.",
+  "token": "k3Jq8uV0dT7xZ2mB5nR9pL4sW1yC6hEa",
+  "dt": 0.05,
+  "steps": [
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "hello",
+        "version": 2,
+        "role": "rushdun",
+        "client": "rushdun-drive",
+        "capabilities": [
+          "world",
+          "actors",
+          "traffic",
+          "environment",
+          "sensors",
+          "binary_frames",
+          "ground_truth",
+          "opendrive",
+          "control",
+          "lockstep",
+          "mirror",
+          "link"
+        ],
+        "token": "k3Jq8uV0dT7xZ2mB5nR9pL4sW1yC6hEa"
+      }
+    },
+    {
+      "from": "host",
+      "message": {
+        "type": "hello",
+        "version": 2,
+        "role": "host",
+        "client": "test-host",
+        "capabilities": [
+          "world",
+          "sensors",
+          "binary_frames",
+          "ground_truth",
+          "control",
+          "lockstep"
+        ],
+        "dt": 0.05
+      }
+    },
+    {
+      "from": "host",
+      "message": {
+        "type": "sensor_config",
+        "id": "s1",
+        "sensors": [
+          {
+            "sensor_id": 1,
+            "name": "sensor.camera.rgb",
+            "mount": {
+              "x": 1.9,
+              "y": 0,
+              "z": 1.4
+            },
+            "rate_hz": 0,
+            "attributes": {
+              "image_size_x": 2,
+              "image_size_y": 2,
+              "fov": 90
+            }
+          }
+        ]
+      }
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "ack",
+        "id": "s1"
+      }
+    },
+    {
+      "from": "host",
+      "message": {
+        "type": "clock",
+        "id": "c1",
+        "mode": "lockstep",
+        "dt": 0.05
+      }
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "ack",
+        "id": "c1"
+      }
+    },
+    {
+      "from": "host",
+      "message": {
+        "type": "control",
+        "steer": 0,
+        "throttle": 0.3,
+        "brake": 0,
+        "expires_ms": 200,
+        "seq": 1
+      }
+    },
+    {
+      "from": "host",
+      "message": {
+        "type": "step",
+        "id": "st-1",
+        "step_id": 1
+      }
+    },
+    {
+      "from": "rushdun",
+      "binary": "image-bgra8-lockstep",
+      "step_id": 1
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "ground_truth",
+        "t": 0.05,
+        "step_id": 1,
+        "objects": []
+      }
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "state",
+        "version": 2,
+        "t": 0.05,
+        "step_id": 1,
+        "ego": {
+          "x": 0,
+          "y": 0,
+          "yaw": 0,
+          "v": 0
+        },
+        "control_source": "host"
+      }
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "stepped",
+        "id": "st-1",
+        "step_id": 1,
+        "t": 0.05,
+        "frames": 1
+      }
+    },
+    {
+      "from": "host",
+      "message": {
+        "type": "control",
+        "steer": 0,
+        "throttle": 0.3,
+        "brake": 0,
+        "expires_ms": 200,
+        "seq": 2
+      }
+    },
+    {
+      "from": "host",
+      "message": {
+        "type": "step",
+        "id": "st-2",
+        "step_id": 2
+      }
+    },
+    {
+      "from": "rushdun",
+      "binary": "image-bgra8-lockstep",
+      "step_id": 2
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "ground_truth",
+        "t": 0.1,
+        "step_id": 2,
+        "objects": []
+      }
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "state",
+        "version": 2,
+        "t": 0.1,
+        "step_id": 2,
+        "ego": {
+          "x": 0,
+          "y": 0,
+          "yaw": 0,
+          "v": 0
+        },
+        "control_source": "host"
+      }
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "stepped",
+        "id": "st-2",
+        "step_id": 2,
+        "t": 0.1,
+        "frames": 1
+      }
+    },
+    {
+      "from": "host",
+      "message": {
+        "type": "control",
+        "steer": 0,
+        "throttle": 0.3,
+        "brake": 0,
+        "expires_ms": 200,
+        "seq": 3
+      }
+    },
+    {
+      "from": "host",
+      "message": {
+        "type": "step",
+        "id": "st-3",
+        "step_id": 3
+      }
+    },
+    {
+      "from": "rushdun",
+      "binary": "image-bgra8-lockstep",
+      "step_id": 3
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "ground_truth",
+        "t": 0.15,
+        "step_id": 3,
+        "objects": []
+      }
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "state",
+        "version": 2,
+        "t": 0.15,
+        "step_id": 3,
+        "ego": {
+          "x": 0,
+          "y": 0,
+          "yaw": 0,
+          "v": 0
+        },
+        "control_source": "host"
+      }
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "stepped",
+        "id": "st-3",
+        "step_id": 3,
+        "t": 0.15,
+        "frames": 1
+      }
+    }
+  ]
+}

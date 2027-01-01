@@ -1,0 +1,8 @@
+{
+  "description": "Ask for the roads of the loaded world with elevation.",
+  "message": {
+    "type": "opendrive_request",
+    "id": "odr-1",
+    "elevation": true
+  }
+}

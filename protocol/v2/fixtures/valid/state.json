@@ -1,0 +1,27 @@
+{
+  "description": "Rushdun's ego car for a lockstep step.",
+  "message": {
+    "type": "state",
+    "version": 2,
+    "t": 0.1,
+    "step_id": 2,
+    "ego": {
+      "x": 0.69,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "v": 13.9,
+      "ax": 0.2,
+      "yaw_rate": 0
+    },
+    "control_source": "host",
+    "lane_offset_m": 0.1,
+    "heading_error_rad": 0,
+    "lead_gap_m": 40.7,
+    "lead_time_gap_s": 2.9,
+    "ttc_s": 1000,
+    "acc": "active",
+    "lka": "active",
+    "aeb": "standby"
+  }
+}

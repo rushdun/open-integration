@@ -1,0 +1,538 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rushdun/open-integration/protocol/v2/rushdun-live.schema.json",
+  "title": "Rushdun live protocol, version 2",
+  "$comment": "One JSON text message per WebSocket text frame, discriminated by \"type\". Sensor images and point clouds travel as binary WebSocket frames whose 40-byte header is described in protocol/v2/README.md. Positions are in the ROS map frame: metres, x east, y north, z up, yaw in radians counter-clockwise from east, relative to the world origin that world_load returns. Rushdun is the WebSocket client; the host application (for example a test bench) is the server and is called the host here.",
+  "oneOf": [
+    { "$ref": "#/$defs/hello" },
+    { "$ref": "#/$defs/ack" },
+    { "$ref": "#/$defs/error" },
+    { "$ref": "#/$defs/bye" },
+    { "$ref": "#/$defs/world_load" },
+    { "$ref": "#/$defs/actor_spawn" },
+    { "$ref": "#/$defs/actor_update" },
+    { "$ref": "#/$defs/actor_destroy" },
+    { "$ref": "#/$defs/traffic" },
+    { "$ref": "#/$defs/environment" },
+    { "$ref": "#/$defs/sensor_config" },
+    { "$ref": "#/$defs/ground_truth" },
+    { "$ref": "#/$defs/opendrive_request" },
+    { "$ref": "#/$defs/opendrive" },
+    { "$ref": "#/$defs/control" },
+    { "$ref": "#/$defs/state" },
+    { "$ref": "#/$defs/clock" },
+    { "$ref": "#/$defs/step" },
+    { "$ref": "#/$defs/stepped" },
+    { "$ref": "#/$defs/frame" },
+    { "$ref": "#/$defs/fleet" },
+    { "$ref": "#/$defs/link" }
+  ],
+  "$defs": {
+    "request_id": {
+      "description": "Chosen by the sender of a request; the reply (ack, error, opendrive or stepped) echoes it.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "entity_id": {
+      "description": "Actor, object or vehicle id, unique within a world.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "time_s": { "description": "Simulation time in seconds since the world was loaded.", "type": "number", "minimum": 0 },
+    "metres": { "type": "number", "minimum": -1000000, "maximum": 1000000 },
+    "yaw": { "description": "Radians, counter-clockwise from east, in (-pi, pi].", "type": "number", "minimum": -3.1416, "maximum": 3.1416 },
+    "speed": { "description": "Metres per second, not negative.", "type": "number", "minimum": 0, "maximum": 150 },
+    "unit": { "type": "number", "minimum": 0, "maximum": 1 },
+    "percent": { "type": "number", "minimum": 0, "maximum": 100 },
+    "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+    "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+    "step_id": { "description": "Lockstep step counter; the host starts at 1 and adds 1 per step.", "type": "integer", "minimum": 1, "maximum": 4294967295 },
+    "object_class": {
+      "type": "string",
+      "enum": ["car", "sedan", "suv", "pickup", "van", "truck", "bus", "motorcycle", "cyclist", "pedestrian", "child", "animal", "static"]
+    },
+    "assist_state": { "type": "string", "enum": ["off", "standby", "active", "warning", "braking"] },
+    "capability": {
+      "type": "string",
+      "enum": ["world", "actors", "traffic", "environment", "sensors", "binary_frames", "ground_truth", "opendrive", "control", "lockstep", "mirror", "link"]
+    },
+    "pose": {
+      "type": "object",
+      "required": ["x", "y", "yaw"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "$ref": "#/$defs/metres" },
+        "y": { "$ref": "#/$defs/metres" },
+        "z": { "$ref": "#/$defs/metres" },
+        "yaw": { "$ref": "#/$defs/yaw" }
+      }
+    },
+    "size": {
+      "description": "Bounding box length, width and height in metres.",
+      "type": "object",
+      "required": ["l", "w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "l": { "type": "number", "exclusiveMinimum": 0, "maximum": 30 },
+        "w": { "type": "number", "exclusiveMinimum": 0, "maximum": 10 },
+        "h": { "type": "number", "exclusiveMinimum": 0, "maximum": 10 }
+      }
+    },
+    "waypoint": {
+      "type": "object",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "properties": { "x": { "$ref": "#/$defs/metres" }, "y": { "$ref": "#/$defs/metres" }, "v": { "$ref": "#/$defs/speed" } }
+    },
+    "actor": {
+      "type": "object",
+      "required": ["id", "cls", "pose"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/entity_id" },
+        "cls": { "$ref": "#/$defs/object_class" },
+        "pose": { "$ref": "#/$defs/pose" },
+        "v": { "$ref": "#/$defs/speed" },
+        "size": { "$ref": "#/$defs/size" },
+        "model": { "description": "Model id from open-integration's vehicles/models or animals/models; Rushdun picks one for the class when absent.", "type": "string", "pattern": "^[a-z0-9-]{1,64}$" },
+        "paint": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "route": { "description": "Waypoints the actor follows at their speeds; empty or absent: it holds the last pose and speed given.", "type": "array", "maxItems": 2000, "items": { "$ref": "#/$defs/waypoint" } }
+      }
+    },
+    "actor_motion": {
+      "type": "object",
+      "required": ["id", "pose"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/entity_id" },
+        "pose": { "$ref": "#/$defs/pose" },
+        "v": { "$ref": "#/$defs/speed" }
+      }
+    },
+    "ground_truth_object": {
+      "type": "object",
+      "required": ["id", "cls", "x", "y", "yaw", "l", "w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/entity_id" },
+        "cls": { "$ref": "#/$defs/object_class" },
+        "x": { "$ref": "#/$defs/metres" },
+        "y": { "$ref": "#/$defs/metres" },
+        "z": { "$ref": "#/$defs/metres" },
+        "yaw": { "$ref": "#/$defs/yaw" },
+        "v": { "$ref": "#/$defs/speed" },
+        "l": { "type": "number", "exclusiveMinimum": 0, "maximum": 30 },
+        "w": { "type": "number", "exclusiveMinimum": 0, "maximum": 10 },
+        "h": { "type": "number", "exclusiveMinimum": 0, "maximum": 10 },
+        "lane": { "type": "integer", "minimum": -20, "maximum": 20 }
+      }
+    },
+    "ego": {
+      "type": "object",
+      "required": ["x", "y", "yaw", "v"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "$ref": "#/$defs/metres" },
+        "y": { "$ref": "#/$defs/metres" },
+        "z": { "$ref": "#/$defs/metres" },
+        "yaw": { "$ref": "#/$defs/yaw" },
+        "v": { "$ref": "#/$defs/speed" },
+        "ax": { "description": "Longitudinal acceleration, m/s^2.", "type": "number", "minimum": -30, "maximum": 30 },
+        "yaw_rate": { "description": "rad/s, counter-clockwise positive.", "type": "number", "minimum": -10, "maximum": 10 }
+      }
+    },
+    "mount": {
+      "description": "Sensor position on the ego car in its body frame: metres from the middle of the rear axle on the ground, x forward, y left, z up; angles in degrees.",
+      "type": "object",
+      "required": ["x", "y", "z"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number", "minimum": -20, "maximum": 20 },
+        "y": { "type": "number", "minimum": -5, "maximum": 5 },
+        "z": { "type": "number", "minimum": -2, "maximum": 10 },
+        "roll": { "type": "number", "minimum": -180, "maximum": 180 },
+        "pitch": { "type": "number", "minimum": -90, "maximum": 90 },
+        "yaw": { "type": "number", "minimum": -180, "maximum": 180 }
+      }
+    },
+    "sensor": {
+      "type": "object",
+      "required": ["sensor_id", "name", "mount"],
+      "additionalProperties": false,
+      "properties": {
+        "sensor_id": { "description": "Repeated in the binary frame header.", "type": "integer", "minimum": 1, "maximum": 65535 },
+        "name": {
+          "description": "Sensor type by its CARLA blueprint name, so presets carry over.",
+          "type": "string",
+          "enum": [
+            "sensor.camera.rgb", "sensor.camera.depth", "sensor.camera.semantic_segmentation", "sensor.camera.instance_segmentation",
+            "sensor.lidar.ray_cast", "sensor.lidar.ray_cast_semantic", "sensor.other.radar",
+            "sensor.other.gnss", "sensor.other.imu"
+          ]
+        },
+        "label": { "type": "string", "maxLength": 64 },
+        "mount": { "$ref": "#/$defs/mount" },
+        "rate_hz": { "description": "0: every step (lockstep) or every rendered frame (free run).", "type": "number", "minimum": 0, "maximum": 120 },
+        "encoding": { "description": "Image payload format; raw when absent.", "type": "string", "enum": ["raw", "jpeg", "png"] },
+        "attributes": { "$ref": "#/$defs/sensor_attributes" }
+      }
+    },
+    "sensor_attributes": {
+      "description": "Attributes by their CARLA blueprint names, as numbers. A sensor ignores the ones that do not apply to it.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "image_size_x": { "type": "integer", "minimum": 1, "maximum": 7680 },
+        "image_size_y": { "type": "integer", "minimum": 1, "maximum": 4320 },
+        "fov": { "type": "number", "exclusiveMinimum": 0, "maximum": 360 },
+        "lens_circle_falloff": { "type": "number", "minimum": 0, "maximum": 10 },
+        "lens_circle_multiplier": { "type": "number", "minimum": 0, "maximum": 10 },
+        "lens_k": { "type": "number", "minimum": -10, "maximum": 10 },
+        "lens_kcube": { "type": "number", "minimum": -10, "maximum": 10 },
+        "lens_x_size": { "type": "number", "minimum": 0, "maximum": 1 },
+        "lens_y_size": { "type": "number", "minimum": 0, "maximum": 1 },
+        "exposure_compensation": { "type": "number", "minimum": -10, "maximum": 10 },
+        "motion_blur_intensity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "channels": { "type": "integer", "minimum": 1, "maximum": 256 },
+        "range": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000 },
+        "points_per_second": { "type": "integer", "minimum": 1, "maximum": 10000000 },
+        "rotation_frequency": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
+        "upper_fov": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lower_fov": { "type": "number", "minimum": -90, "maximum": 90 },
+        "horizontal_fov": { "type": "number", "exclusiveMinimum": 0, "maximum": 360 },
+        "vertical_fov": { "type": "number", "exclusiveMinimum": 0, "maximum": 180 },
+        "dropoff_general_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "noise_stddev": { "type": "number", "minimum": 0, "maximum": 10 },
+        "sensor_tick": { "type": "number", "minimum": 0, "maximum": 10 }
+      }
+    },
+    "weather": {
+      "description": "CARLA WeatherParameters names; 0 to 100 unless stated.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cloudiness": { "$ref": "#/$defs/percent" },
+        "precipitation": { "$ref": "#/$defs/percent" },
+        "precipitation_deposits": { "$ref": "#/$defs/percent" },
+        "wind_intensity": { "$ref": "#/$defs/percent" },
+        "fog_density": { "$ref": "#/$defs/percent" },
+        "fog_distance": { "description": "Metres.", "type": "number", "minimum": 0, "maximum": 10000 },
+        "wetness": { "$ref": "#/$defs/percent" }
+      }
+    },
+    "hello": {
+      "description": "First message each way. Rushdun sends it on connecting, with the session token the host gave it; the host answers with its own hello listing the capabilities both sides will use, or with error unauthorized or version and closes.",
+      "type": "object",
+      "required": ["type", "version", "role", "client", "capabilities"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "hello" },
+        "version": { "const": 2 },
+        "role": { "type": "string", "enum": ["rushdun", "host"] },
+        "client": { "type": "string", "pattern": "^[A-Za-z0-9._ -]{1,64}$" },
+        "app_version": { "type": "string", "maxLength": 32 },
+        "capabilities": { "type": "array", "uniqueItems": true, "maxItems": 16, "items": { "$ref": "#/$defs/capability" } },
+        "token": { "description": "Required from Rushdun: the per-session token the host passed in the page address fragment (#token=...). Never sent by the host.", "type": "string", "pattern": "^[A-Za-z0-9_-]{32,128}$" },
+        "dt": { "description": "From the host: the lockstep step, seconds.", "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+      },
+      "if": { "properties": { "role": { "const": "rushdun" } } },
+      "then": { "required": ["token"] },
+      "else": { "not": { "required": ["token"] } }
+    },
+    "ack": {
+      "type": "object",
+      "required": ["type", "id"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "ack" },
+        "id": { "$ref": "#/$defs/request_id" },
+        "origin": {
+          "description": "In the ack to world_load: where the world's (0, 0, 0) lies.",
+          "type": "object",
+          "required": ["lat", "lon"],
+          "additionalProperties": false,
+          "properties": { "lat": { "$ref": "#/$defs/lat" }, "lon": { "$ref": "#/$defs/lon" }, "alt": { "type": "number", "minimum": -500, "maximum": 9000 } }
+        },
+        "attribution": { "description": "Map data attribution the host must keep with exports, recordings and screenshots.", "type": "string", "maxLength": 256 }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": ["type", "code", "message"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "error" },
+        "id": { "$ref": "#/$defs/request_id" },
+        "code": { "type": "string", "enum": ["bad_request", "unauthorized", "version", "unsupported", "not_found", "out_of_range", "busy", "timeout", "internal"] },
+        "message": { "type": "string", "maxLength": 512 }
+      }
+    },
+    "bye": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": { "type": { "const": "bye" }, "reason": { "type": "string", "maxLength": 256 } }
+    },
+    "world_load": {
+      "description": "Host to Rushdun: load an area. Give center and radius_m, or bbox. Answered by ack with origin and attribution once the roads are ready.",
+      "type": "object",
+      "required": ["type", "id"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "world_load" },
+        "id": { "$ref": "#/$defs/request_id" },
+        "center": {
+          "type": "object", "required": ["lat", "lon"], "additionalProperties": false,
+          "properties": { "lat": { "$ref": "#/$defs/lat" }, "lon": { "$ref": "#/$defs/lon" } }
+        },
+        "radius_m": { "type": "number", "minimum": 50, "maximum": 20000 },
+        "bbox": {
+          "type": "object", "required": ["south", "west", "north", "east"], "additionalProperties": false,
+          "properties": { "south": { "$ref": "#/$defs/lat" }, "west": { "$ref": "#/$defs/lon" }, "north": { "$ref": "#/$defs/lat" }, "east": { "$ref": "#/$defs/lon" } }
+        },
+        "map_style": { "type": "string", "enum": ["default", "satellite", "plain"] },
+        "elevation": { "type": "boolean" },
+        "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 }
+      },
+      "oneOf": [
+        { "required": ["center", "radius_m"], "not": { "required": ["bbox"] } },
+        { "required": ["bbox"], "not": { "anyOf": [{ "required": ["center"] }, { "required": ["radius_m"] }] } }
+      ]
+    },
+    "actor_spawn": {
+      "type": "object",
+      "required": ["type", "id", "actor"],
+      "additionalProperties": false,
+      "properties": { "type": { "const": "actor_spawn" }, "id": { "$ref": "#/$defs/request_id" }, "actor": { "$ref": "#/$defs/actor" } }
+    },
+    "actor_update": {
+      "description": "Host to Rushdun, streamed: the newest poses of scripted actors; latest wins, not acknowledged.",
+      "type": "object",
+      "required": ["type", "actors"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "actor_update" },
+        "t": { "$ref": "#/$defs/time_s" },
+        "actors": { "type": "array", "minItems": 1, "maxItems": 500, "items": { "$ref": "#/$defs/actor_motion" } }
+      }
+    },
+    "actor_destroy": {
+      "type": "object",
+      "required": ["type", "id", "actor_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "actor_destroy" },
+        "id": { "$ref": "#/$defs/request_id" },
+        "actor_ids": { "type": "array", "minItems": 1, "maxItems": 500, "uniqueItems": true, "items": { "$ref": "#/$defs/entity_id" } }
+      }
+    },
+    "traffic": {
+      "type": "object",
+      "required": ["type", "id", "density"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "traffic" },
+        "id": { "$ref": "#/$defs/request_id" },
+        "density": { "description": "0: no ambient traffic; 1: the densest Rushdun offers.", "$ref": "#/$defs/unit" },
+        "pedestrians": { "$ref": "#/$defs/unit" },
+        "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": ["type", "id"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "environment" },
+        "id": { "$ref": "#/$defs/request_id" },
+        "time_utc": { "description": "Sets sun and sky for this instant.", "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2})?Z$" },
+        "weather": { "$ref": "#/$defs/weather" },
+        "friction": { "description": "Road friction factor; 1 is dry asphalt.", "type": "number", "minimum": 0, "maximum": 2 },
+        "live": { "description": "true: Rushdun follows its live sun, weather and traffic layers and ignores the fields above.", "type": "boolean" }
+      }
+    },
+    "sensor_config": {
+      "description": "Host to Rushdun: the full sensor set on the ego car; it replaces any earlier set. An empty list removes all sensors.",
+      "type": "object",
+      "required": ["type", "id", "sensors"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "sensor_config" },
+        "id": { "$ref": "#/$defs/request_id" },
+        "sensors": { "type": "array", "maxItems": 32, "items": { "$ref": "#/$defs/sensor" } }
+      }
+    },
+    "ground_truth": {
+      "description": "Rushdun to host: every object within range of the ego car, once per step in lockstep, else at the state rate.",
+      "type": "object",
+      "required": ["type", "t", "objects"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "ground_truth" },
+        "t": { "$ref": "#/$defs/time_s" },
+        "step_id": { "$ref": "#/$defs/step_id" },
+        "objects": { "type": "array", "maxItems": 2000, "items": { "$ref": "#/$defs/ground_truth_object" } }
+      }
+    },
+    "opendrive_request": {
+      "type": "object",
+      "required": ["type", "id"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "opendrive_request" },
+        "id": { "$ref": "#/$defs/request_id" },
+        "elevation": { "type": "boolean" }
+      }
+    },
+    "opendrive": {
+      "description": "Rushdun to host: the roads of the loaded world, in reply to opendrive_request. attribution must stay in every file made from it.",
+      "type": "object",
+      "required": ["type", "id", "format", "attribution", "xodr"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "opendrive" },
+        "id": { "$ref": "#/$defs/request_id" },
+        "format": { "const": "xodr-1.6" },
+        "elevation": { "type": "boolean" },
+        "attribution": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "xodr": { "type": "string", "minLength": 1, "maxLength": 67108864 }
+      }
+    },
+    "control": {
+      "description": "Host to Rushdun: drive Rushdun's own ego car. Rushdun brakes fully and releases the throttle when expires_ms passes without a newer control.",
+      "type": "object",
+      "required": ["type", "steer", "throttle", "brake", "expires_ms"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "control" },
+        "steer": { "description": "-1 full right to 1 full left.", "type": "number", "minimum": -1, "maximum": 1 },
+        "throttle": { "$ref": "#/$defs/unit" },
+        "brake": { "$ref": "#/$defs/unit" },
+        "hand_brake": { "type": "boolean" },
+        "reverse": { "type": "boolean" },
+        "gear": { "type": "integer", "minimum": -1, "maximum": 8 },
+        "expires_ms": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "seq": { "type": "integer", "minimum": 0, "maximum": 4294967295 }
+      }
+    },
+    "state": {
+      "description": "Rushdun to host: its ego car, 20 times a second in free run, once per step in lockstep.",
+      "type": "object",
+      "required": ["type", "version", "t", "ego"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "state" },
+        "version": { "const": 2 },
+        "t": { "$ref": "#/$defs/time_s" },
+        "step_id": { "$ref": "#/$defs/step_id" },
+        "ego": { "$ref": "#/$defs/ego" },
+        "control_source": { "description": "Who drives: the person, Rushdun's own driver, or the host's control (host_expired once it lapsed).", "type": "string", "enum": ["person", "rushdun", "host", "host_expired"] },
+        "lane_offset_m": { "type": "number", "minimum": -20, "maximum": 20 },
+        "heading_error_rad": { "$ref": "#/$defs/yaw" },
+        "lead_gap_m": { "type": "number", "minimum": 0, "maximum": 1000 },
+        "lead_time_gap_s": { "type": "number", "minimum": 0, "maximum": 100 },
+        "ttc_s": { "type": "number", "minimum": 0, "maximum": 1000 },
+        "acc": { "$ref": "#/$defs/assist_state" },
+        "lka": { "$ref": "#/$defs/assist_state" },
+        "aeb": { "$ref": "#/$defs/assist_state" }
+      }
+    },
+    "clock": {
+      "description": "Host to Rushdun: free run (render-paced) or lockstep (the world advances only on step).",
+      "type": "object",
+      "required": ["type", "id", "mode"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "clock" },
+        "id": { "$ref": "#/$defs/request_id" },
+        "mode": { "type": "string", "enum": ["free", "lockstep"] },
+        "dt": { "description": "Fixed world step in seconds; 0.05 when absent.", "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+      }
+    },
+    "step": {
+      "description": "Host to Rushdun, lockstep only: advance the world by dt (the clock's dt when absent). Rushdun sends this step's binary frames, ground_truth and state, then stepped.",
+      "type": "object",
+      "required": ["type", "id", "step_id"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "step" },
+        "id": { "$ref": "#/$defs/request_id" },
+        "step_id": { "$ref": "#/$defs/step_id" },
+        "dt": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+      }
+    },
+    "stepped": {
+      "type": "object",
+      "required": ["type", "id", "step_id", "t", "frames"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "stepped" },
+        "id": { "$ref": "#/$defs/request_id" },
+        "step_id": { "$ref": "#/$defs/step_id" },
+        "t": { "$ref": "#/$defs/time_s" },
+        "frames": { "description": "Binary sensor frames sent for this step before this message.", "type": "integer", "minimum": 0, "maximum": 32 }
+      }
+    },
+    "frame": {
+      "description": "Version 1 mirror message, kept: a host that runs its own physics shows its ego car in Rushdun.",
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "frame" },
+        "t": { "$ref": "#/$defs/time_s" },
+        "run_id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 128 },
+        "ego": {
+          "type": "object", "required": ["x", "y", "yaw"], "additionalProperties": false,
+          "properties": { "x": { "$ref": "#/$defs/metres" }, "y": { "$ref": "#/$defs/metres" }, "z": { "$ref": "#/$defs/metres" }, "yaw": { "$ref": "#/$defs/yaw" }, "v": { "$ref": "#/$defs/speed" } }
+        },
+        "objects": { "type": "array", "maxItems": 2000, "items": { "$ref": "#/$defs/ground_truth_object" } },
+        "level": { "type": "integer", "minimum": 0, "maximum": 5 }
+      }
+    },
+    "fleet": {
+      "description": "Version 1 mirror message, kept: many vehicles at once.",
+      "type": "object",
+      "required": ["type", "vehicles"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "fleet" },
+        "t": { "$ref": "#/$defs/time_s" },
+        "run_id": { "type": "string", "maxLength": 64 },
+        "vehicles": {
+          "type": "array", "maxItems": 500,
+          "items": {
+            "type": "object", "required": ["id", "x", "y"], "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/entity_id" },
+              "name": { "type": "string", "maxLength": 64 },
+              "x": { "$ref": "#/$defs/metres" }, "y": { "$ref": "#/$defs/metres" }, "z": { "$ref": "#/$defs/metres" },
+              "yaw": { "$ref": "#/$defs/yaw" },
+              "speed": { "$ref": "#/$defs/speed" },
+              "class": { "type": "string", "enum": ["car", "sedan", "suv", "pickup", "van", "truck", "bus"] },
+              "level": { "type": "integer", "minimum": 0, "maximum": 5 }
+            }
+          }
+        }
+      }
+    },
+    "link": {
+      "description": "Either way, informative: how well the connection carries the load, as the ROS kit reports it.",
+      "type": "object",
+      "required": ["type", "t", "level"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "link" },
+        "t": { "type": "number", "minimum": 0 },
+        "level": { "type": "string", "enum": ["ok", "yellow", "red"] },
+        "capacity_bps": { "type": ["number", "null"], "minimum": 0 },
+        "demand_bps": { "type": "number", "minimum": 0 },
+        "sent_bps": { "type": "number", "minimum": 0 },
+        "queue_bytes": { "type": "integer", "minimum": 0 },
+        "dropped": { "type": "integer", "minimum": 0 },
+        "dropped_total": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

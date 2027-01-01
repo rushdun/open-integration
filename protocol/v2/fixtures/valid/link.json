@@ -1,0 +1,14 @@
+{
+  "description": "Link report.",
+  "message": {
+    "type": "link",
+    "t": 5,
+    "level": "yellow",
+    "capacity_bps": null,
+    "demand_bps": 39704000,
+    "sent_bps": 39000000,
+    "queue_bytes": 12000,
+    "dropped": 0,
+    "dropped_total": 0
+  }
+}

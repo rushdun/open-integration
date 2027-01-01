@@ -1,0 +1,9 @@
+{
+  "description": "A request id with spaces.",
+  "expect": "does not match",
+  "message": {
+    "type": "clock",
+    "id": "my step",
+    "mode": "lockstep"
+  }
+}

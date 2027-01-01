@@ -1,0 +1,17 @@
+{
+  "description": "Version 1 mirror fleet.",
+  "message": {
+    "type": "fleet",
+    "t": 3.2,
+    "vehicles": [
+      {
+        "id": "carla-24",
+        "x": 30,
+        "y": -2,
+        "yaw": 0.1,
+        "speed": 7,
+        "class": "car"
+      }
+    ]
+  }
+}

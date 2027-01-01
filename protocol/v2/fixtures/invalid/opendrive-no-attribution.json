@@ -1,0 +1,10 @@
+{
+  "description": "OpenDRIVE without attribution.",
+  "expect": "missing \"attribution\"",
+  "message": {
+    "type": "opendrive",
+    "id": "odr-1",
+    "format": "xodr-1.6",
+    "xodr": "<OpenDRIVE/>"
+  }
+}

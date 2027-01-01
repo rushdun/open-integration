@@ -1,0 +1,8 @@
+{
+  "description": "Advance one fixed step.",
+  "message": {
+    "type": "step",
+    "id": "st-2",
+    "step_id": 2
+  }
+}

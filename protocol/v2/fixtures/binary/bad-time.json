@@ -1,0 +1,6 @@
+{
+  "description": "A time that is not a number.",
+  "valid": false,
+  "error": "time",
+  "hex": "52444632010101010100000002000000000000000000f87f020000000200000002000000100000000000ffff00ff00ffff0000ffffffffff"
+}

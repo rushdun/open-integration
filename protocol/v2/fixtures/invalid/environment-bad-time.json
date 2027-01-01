@@ -1,0 +1,9 @@
+{
+  "description": "time_utc without Z.",
+  "expect": "does not match",
+  "message": {
+    "type": "environment",
+    "id": "e",
+    "time_utc": "2027-06-21T18:30:00+02:00"
+  }
+}

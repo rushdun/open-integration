@@ -1,0 +1,13 @@
+{
+  "description": "Latitude out of range.",
+  "expect": "above maximum 90",
+  "message": {
+    "type": "world_load",
+    "id": "w1",
+    "center": {
+      "lat": 95,
+      "lon": 1
+    },
+    "radius_m": 500
+  }
+}

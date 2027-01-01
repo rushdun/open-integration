@@ -1,0 +1,7 @@
+{
+  "description": "Either side says goodbye before closing.",
+  "message": {
+    "type": "bye",
+    "reason": "test run finished"
+  }
+}

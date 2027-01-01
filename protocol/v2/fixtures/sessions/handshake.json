@@ -1,0 +1,100 @@
+{
+  "description": "Rushdun connects with the token; the host answers with the shared capabilities, loads an area and gets its roads.",
+  "token": "k3Jq8uV0dT7xZ2mB5nR9pL4sW1yC6hEa",
+  "steps": [
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "hello",
+        "version": 2,
+        "role": "rushdun",
+        "client": "rushdun-drive",
+        "capabilities": [
+          "world",
+          "actors",
+          "traffic",
+          "environment",
+          "sensors",
+          "binary_frames",
+          "ground_truth",
+          "opendrive",
+          "control",
+          "lockstep",
+          "mirror",
+          "link"
+        ],
+        "token": "k3Jq8uV0dT7xZ2mB5nR9pL4sW1yC6hEa"
+      }
+    },
+    {
+      "from": "host",
+      "message": {
+        "type": "hello",
+        "version": 2,
+        "role": "host",
+        "client": "test-host",
+        "capabilities": [
+          "world",
+          "sensors",
+          "binary_frames",
+          "ground_truth",
+          "control",
+          "lockstep"
+        ],
+        "dt": 0.05
+      }
+    },
+    {
+      "from": "host",
+      "message": {
+        "type": "world_load",
+        "id": "w1",
+        "center": {
+          "lat": 42.2936,
+          "lon": -83.7166
+        },
+        "radius_m": 1500,
+        "elevation": true
+      }
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "ack",
+        "id": "w1",
+        "origin": {
+          "lat": 42.2936,
+          "lon": -83.7166,
+          "alt": 256.4
+        },
+        "attribution": "© OpenStreetMap contributors, ODbL 1.0"
+      }
+    },
+    {
+      "from": "host",
+      "message": {
+        "type": "opendrive_request",
+        "id": "odr-1",
+        "elevation": true
+      }
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "opendrive",
+        "id": "odr-1",
+        "format": "xodr-1.6",
+        "elevation": true,
+        "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+        "xodr": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><OpenDRIVE><header revMajor=\"1\" revMinor=\"6\"/></OpenDRIVE>"
+      }
+    },
+    {
+      "from": "host",
+      "message": {
+        "type": "bye",
+        "reason": "done"
+      }
+    }
+  ]
+}

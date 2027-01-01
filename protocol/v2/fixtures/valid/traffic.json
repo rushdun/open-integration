@@ -1,0 +1,10 @@
+{
+  "description": "Set ambient traffic.",
+  "message": {
+    "type": "traffic",
+    "id": "t1",
+    "density": 0.4,
+    "pedestrians": 0.1,
+    "seed": 7
+  }
+}

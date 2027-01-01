@@ -1,0 +1,9 @@
+{
+  "description": "An error for a request carries its id.",
+  "message": {
+    "type": "error",
+    "id": "s1",
+    "code": "unsupported",
+    "message": "sensor.other.radar is not rendered yet"
+  }
+}

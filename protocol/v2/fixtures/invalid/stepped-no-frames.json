@@ -1,0 +1,10 @@
+{
+  "description": "stepped must count its frames.",
+  "expect": "missing \"frames\"",
+  "message": {
+    "type": "stepped",
+    "id": "st-1",
+    "step_id": 1,
+    "t": 0.05
+  }
+}

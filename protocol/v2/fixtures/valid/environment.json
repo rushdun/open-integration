@@ -1,0 +1,17 @@
+{
+  "description": "Set the time, weather and road friction.",
+  "message": {
+    "type": "environment",
+    "id": "env-1",
+    "time_utc": "2027-06-21T18:30:00Z",
+    "weather": {
+      "cloudiness": 30,
+      "precipitation": 60,
+      "precipitation_deposits": 40,
+      "wind_intensity": 20,
+      "fog_density": 0,
+      "wetness": 70
+    },
+    "friction": 0.7
+  }
+}

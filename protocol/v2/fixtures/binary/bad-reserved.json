@@ -1,0 +1,6 @@
+{
+  "description": "Reserved bytes set.",
+  "valid": false,
+  "error": "reserved",
+  "hex": "524446320101010101000001020000009a9999999999b93f020000000200000002000000100000000000ffff00ff00ffff0000ffffffffff"
+}

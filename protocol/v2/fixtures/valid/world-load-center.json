@@ -1,0 +1,15 @@
+{
+  "description": "Load the area around a point.",
+  "message": {
+    "type": "world_load",
+    "id": "w1",
+    "center": {
+      "lat": 42.2936,
+      "lon": -83.7166
+    },
+    "radius_m": 1500,
+    "map_style": "default",
+    "elevation": true,
+    "seed": 7
+  }
+}

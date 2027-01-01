@@ -1,0 +1,11 @@
+{
+  "description": "The roads, with the attribution that must stay in every file made from them.",
+  "message": {
+    "type": "opendrive",
+    "id": "odr-1",
+    "format": "xodr-1.6",
+    "elevation": true,
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+    "xodr": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><OpenDRIVE><header revMajor=\"1\" revMinor=\"6\"/></OpenDRIVE>"
+  }
+}

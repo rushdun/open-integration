@@ -1,0 +1,10 @@
+{
+  "description": "The step is done; two binary frames were sent for it.",
+  "message": {
+    "type": "stepped",
+    "id": "st-2",
+    "step_id": 2,
+    "t": 0.1,
+    "frames": 2
+  }
+}

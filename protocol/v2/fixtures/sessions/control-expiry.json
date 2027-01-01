@@ -1,0 +1,135 @@
+{
+  "description": "Control lapses: after expires_ms with no newer control Rushdun brakes fully, drops the throttle and reports control_source host_expired. In lockstep, time is simulation time, so 100 ms is two 0.05 s steps.",
+  "token": "k3Jq8uV0dT7xZ2mB5nR9pL4sW1yC6hEa",
+  "dt": 0.05,
+  "steps": [
+    {
+      "from": "host",
+      "message": {
+        "type": "clock",
+        "id": "c1",
+        "mode": "lockstep"
+      }
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "ack",
+        "id": "c1"
+      }
+    },
+    {
+      "from": "host",
+      "message": {
+        "type": "control",
+        "steer": 0,
+        "throttle": 0.5,
+        "brake": 0,
+        "expires_ms": 100,
+        "seq": 1
+      }
+    },
+    {
+      "from": "host",
+      "message": {
+        "type": "step",
+        "id": "st-1",
+        "step_id": 1
+      }
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "state",
+        "version": 2,
+        "t": 0.05,
+        "step_id": 1,
+        "ego": {
+          "x": 0,
+          "y": 0,
+          "yaw": 0,
+          "v": 0.2
+        },
+        "control_source": "host"
+      }
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "stepped",
+        "id": "st-1",
+        "step_id": 1,
+        "t": 0.05,
+        "frames": 0
+      }
+    },
+    {
+      "from": "host",
+      "message": {
+        "type": "step",
+        "id": "st-2",
+        "step_id": 2
+      }
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "state",
+        "version": 2,
+        "t": 0.1,
+        "step_id": 2,
+        "ego": {
+          "x": 0.01,
+          "y": 0,
+          "yaw": 0,
+          "v": 0.4
+        },
+        "control_source": "host"
+      }
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "stepped",
+        "id": "st-2",
+        "step_id": 2,
+        "t": 0.1,
+        "frames": 0
+      }
+    },
+    {
+      "from": "host",
+      "message": {
+        "type": "step",
+        "id": "st-3",
+        "step_id": 3
+      }
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "state",
+        "version": 2,
+        "t": 0.15,
+        "step_id": 3,
+        "ego": {
+          "x": 0.03,
+          "y": 0,
+          "yaw": 0,
+          "v": 0.1
+        },
+        "control_source": "host_expired"
+      }
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "stepped",
+        "id": "st-3",
+        "step_id": 3,
+        "t": 0.15,
+        "frames": 0
+      }
+    }
+  ]
+}

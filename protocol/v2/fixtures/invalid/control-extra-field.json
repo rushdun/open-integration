@@ -1,0 +1,12 @@
+{
+  "description": "Unknown field in control.",
+  "expect": "unknown field \"boost\"",
+  "message": {
+    "type": "control",
+    "steer": 0,
+    "throttle": 0,
+    "brake": 0,
+    "expires_ms": 100,
+    "boost": true
+  }
+}

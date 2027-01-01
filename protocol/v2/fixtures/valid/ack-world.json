@@ -1,0 +1,13 @@
+{
+  "description": "The acknowledgement of world_load names the origin and the map attribution.",
+  "message": {
+    "type": "ack",
+    "id": "w1",
+    "origin": {
+      "lat": 42.2936,
+      "lon": -83.7166,
+      "alt": 256.4
+    },
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0"
+  }
+}

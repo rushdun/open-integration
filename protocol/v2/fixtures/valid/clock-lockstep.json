@@ -1,0 +1,9 @@
+{
+  "description": "Switch to lockstep with the default step.",
+  "message": {
+    "type": "clock",
+    "id": "c1",
+    "mode": "lockstep",
+    "dt": 0.05
+  }
+}

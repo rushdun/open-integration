@@ -1,0 +1,67 @@
+{
+  "description": "A camera with a lens model, a lidar and a radar, named as CARLA blueprints.",
+  "message": {
+    "type": "sensor_config",
+    "id": "s1",
+    "sensors": [
+      {
+        "sensor_id": 1,
+        "name": "sensor.camera.rgb",
+        "label": "front wide",
+        "mount": {
+          "x": 1.9,
+          "y": 0,
+          "z": 1.4,
+          "pitch": -5
+        },
+        "rate_hz": 20,
+        "encoding": "raw",
+        "attributes": {
+          "image_size_x": 1280,
+          "image_size_y": 720,
+          "fov": 100,
+          "lens_circle_falloff": 5,
+          "lens_circle_multiplier": 0,
+          "lens_k": -1,
+          "lens_kcube": 0,
+          "lens_x_size": 0.08,
+          "lens_y_size": 0.08
+        }
+      },
+      {
+        "sensor_id": 2,
+        "name": "sensor.lidar.ray_cast",
+        "mount": {
+          "x": 1.2,
+          "y": 0,
+          "z": 2
+        },
+        "rate_hz": 10,
+        "attributes": {
+          "channels": 64,
+          "range": 120,
+          "points_per_second": 1300000,
+          "rotation_frequency": 10,
+          "upper_fov": 15,
+          "lower_fov": -25
+        }
+      },
+      {
+        "sensor_id": 3,
+        "name": "sensor.other.radar",
+        "mount": {
+          "x": 3.7,
+          "y": 0,
+          "z": 0.5
+        },
+        "rate_hz": 20,
+        "attributes": {
+          "horizontal_fov": 30,
+          "vertical_fov": 10,
+          "range": 200,
+          "points_per_second": 1500
+        }
+      }
+    ]
+  }
+}

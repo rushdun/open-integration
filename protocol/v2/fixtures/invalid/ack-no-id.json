@@ -1,0 +1,7 @@
+{
+  "description": "An ack without id.",
+  "expect": "missing \"id\"",
+  "message": {
+    "type": "ack"
+  }
+}

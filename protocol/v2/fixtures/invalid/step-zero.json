@@ -1,0 +1,9 @@
+{
+  "description": "step_id starts at 1.",
+  "expect": "below minimum 1",
+  "message": {
+    "type": "step",
+    "id": "st-0",
+    "step_id": 0
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "description": "Shorter than the header.",
+  "valid": false,
+  "error": "short",
+  "hex": "524446320101010101000000020000009a999999"
+}

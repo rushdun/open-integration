@@ -1,0 +1,8 @@
+{
+  "description": "Back to free run.",
+  "message": {
+    "type": "clock",
+    "id": "c2",
+    "mode": "free"
+  }
+}

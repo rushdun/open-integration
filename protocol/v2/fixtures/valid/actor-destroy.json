@@ -1,0 +1,10 @@
+{
+  "description": "Remove scripted actors.",
+  "message": {
+    "type": "actor_destroy",
+    "id": "a2",
+    "actor_ids": [
+      "pov-1"
+    ]
+  }
+}

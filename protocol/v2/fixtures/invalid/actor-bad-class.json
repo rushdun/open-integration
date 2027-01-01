@@ -1,0 +1,17 @@
+{
+  "description": "Unknown actor class.",
+  "expect": "must be one of",
+  "message": {
+    "type": "actor_spawn",
+    "id": "a1",
+    "actor": {
+      "id": "x",
+      "cls": "tank",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "yaw": 0
+      }
+    }
+  }
+}

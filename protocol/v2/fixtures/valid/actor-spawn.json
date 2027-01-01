@@ -1,0 +1,36 @@
+{
+  "description": "Spawn a scripted cut-in car with a route.",
+  "message": {
+    "type": "actor_spawn",
+    "id": "a1",
+    "actor": {
+      "id": "pov-1",
+      "cls": "sedan",
+      "pose": {
+        "x": 40,
+        "y": 3.5,
+        "z": 0,
+        "yaw": 0
+      },
+      "v": 13.9,
+      "size": {
+        "l": 4.6,
+        "w": 1.9,
+        "h": 1.5
+      },
+      "paint": "#c0392b",
+      "route": [
+        {
+          "x": 60,
+          "y": 3.5,
+          "v": 13.9
+        },
+        {
+          "x": 80,
+          "y": 0,
+          "v": 12
+        }
+      ]
+    }
+  }
+}

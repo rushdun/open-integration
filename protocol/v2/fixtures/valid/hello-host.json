@@ -1,0 +1,18 @@
+{
+  "description": "The host answers with the capabilities both sides use and the lockstep step.",
+  "message": {
+    "type": "hello",
+    "version": 2,
+    "role": "host",
+    "client": "xil-studio",
+    "app_version": "1.13.0",
+    "capabilities": [
+      "world",
+      "sensors",
+      "binary_frames",
+      "control",
+      "lockstep"
+    ],
+    "dt": 0.05
+  }
+}

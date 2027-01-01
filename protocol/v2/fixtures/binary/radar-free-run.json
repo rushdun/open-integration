@@ -1,0 +1,19 @@
+{
+  "description": "One radar detection (velocity, azimuth, altitude, depth) in free run.",
+  "valid": true,
+  "header": {
+    "version": 1,
+    "kind": 3,
+    "format": 48,
+    "format_name": "vel_az_alt_depth_f32",
+    "flags": 0,
+    "sensor_id": 3,
+    "seq": 9,
+    "t": 0.45,
+    "step_id": 0,
+    "width": 1,
+    "height": 0,
+    "payload_bytes": 16
+  },
+  "hex": "52444632010330000300000009000000cdccccccccccdc3f00000000010000000000000010000000000020c00ad7233c00000000cdcc2242"
+}

@@ -1,0 +1,33 @@
+{
+  "description": "Objects around the ego car for a lockstep step.",
+  "message": {
+    "type": "ground_truth",
+    "t": 0.1,
+    "step_id": 2,
+    "objects": [
+      {
+        "id": "pov-1",
+        "cls": "sedan",
+        "x": 41.4,
+        "y": 3.5,
+        "z": 0,
+        "yaw": 0,
+        "v": 13.9,
+        "l": 4.6,
+        "w": 1.9,
+        "h": 1.5,
+        "lane": 1
+      },
+      {
+        "id": "ped-3",
+        "cls": "pedestrian",
+        "x": 22,
+        "y": -6,
+        "yaw": 1.57,
+        "l": 0.5,
+        "w": 0.5,
+        "h": 1.75
+      }
+    ]
+  }
+}

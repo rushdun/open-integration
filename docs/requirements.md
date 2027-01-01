@@ -80,3 +80,33 @@ Animal models keep their skin and only the animations the apps use (the horse: I
 
 ### AST-27: Apps for the centre screen
 apps/index.json lists apps for the ego car's centre screen: each with a unique id of lower-case letters, digits and dashes (2 to 40), a name of at most 40 characters, an entry and icon that are https addresses or files beside the catalogue (present in the repository), and permissions from vehicle, media, route and location. Apps kept here name their licence and use only the message helper (apps/sdk/rushdun-ihu.js), never the parent page, storage or cookies. apps/README.md describes the fields, the permissions and the messages. Method: T.
+
+### PRO-01: One schema for the live protocol
+protocol/v2/rushdun-live.schema.json (JSON Schema 2020-12) defines every version 2 message of the Rushdun live protocol, one $defs entry per message type selected by "type"; it uses only keywords that tools/protocol/validate.mjs implements, and fixtures/valid holds at least one valid message of every type. Method: T.
+
+### PRO-02: Conformance fixtures
+The valid fixtures pass the schema and every invalid fixture fails it with the problem it names; there are at least 20 invalid fixtures covering the session token, control expiry, requests, sensors, lockstep, worlds and attribution. Method: T.
+
+### PRO-03: Session token
+Rushdun's hello carries the per-session token (32 to 128 characters of letters, digits, - and _) that the host passed in the page address fragment; the host's hello carries none; a wrong token is answered with error unauthorized without id and a close with WebSocket code 1008. Method: T.
+
+### PRO-04: Control expiry
+Every control message to Rushdun's ego car carries expires_ms from 1 to 1000; after it passes without newer control Rushdun brakes and reports control_source host_expired, measured in simulation time in lockstep. Method: T.
+
+### PRO-05: Binary sensor frames
+Sensor images, point clouds and radar detections travel as binary frames with a 40-byte little-endian header (magic RDF2, header version 1, kind, format, lockstep flag, sensor id, sequence, time, step id, width or count, height, payload bytes); a receiver refuses any frame whose fields or sizes disagree, and every format's payload size follows from the header. Method: T.
+
+### PRO-06: Lockstep time
+In lockstep Rushdun advances its world only on step, by the fixed dt (0.05 s unless the clock message gives another), and answers each step with that step's binary frames, ground_truth and state, then stepped with the same id and step_id, t equal to step_id times dt and the count of frames sent; steps do not overlap. Method: T.
+
+### PRO-07: Requests answered once, in order
+Each request from the host (world_load, actor_spawn, actor_destroy, traffic, environment, sensor_config, opendrive_request, clock, step) is answered exactly once and in order by ack, error, opendrive or stepped echoing its id. Method: T.
+
+### PRO-08: Map attribution
+The acknowledgement of world_load and every opendrive message carry the map data attribution that stays with files, recordings and screenshots made from them. Method: T.
+
+### PRO-09: CARLA sensor names
+Sensors are named by CARLA blueprint names and configured with CARLA blueprint attribute names, including the lens model, so existing presets carry over. Method: T.
+
+### PRO-10: Protocol reference
+protocol/v2/README.md describes roles, frames of reference, the handshake and token, requests and errors, every message type, control expiry, lockstep, sensors, the binary header and every format, map data duties and the fixtures. Method: T.

@@ -1,0 +1,22 @@
+{
+  "description": "Unknown sensor attribute.",
+  "expect": "unknown field \"iso\"",
+  "message": {
+    "type": "sensor_config",
+    "id": "s1",
+    "sensors": [
+      {
+        "sensor_id": 1,
+        "name": "sensor.camera.rgb",
+        "mount": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "attributes": {
+          "iso": 100
+        }
+      }
+    ]
+  }
+}

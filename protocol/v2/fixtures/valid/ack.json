@@ -1,0 +1,7 @@
+{
+  "description": "A plain acknowledgement echoes the request id.",
+  "message": {
+    "type": "ack",
+    "id": "env-1"
+  }
+}

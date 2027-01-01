@@ -1,0 +1,7 @@
+{
+  "description": "A message without type.",
+  "expect": "matches none",
+  "message": {
+    "id": "x"
+  }
+}

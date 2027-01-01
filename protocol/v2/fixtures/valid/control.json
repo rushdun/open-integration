@@ -1,0 +1,14 @@
+{
+  "description": "Drive Rushdun's ego car; it brakes when 200 ms pass without a newer control.",
+  "message": {
+    "type": "control",
+    "steer": -0.05,
+    "throttle": 0.3,
+    "brake": 0,
+    "hand_brake": false,
+    "reverse": false,
+    "gear": 1,
+    "expires_ms": 200,
+    "seq": 118
+  }
+}

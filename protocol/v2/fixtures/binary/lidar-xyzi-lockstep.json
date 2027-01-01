@@ -1,0 +1,19 @@
+{
+  "description": "Three lidar points (x, y, z, intensity as float32) in the sensor frame for step 2.",
+  "valid": true,
+  "header": {
+    "version": 1,
+    "kind": 2,
+    "format": 32,
+    "format_name": "xyzi_f32",
+    "flags": 1,
+    "sensor_id": 2,
+    "seq": 2,
+    "t": 0.1,
+    "step_id": 2,
+    "width": 3,
+    "height": 0,
+    "payload_bytes": 48
+  },
+  "hex": "524446320102200102000000020000009a9999999999b93f0200000003000000000000003000000000002041000000000000003f6666663f000020410000803f0000003fcdcc4c3f0000a041000080bfcdcc4c3ecdcccc3e"
+}

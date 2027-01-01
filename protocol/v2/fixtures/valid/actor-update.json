@@ -1,0 +1,18 @@
+{
+  "description": "Stream the newest pose of scripted actors.",
+  "message": {
+    "type": "actor_update",
+    "t": 12.35,
+    "actors": [
+      {
+        "id": "pov-1",
+        "pose": {
+          "x": 61.2,
+          "y": 2.9,
+          "yaw": -0.05
+        },
+        "v": 13.5
+      }
+    ]
+  }
+}
