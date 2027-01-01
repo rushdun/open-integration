@@ -1,0 +1,44 @@
+{
+  "description": "Rushdun's live layers: sun, observed weather, one aircraft and one satellite.",
+  "message": {
+    "type": "live_env",
+    "t": 12.5,
+    "time_utc": "2027-06-21T18:30:12.250Z",
+    "sun": {
+      "azimuth_deg": 281.4,
+      "elevation_deg": 14.2
+    },
+    "weather": {
+      "source": "KARB",
+      "observed_utc": "2027-06-21T18:15Z",
+      "temperature_c": 24.5,
+      "wind_mps": 4.1,
+      "wind_from_deg": 250,
+      "visibility_m": 16000,
+      "cloudiness": 25,
+      "precipitation": 0
+    },
+    "aircraft": [
+      {
+        "id": "a1b2c3",
+        "callsign": "DAL1234",
+        "lat": 42.31,
+        "lon": -83.7,
+        "alt_m": 1830,
+        "track_deg": 95,
+        "speed_mps": 120,
+        "vertical_mps": -4
+      }
+    ],
+    "satellites": [
+      {
+        "id": 25544,
+        "name": "ISS (ZARYA)",
+        "azimuth_deg": 190.5,
+        "elevation_deg": 35.1,
+        "range_km": 640
+      }
+    ],
+    "attribution": "Weather: NOAA Aviation Weather Center; aircraft: ADS-B receivers"
+  }
+}

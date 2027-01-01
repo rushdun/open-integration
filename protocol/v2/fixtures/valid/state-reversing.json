@@ -1,0 +1,15 @@
+{
+  "description": "Rushdun's ego car reversing: speed is negative along the heading.",
+  "message": {
+    "type": "state",
+    "version": 2,
+    "t": 41.2,
+    "ego": {
+      "x": -3.1,
+      "y": 0.4,
+      "yaw": 1.57,
+      "v": -1.2
+    },
+    "control_source": "person"
+  }
+}

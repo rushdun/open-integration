@@ -1,0 +1,16 @@
+{
+  "description": "Only satellites above the horizon are sent.",
+  "expect": "below minimum 0",
+  "message": {
+    "type": "live_env",
+    "t": 1,
+    "time_utc": "2027-06-21T18:30:00Z",
+    "satellites": [
+      {
+        "id": 25544,
+        "azimuth_deg": 10,
+        "elevation_deg": -5
+      }
+    ]
+  }
+}

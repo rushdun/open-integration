@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { schema, validate, decodeFrame, encodeFrame, unhex, FORMATS, HEADER_BYTES } from '../tools/protocol/validate.mjs';
+import { schema, validate, decodeFrame, encodeFrame, unhex, FORMATS, HEADER_BYTES, CAPABILITY_OF, sessionCapabilityErrors } from '../tools/protocol/validate.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const fx = join(root, 'protocol/v2/fixtures');
@@ -161,4 +161,45 @@ test('the protocol reference describes every message, field group and binary for
   for (const [, , name] of Object.values(FORMATS)) assert.ok(doc.includes(`\`${name}\``), `README names format ${name}`);
   for (const c of schema.$defs.capability.enum) assert.ok(doc.includes(`\`${c}\``), `README names capability ${c}`);
   for (const code of schema.$defs.error.properties.code.enum) assert.ok(doc.includes(`\`${code}\``), `README names error ${code}`);
+});
+
+test('after the handshake each side sends only messages of capabilities both agreed on', () => {
+  // @verifies PRO-11
+  for (const [type, cap] of Object.entries(CAPABILITY_OF)) {
+    assert.ok(messageTypes.includes(type), `${type} is a message type`);
+    assert.ok(schema.$defs.capability.enum.includes(cap), `${cap} is a capability`);
+  }
+  for (const c of schema.$defs.capability.enum) if (c !== 'binary_frames') assert.ok(Object.values(CAPABILITY_OF).includes(c), `some message needs ${c}`);
+  for (const s of sessions) assert.deepEqual(sessionCapabilityErrors(s), [], s.name);
+  const hs = structuredClone(sessions.find((s) => s.name === 'handshake'));
+  const host = hs.steps.find((s) => s.message?.role === 'host').message;
+  host.capabilities = host.capabilities.filter((c) => c !== 'opendrive');
+  assert.ok(sessionCapabilityErrors(hs).some((e) => e.includes('opendrive_request') && e.includes('"opendrive"')));
+  host.capabilities.push('teleport');
+  assert.ok(sessionCapabilityErrors(hs).some((e) => e.includes('did not offer')));
+  const ls = structuredClone(sessions.find((s) => s.name === 'lockstep'));
+  const lh = ls.steps.find((s) => s.message?.role === 'host').message;
+  lh.capabilities = lh.capabilities.filter((c) => c !== 'binary_frames');
+  assert.ok(sessionCapabilityErrors(ls).some((e) => e.includes('binary frame')));
+});
+
+test('Rushdun sends its live layers so the host needs no feeds of its own', () => {
+  // @verifies PRO-12
+  const l = schema.$defs.live_env;
+  for (const k of ['sun', 'weather', 'aircraft', 'satellites', 'attribution']) assert.ok(k in l.properties, k);
+  assert.equal(CAPABILITY_OF.live_env, 'live_env');
+  const f = valid.find((x) => x.name === 'live-env').message;
+  assert.deepEqual(validate(f), []);
+  assert.ok(f.attribution.length > 0);
+  assert.ok(sessions.find((s) => s.name === 'handshake').steps.some((s) => s.from === 'rushdun' && s.message?.type === 'live_env'));
+});
+
+test('reported speeds are signed so reversing shows; route targets are not', () => {
+  // @verifies PRO-13
+  assert.ok(schema.$defs.speed.minimum < 0);
+  assert.equal(schema.$defs.target_speed.minimum, 0);
+  assert.equal(schema.$defs.waypoint.properties.v.$ref, '#/$defs/target_speed');
+  assert.equal(schema.$defs.ego.properties.v.$ref, '#/$defs/speed');
+  assert.equal(schema.$defs.ground_truth_object.properties.v.$ref, '#/$defs/speed');
+  assert.ok(valid.find((x) => x.name === 'state-reversing').message.ego.v < 0);
 });

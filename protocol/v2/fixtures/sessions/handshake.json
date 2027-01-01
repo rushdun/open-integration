@@ -1,5 +1,5 @@
 {
-  "description": "Rushdun connects with the token; the host answers with the shared capabilities, loads an area and gets its roads.",
+  "description": "Rushdun connects with the token; the host answers with the capabilities both use, loads an area, receives the live layers and gets its roads. Each message after the hellos belongs to a capability in the host's hello.",
   "token": "k3Jq8uV0dT7xZ2mB5nR9pL4sW1yC6hEa",
   "steps": [
     {
@@ -21,7 +21,8 @@
           "control",
           "lockstep",
           "mirror",
-          "link"
+          "link",
+          "live_env"
         ],
         "token": "k3Jq8uV0dT7xZ2mB5nR9pL4sW1yC6hEa"
       }
@@ -38,8 +39,10 @@
           "sensors",
           "binary_frames",
           "ground_truth",
+          "opendrive",
           "control",
-          "lockstep"
+          "lockstep",
+          "live_env"
         ],
         "dt": 0.05
       }
@@ -68,6 +71,18 @@
           "alt": 256.4
         },
         "attribution": "© OpenStreetMap contributors, ODbL 1.0"
+      }
+    },
+    {
+      "from": "rushdun",
+      "message": {
+        "type": "live_env",
+        "t": 0,
+        "time_utc": "2027-06-21T18:30:00Z",
+        "sun": {
+          "azimuth_deg": 281.4,
+          "elevation_deg": 14.2
+        }
       }
     },
     {

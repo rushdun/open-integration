@@ -21,7 +21,8 @@
           "control",
           "lockstep",
           "mirror",
-          "link"
+          "link",
+          "live_env"
         ],
         "token": "WRONGtokenWRONGtokenWRONGtoken00"
       }

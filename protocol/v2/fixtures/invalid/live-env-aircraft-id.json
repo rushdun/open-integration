@@ -1,0 +1,17 @@
+{
+  "description": "An aircraft id that is not a 24-bit hex address.",
+  "expect": "does not match",
+  "message": {
+    "type": "live_env",
+    "t": 1,
+    "time_utc": "2027-06-21T18:30:00Z",
+    "aircraft": [
+      {
+        "id": "N12345",
+        "lat": 0,
+        "lon": 0,
+        "alt_m": 100
+      }
+    ]
+  }
+}

@@ -110,3 +110,12 @@ Sensors are named by CARLA blueprint names and configured with CARLA blueprint a
 
 ### PRO-10: Protocol reference
 protocol/v2/README.md describes roles, frames of reference, the handshake and token, requests and errors, every message type, control expiry, lockstep, sensors, the binary header and every format, map data duties and the fixtures. Method: T.
+
+### PRO-11: Capabilities agreed in the handshake
+The host's hello lists only capabilities Rushdun's hello offered; after the handshake each side sends only messages whose capability is on that list (tools/protocol/validate.mjs gives each message's capability, binary frames need binary_frames), and a request outside it is answered with error unsupported; the session fixtures follow this rule. Method: T.
+
+### PRO-12: Live environment from Rushdun
+Rushdun sends live_env with the sun position, observed weather with its station and time, aircraft (ICAO address, position, altitude, track, speeds) and satellites above the horizon (NORAD number, azimuth, elevation, range), with the credits of their sources, so a host needs no live feeds of its own. Method: T.
+
+### PRO-13: Signed reported speed
+Speeds Rushdun and the host report (state, ground_truth, actor_update, frame) are signed along the heading, negative when reversing, from -50 to 150 m/s; route target speeds and version 1 fleet speeds are not negative. Method: T.

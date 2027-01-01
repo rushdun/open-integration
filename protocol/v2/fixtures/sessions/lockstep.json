@@ -22,7 +22,8 @@
           "control",
           "lockstep",
           "mirror",
-          "link"
+          "link",
+          "live_env"
         ],
         "token": "k3Jq8uV0dT7xZ2mB5nR9pL4sW1yC6hEa"
       }
@@ -39,8 +40,10 @@
           "sensors",
           "binary_frames",
           "ground_truth",
+          "opendrive",
           "control",
-          "lockstep"
+          "lockstep",
+          "live_env"
         ],
         "dt": 0.05
       }

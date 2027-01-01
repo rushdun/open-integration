@@ -15,7 +15,7 @@ Version 1 (`frame`, `fleet`, `hello`, `control`, `state`, `link`, as the [ROS ki
 ## Frames of reference and units
 
 - World: the ROS map frame. Metres, x east, y north, z up, yaw in radians counter-clockwise from east, in (-pi, pi]. (0, 0, 0) is the `origin` that the acknowledgement of `world_load` gives as latitude, longitude and altitude.
-- Speeds in m/s, times in seconds of simulation time since the world was loaded.
+- Speeds in m/s along the heading; reported speeds (`state`, `ground_truth`, `actor_update`, `frame`) are negative when reversing, route targets and version 1 `fleet` speeds are not. Times in seconds of simulation time since the world was loaded.
 - Sensor mounts: the ego car's body frame, metres from the middle of the rear axle on the ground, x forward, y left, z up, angles in degrees.
 - Points in binary frames: the sensor's own frame, x forward, y left, z up, metres.
 
@@ -25,7 +25,25 @@ Version 1 (`frame`, `fleet`, `hello`, `control`, `state`, `link`, as the [ROS ki
 2. The host compares the token with the one it created for this session, in constant time. On a match it answers with its own `hello` (`role` `host`, no token) listing the capabilities both will use, and the lockstep step `dt`. On a mismatch it sends `error` with code `unauthorized` and no id, closes with WebSocket code 1008 and accepts nothing else on that connection. A `hello` with another version gets `error` code `version`.
 3. Only one Rushdun connection drives at a time; a second gets `busy`.
 
-Capabilities: `world`, `actors`, `traffic`, `environment`, `sensors`, `binary_frames`, `ground_truth`, `opendrive`, `control`, `lockstep`, `mirror` (version 1 `frame` and `fleet`), `link`.
+Capabilities: `world`, `actors`, `traffic`, `environment`, `live_env`, `sensors`, `binary_frames`, `ground_truth`, `opendrive`, `control`, `lockstep`, `mirror` (version 1 `frame` and `fleet`), `link`.
+
+The host's `hello` lists only capabilities Rushdun offered, and that list is what both use. After the handshake each side sends only messages whose capability is on it; a request outside it gets `error` code `unsupported`. `hello`, `ack`, `error`, `bye` and `state` need no capability. Each message's capability:
+
+| Capability | Messages |
+|---|---|
+| `world` | world_load |
+| `actors` | actor_spawn, actor_update, actor_destroy |
+| `traffic` | traffic |
+| `environment` | environment |
+| `live_env` | live_env |
+| `sensors` | sensor_config |
+| `binary_frames` | binary sensor frames |
+| `ground_truth` | ground_truth |
+| `opendrive` | opendrive_request, opendrive |
+| `control` | control |
+| `lockstep` | clock, step, stepped |
+| `mirror` | frame, fleet |
+| `link` | link |
 
 ## Requests and replies
 
@@ -47,6 +65,7 @@ Error codes: `bad_request`, `unauthorized`, `version`, `unsupported`, `not_found
 | `actor_destroy` | host to Rushdun | remove scripted actors |
 | `traffic` | host to Rushdun | ambient traffic and pedestrian density, 0 to 1, with a seed |
 | `environment` | host to Rushdun | time (`time_utc`), weather with CARLA's WeatherParameters names, road `friction`, or `live` layers |
+| `live_env` | Rushdun to host | the live layers Rushdun shows: sun position, observed weather with its station, aircraft and satellites overhead, and their credits; at most once a second, a part absent while its layer is off |
 | `sensor_config` | host to Rushdun | the full sensor set on the ego car, replacing any earlier one |
 | `ground_truth` | Rushdun to host | every object in range: id, class, pose, speed, box and lane |
 | `opendrive_request` | host to Rushdun | ask for the loaded roads, with or without elevation |

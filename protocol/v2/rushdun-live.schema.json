@@ -14,6 +14,7 @@
     { "$ref": "#/$defs/actor_destroy" },
     { "$ref": "#/$defs/traffic" },
     { "$ref": "#/$defs/environment" },
+    { "$ref": "#/$defs/live_env" },
     { "$ref": "#/$defs/sensor_config" },
     { "$ref": "#/$defs/ground_truth" },
     { "$ref": "#/$defs/opendrive_request" },
@@ -41,7 +42,8 @@
     "time_s": { "description": "Simulation time in seconds since the world was loaded.", "type": "number", "minimum": 0 },
     "metres": { "type": "number", "minimum": -1000000, "maximum": 1000000 },
     "yaw": { "description": "Radians, counter-clockwise from east, in (-pi, pi].", "type": "number", "minimum": -3.1416, "maximum": 3.1416 },
-    "speed": { "description": "Metres per second, not negative.", "type": "number", "minimum": 0, "maximum": 150 },
+    "speed": { "description": "Metres per second along the heading; negative when reversing.", "type": "number", "minimum": -50, "maximum": 150 },
+    "target_speed": { "description": "Metres per second, not negative.", "type": "number", "minimum": 0, "maximum": 150 },
     "unit": { "type": "number", "minimum": 0, "maximum": 1 },
     "percent": { "type": "number", "minimum": 0, "maximum": 100 },
     "lat": { "type": "number", "minimum": -90, "maximum": 90 },
@@ -54,7 +56,7 @@
     "assist_state": { "type": "string", "enum": ["off", "standby", "active", "warning", "braking"] },
     "capability": {
       "type": "string",
-      "enum": ["world", "actors", "traffic", "environment", "sensors", "binary_frames", "ground_truth", "opendrive", "control", "lockstep", "mirror", "link"]
+      "enum": ["world", "actors", "traffic", "environment", "sensors", "binary_frames", "ground_truth", "opendrive", "control", "lockstep", "mirror", "link", "live_env"]
     },
     "pose": {
       "type": "object",
@@ -82,7 +84,7 @@
       "type": "object",
       "required": ["x", "y"],
       "additionalProperties": false,
-      "properties": { "x": { "$ref": "#/$defs/metres" }, "y": { "$ref": "#/$defs/metres" }, "v": { "$ref": "#/$defs/speed" } }
+      "properties": { "x": { "$ref": "#/$defs/metres" }, "y": { "$ref": "#/$defs/metres" }, "v": { "$ref": "#/$defs/target_speed" } }
     },
     "actor": {
       "type": "object",
@@ -351,6 +353,70 @@
         "live": { "description": "true: Rushdun follows its live sun, weather and traffic layers and ignores the fields above.", "type": "boolean" }
       }
     },
+    "live_env": {
+      "description": "Rushdun to host: the live layers Rushdun already shows (sun, observed weather, aircraft, satellites), so the host needs no feeds of its own. Sent when a layer changes, at most once a second; a part is absent while its layer is off.",
+      "type": "object",
+      "required": ["type", "t", "time_utc"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "live_env" },
+        "t": { "$ref": "#/$defs/time_s" },
+        "time_utc": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\\.[0-9]{1,3})?)?Z$" },
+        "sun": {
+          "type": "object", "required": ["azimuth_deg", "elevation_deg"], "additionalProperties": false,
+          "properties": {
+            "azimuth_deg": { "description": "Degrees clockwise from north.", "type": "number", "minimum": 0, "maximum": 360 },
+            "elevation_deg": { "description": "Degrees above the horizon; negative below it.", "type": "number", "minimum": -90, "maximum": 90 }
+          }
+        },
+        "weather": {
+          "description": "Observed weather near the world origin, for example from a METAR report.",
+          "type": "object", "required": ["source", "observed_utc"], "additionalProperties": false,
+          "properties": {
+            "source": { "description": "Station or service, for example an airport's ICAO code.", "type": "string", "pattern": "^[A-Za-z0-9._ -]{1,32}$" },
+            "observed_utc": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2})?Z$" },
+            "temperature_c": { "type": "number", "minimum": -90, "maximum": 60 },
+            "wind_mps": { "type": "number", "minimum": 0, "maximum": 120 },
+            "wind_from_deg": { "description": "Direction the wind blows from, degrees clockwise from north.", "type": "number", "minimum": 0, "maximum": 360 },
+            "visibility_m": { "type": "number", "minimum": 0, "maximum": 100000 },
+            "cloudiness": { "$ref": "#/$defs/percent" },
+            "precipitation": { "$ref": "#/$defs/percent" },
+            "fog_density": { "$ref": "#/$defs/percent" }
+          }
+        },
+        "aircraft": {
+          "type": "array", "maxItems": 500,
+          "items": {
+            "type": "object", "required": ["id", "lat", "lon", "alt_m"], "additionalProperties": false,
+            "properties": {
+              "id": { "description": "ICAO 24-bit address in lower-case hex.", "type": "string", "pattern": "^[0-9a-f]{6}$" },
+              "callsign": { "type": "string", "pattern": "^[A-Z0-9 ]{1,8}$" },
+              "lat": { "$ref": "#/$defs/lat" },
+              "lon": { "$ref": "#/$defs/lon" },
+              "alt_m": { "type": "number", "minimum": -500, "maximum": 30000 },
+              "track_deg": { "type": "number", "minimum": 0, "maximum": 360 },
+              "speed_mps": { "type": "number", "minimum": 0, "maximum": 1000 },
+              "vertical_mps": { "type": "number", "minimum": -200, "maximum": 200 }
+            }
+          }
+        },
+        "satellites": {
+          "description": "Satellites above the horizon, seen from the world origin.",
+          "type": "array", "maxItems": 200,
+          "items": {
+            "type": "object", "required": ["id", "azimuth_deg", "elevation_deg"], "additionalProperties": false,
+            "properties": {
+              "id": { "description": "NORAD catalogue number.", "type": "integer", "minimum": 1, "maximum": 999999999 },
+              "name": { "type": "string", "maxLength": 64 },
+              "azimuth_deg": { "type": "number", "minimum": 0, "maximum": 360 },
+              "elevation_deg": { "type": "number", "minimum": 0, "maximum": 90 },
+              "range_km": { "type": "number", "minimum": 0, "maximum": 100000 }
+            }
+          }
+        },
+        "attribution": { "description": "Credit lines of the data sources, kept with recordings and screenshots.", "type": "string", "maxLength": 512 }
+      }
+    },
     "sensor_config": {
       "description": "Host to Rushdun: the full sensor set on the ego car; it replaces any earlier set. An empty list removes all sensors.",
       "type": "object",
@@ -509,7 +575,7 @@
               "name": { "type": "string", "maxLength": 64 },
               "x": { "$ref": "#/$defs/metres" }, "y": { "$ref": "#/$defs/metres" }, "z": { "$ref": "#/$defs/metres" },
               "yaw": { "$ref": "#/$defs/yaw" },
-              "speed": { "$ref": "#/$defs/speed" },
+              "speed": { "$ref": "#/$defs/target_speed" },
               "class": { "type": "string", "enum": ["car", "sedan", "suv", "pickup", "van", "truck", "bus"] },
               "level": { "type": "integer", "minimum": 0, "maximum": 5 }
             }

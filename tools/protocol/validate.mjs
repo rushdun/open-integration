@@ -107,6 +107,33 @@ export function validate(v, s = schema, root = schema, path = '$') {
   return errs;
 }
 
+// The capability a message belongs to. After the handshake either side sends only messages whose
+// capability is in the host's hello (the set both use); hello, ack, error, bye and state need none.
+export const CAPABILITY_OF = {
+  world_load: 'world', actor_spawn: 'actors', actor_update: 'actors', actor_destroy: 'actors', traffic: 'traffic',
+  environment: 'environment', live_env: 'live_env', sensor_config: 'sensors', ground_truth: 'ground_truth',
+  opendrive_request: 'opendrive', opendrive: 'opendrive', control: 'control', clock: 'lockstep', step: 'lockstep',
+  stepped: 'lockstep', frame: 'mirror', fleet: 'mirror', link: 'link',
+};
+
+// Capability problems in a recorded session ({steps: [{from, message | binary | close}]}); empty
+// when every message after the hellos belongs to a capability both sides agreed on. A session
+// without the two hellos (a fragment) is not checked.
+export function sessionCapabilityErrors(session) {
+  const steps = session.steps ?? [];
+  const rd = steps.find((s) => s.message?.type === 'hello' && s.message.role === 'rushdun')?.message;
+  const host = steps.find((s) => s.message?.type === 'hello' && s.message.role === 'host')?.message;
+  if (!rd || !host) return [];
+  const errs = [];
+  const agreed = new Set(host.capabilities);
+  for (const c of agreed) if (!rd.capabilities.includes(c)) errs.push(`host agreed to "${c}", which Rushdun did not offer`);
+  steps.forEach((s, i) => {
+    const cap = s.binary ? 'binary_frames' : CAPABILITY_OF[s.message?.type];
+    if (cap && !agreed.has(cap)) errs.push(`step ${i} (${s.binary ? 'binary frame' : s.message.type}) needs capability "${cap}", which the host's hello does not list`);
+  });
+  return errs;
+}
+
 // Binary sensor frame header, little-endian, 40 bytes; payload follows.
 export const HEADER_BYTES = 40;
 export const MAX_PAYLOAD_BYTES = 64 * 1024 * 1024;
