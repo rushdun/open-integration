@@ -1,0 +1,113 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "quaternius-suv",
+ "name": "SUV",
+ "kind": "suv",
+ "class": "vehicle",
+ "source": "https://quaternius.com/packs/cars.html",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Quaternius",
+ "sourcePage": "https://quaternius.com/packs/cars.html",
+ "licenseChecked": "2027-01-02",
+ "creditRequired": false,
+ "attribution": "Cars Pack models by Quaternius (quaternius.com), CC0 1.0; credit is optional.",
+ "paint": {
+  "material": "paint",
+  "colour": [
+   0.5585,
+   0.5585,
+   0.5585
+  ],
+  "shade": false
+ },
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 4.75,
+  "width": 1.92,
+  "height": 1.75,
+  "wheelbase": 2.898,
+  "trackFront": 1.396,
+  "trackRear": 1.445,
+  "wheelRadius": 0.375
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.698,
+    0.375,
+    -1.449
+   ],
+   "radius": 0.375
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.698,
+    0.375,
+    -1.449
+   ],
+   "radius": 0.375
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.723,
+    0.375,
+    1.449
+   ],
+   "radius": 0.375
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.723,
+    0.375,
+    1.449
+   ],
+   "radius": 0.375
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "quaternius-suv.lod0.glb",
+   "triangles": 3294,
+   "budget": 8000,
+   "bytes": 55168,
+   "sha256": "e8f0655f5a70942634da7416bcf3aad88a42760af7a51ff81fe36559f664535f",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "quaternius-suv.lod1.glb",
+   "triangles": 3235,
+   "budget": 3300,
+   "bytes": 54808,
+   "sha256": "21073eedf4f1ef4bbbaa4358e5a2bc85346eda5c1ee1c3088956ee1e80ba2fc8",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "quaternius-suv.lod2.glb",
+   "triangles": 1408,
+   "budget": 1500,
+   "bytes": 30928,
+   "sha256": "bdb1eb7397d93bce5ebc25500a388aebc5e3530cdb377c9116af5e8555873c6e",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "permissive"
+  }
+ ],
+ "sourceFile": {
+  "path": "OBJ/SUV.obj",
+  "url": "https://drive.google.com/file/d/1_26j_0vooPFidwFSlHRWlF1ifphQZemK/view",
+  "sha256": "411a23e66d905b861c3d9957ae364fa2711fe9a4ac0c1e9f77920d800fbbf4dd"
+ }
+}

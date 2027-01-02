@@ -1285,6 +1285,499 @@
    "sourcePage": "https://www.kenney.nl/assets/car-kit",
    "creditRequired": false,
    "attribution": "Car Kit models by Kenney (www.kenney.nl), CC0 1.0; credit is optional."
+  },
+  {
+   "id": "quaternius-coupe",
+   "name": "Coupe",
+   "kind": "sedan",
+   "class": "vehicle",
+   "files": [
+    "quaternius-coupe/quaternius-coupe.lod0.glb",
+    "quaternius-coupe/quaternius-coupe.lod1.glb",
+    "quaternius-coupe/quaternius-coupe.lod2.glb"
+   ],
+   "triangles": [
+    3148,
+    2944,
+    1417
+   ],
+   "bytes": [
+    59436,
+    56988,
+    34872
+   ],
+   "sha256": [
+    "ea664a4eecc6a09792f45b67dae8cf9b442302f6dfa42be9654b13d32748f497",
+    "d08de07cc84b5058a7c8fcdce261c89a16a7c62ae8b4aac6a0a6e6d36d5ea428",
+    "76699b3433e2dca40584240797133f446b12e1a91d141382afac68a05af88e95"
+   ],
+   "sidecar": "quaternius-coupe/quaternius-coupe.json",
+   "dimensions": {
+    "length": 4.45,
+    "width": 1.88,
+    "height": 1.3,
+    "wheelbase": 2.841,
+    "trackFront": 1.457,
+    "trackRear": 1.409,
+    "wheelRadius": 0.303
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.303
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.303
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.303
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.303
+    }
+   ],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     0.5488,
+     0.5488,
+     0.5488
+    ],
+    "shade": false
+   },
+   "license": "CC0-1.0",
+   "author": "Quaternius",
+   "sourcePage": "https://quaternius.com/packs/cars.html",
+   "creditRequired": false,
+   "attribution": "Cars Pack models by Quaternius (quaternius.com), CC0 1.0; credit is optional.",
+   "sourceFile": {
+    "path": "OBJ/SportsCar2.obj",
+    "url": "https://drive.google.com/file/d/1o9cgFWD966s-EZ2dILZH7Yig3yNkGR3C/view",
+    "sha256": "57dcbb4807ae0bb673b0cb122022b1f2818d0351a7b420365a969d0f0cd28b96"
+   }
+  },
+  {
+   "id": "quaternius-hatchback",
+   "name": "Hatchback",
+   "kind": "sedan",
+   "class": "vehicle",
+   "files": [
+    "quaternius-hatchback/quaternius-hatchback.lod0.glb",
+    "quaternius-hatchback/quaternius-hatchback.lod1.glb",
+    "quaternius-hatchback/quaternius-hatchback.lod2.glb"
+   ],
+   "triangles": [
+    3124,
+    2953,
+    1413
+   ],
+   "bytes": [
+    60340,
+    59112,
+    34544
+   ],
+   "sha256": [
+    "661803fe151ce1c88874058776c51dafd014784cbe5ff0fe72f9b2cc067b54a2",
+    "abe27739607a21967149a9f7f0f4e5266afe3291bd0e68e71ab30c7a64d83bdd",
+    "55f54b10a4b0a5196a50187b06672d8268211ef4ab9b107e63fd69549c6ce67f"
+   ],
+   "sidecar": "quaternius-hatchback/quaternius-hatchback.json",
+   "dimensions": {
+    "length": 4.05,
+    "width": 1.75,
+    "height": 1.48,
+    "wheelbase": 2.442,
+    "trackFront": 1.406,
+    "trackRear": 1.406,
+    "wheelRadius": 0.32
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.32
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.32
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.32
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.32
+    }
+   ],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     0.4589,
+     0.5479,
+     0.64
+    ],
+    "shade": false
+   },
+   "license": "CC0-1.0",
+   "author": "Quaternius",
+   "sourcePage": "https://quaternius.com/packs/cars.html",
+   "creditRequired": false,
+   "attribution": "Cars Pack models by Quaternius (quaternius.com), CC0 1.0; credit is optional.",
+   "sourceFile": {
+    "path": "OBJ/NormalCar2.obj",
+    "url": "https://drive.google.com/file/d/1Msv8m0vli0YGLLEHIx_ojM6grpmD_ygz/view",
+    "sha256": "e845d737c7ff467c55910d68b8fd853578e5de23a2f7f978e1bede3417d95d7e"
+   }
+  },
+  {
+   "id": "quaternius-police",
+   "name": "Police car",
+   "kind": "police",
+   "class": "vehicle",
+   "files": [
+    "quaternius-police/quaternius-police.lod0.glb",
+    "quaternius-police/quaternius-police.lod1.glb",
+    "quaternius-police/quaternius-police.lod2.glb"
+   ],
+   "triangles": [
+    3232,
+    2964,
+    1408
+   ],
+   "bytes": [
+    63276,
+    57656,
+    36220
+   ],
+   "sha256": [
+    "aa09b5fefd9dc94d47126ca90a9502e73e118ac9b2ca7a002ddb0a37ad8526a3",
+    "0eb5d3ee7a2efe5924f2e2b05516dcfeea06457eba01961cc917076407bcb846",
+    "6e89958b543963b5cd1d24381349a505e9dc78e1d770ea65c195d9193850504a"
+   ],
+   "sidecar": "quaternius-police/quaternius-police.json",
+   "dimensions": {
+    "length": 4.9,
+    "width": 1.9,
+    "height": 1.6,
+    "wheelbase": 3.015,
+    "trackFront": 1.522,
+    "trackRear": 1.472,
+    "wheelRadius": 0.356
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.356
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.356
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.356
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.356
+    }
+   ],
+   "license": "CC0-1.0",
+   "author": "Quaternius",
+   "sourcePage": "https://quaternius.com/packs/cars.html",
+   "creditRequired": false,
+   "attribution": "Cars Pack models by Quaternius (quaternius.com), CC0 1.0; credit is optional.",
+   "sourceFile": {
+    "path": "OBJ/Cop.obj",
+    "url": "https://drive.google.com/file/d/1acEdJqBQMZn0z3yBGPHbbqtk4Kk4UhNT/view",
+    "sha256": "37cee9ccfa0d463a245dddf46a918f16d6dea694fa49881cf235908aa98f1787"
+   }
+  },
+  {
+   "id": "quaternius-sedan",
+   "name": "Sedan",
+   "kind": "sedan",
+   "class": "vehicle",
+   "files": [
+    "quaternius-sedan/quaternius-sedan.lod0.glb",
+    "quaternius-sedan/quaternius-sedan.lod1.glb",
+    "quaternius-sedan/quaternius-sedan.lod2.glb"
+   ],
+   "triangles": [
+    2954,
+    2889,
+    1367
+   ],
+   "bytes": [
+    56180,
+    55776,
+    20124
+   ],
+   "sha256": [
+    "ccf4b3b39b5644b14d98ecb7b49b1e55f542f5a70d6e823ab121bfade40c0268",
+    "cac8856a716a993e65bfa36d95eb0fde54b3337cf76bf384320d428cf0884425",
+    "d8ee2e9844a09fb8315d63f23551c483891dcc6a8ca71dc4f3f8408e2556e97e"
+   ],
+   "sidecar": "quaternius-sedan/quaternius-sedan.json",
+   "dimensions": {
+    "length": 4.7,
+    "width": 1.82,
+    "height": 1.45,
+    "wheelbase": 2.716,
+    "trackFront": 1.389,
+    "trackRear": 1.386,
+    "wheelRadius": 0.323
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.323
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.323
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.323
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.323
+    }
+   ],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     0.2783,
+     0.4317,
+     0.64
+    ],
+    "shade": false
+   },
+   "license": "CC0-1.0",
+   "author": "Quaternius",
+   "sourcePage": "https://quaternius.com/packs/cars.html",
+   "creditRequired": false,
+   "attribution": "Cars Pack models by Quaternius (quaternius.com), CC0 1.0; credit is optional.",
+   "sourceFile": {
+    "path": "OBJ/NormalCar1.obj",
+    "url": "https://drive.google.com/file/d/1dfatafHMRRxI3WE5srluI4Y4WD72pCD6/view",
+    "sha256": "02fc7baaa6ea489a1f05c02fd5ef712e78e727f41761ede446cc19d300b442d5"
+   }
+  },
+  {
+   "id": "quaternius-sports-sedan",
+   "name": "Sports sedan",
+   "kind": "sedan",
+   "class": "vehicle",
+   "files": [
+    "quaternius-sports-sedan/quaternius-sports-sedan.lod0.glb",
+    "quaternius-sports-sedan/quaternius-sports-sedan.lod1.glb",
+    "quaternius-sports-sedan/quaternius-sports-sedan.lod2.glb"
+   ],
+   "triangles": [
+    3078,
+    2922,
+    1415
+   ],
+   "bytes": [
+    58432,
+    57368,
+    33456
+   ],
+   "sha256": [
+    "3bc42f99fa666b98151d6ead68f9be2118315cb5b8fb05a315289c3193e4cc3c",
+    "db1e931fe6b19a1e0f04ff31369f09a46911792d6b55f794b2fa07083d5a8836",
+    "9296801da935e78f724160fc3a7d5e83b88144a8e69dbdee71fa2e05c4bed40d"
+   ],
+   "sidecar": "quaternius-sports-sedan/quaternius-sports-sedan.json",
+   "dimensions": {
+    "length": 4.5,
+    "width": 1.88,
+    "height": 1.3,
+    "wheelbase": 2.77,
+    "trackFront": 1.494,
+    "trackRear": 1.437,
+    "wheelRadius": 0.292
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.292
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.292
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.292
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.292
+    }
+   ],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     0.6393,
+     0.266,
+     0.0856
+    ],
+    "shade": false
+   },
+   "license": "CC0-1.0",
+   "author": "Quaternius",
+   "sourcePage": "https://quaternius.com/packs/cars.html",
+   "creditRequired": false,
+   "attribution": "Cars Pack models by Quaternius (quaternius.com), CC0 1.0; credit is optional.",
+   "sourceFile": {
+    "path": "OBJ/SportsCar.obj",
+    "url": "https://drive.google.com/file/d/1P1VFc7M7OTUqcyOudeCIFF6lMK1riUGO/view",
+    "sha256": "57493fd349a98d07a7a2246ad3a5620cf244db8b13d912eee9c25885e5f375fb"
+   }
+  },
+  {
+   "id": "quaternius-suv",
+   "name": "SUV",
+   "kind": "suv",
+   "class": "vehicle",
+   "files": [
+    "quaternius-suv/quaternius-suv.lod0.glb",
+    "quaternius-suv/quaternius-suv.lod1.glb",
+    "quaternius-suv/quaternius-suv.lod2.glb"
+   ],
+   "triangles": [
+    3294,
+    3235,
+    1408
+   ],
+   "bytes": [
+    55168,
+    54808,
+    30928
+   ],
+   "sha256": [
+    "e8f0655f5a70942634da7416bcf3aad88a42760af7a51ff81fe36559f664535f",
+    "21073eedf4f1ef4bbbaa4358e5a2bc85346eda5c1ee1c3088956ee1e80ba2fc8",
+    "bdb1eb7397d93bce5ebc25500a388aebc5e3530cdb377c9116af5e8555873c6e"
+   ],
+   "sidecar": "quaternius-suv/quaternius-suv.json",
+   "dimensions": {
+    "length": 4.75,
+    "width": 1.92,
+    "height": 1.75,
+    "wheelbase": 2.898,
+    "trackFront": 1.396,
+    "trackRear": 1.445,
+    "wheelRadius": 0.375
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.375
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.375
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.375
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.375
+    }
+   ],
+   "paint": {
+    "material": "paint",
+    "colour": [
+     0.5585,
+     0.5585,
+     0.5585
+    ],
+    "shade": false
+   },
+   "license": "CC0-1.0",
+   "author": "Quaternius",
+   "sourcePage": "https://quaternius.com/packs/cars.html",
+   "creditRequired": false,
+   "attribution": "Cars Pack models by Quaternius (quaternius.com), CC0 1.0; credit is optional.",
+   "sourceFile": {
+    "path": "OBJ/SUV.obj",
+    "url": "https://drive.google.com/file/d/1_26j_0vooPFidwFSlHRWlF1ifphQZemK/view",
+    "sha256": "411a23e66d905b861c3d9957ae364fa2711fe9a4ac0c1e9f77920d800fbbf4dd"
+   }
+  },
+  {
+   "id": "quaternius-taxi",
+   "name": "Taxi",
+   "kind": "taxi",
+   "class": "vehicle",
+   "files": [
+    "quaternius-taxi/quaternius-taxi.lod0.glb",
+    "quaternius-taxi/quaternius-taxi.lod1.glb",
+    "quaternius-taxi/quaternius-taxi.lod2.glb"
+   ],
+   "triangles": [
+    3278,
+    2842,
+    1408
+   ],
+   "bytes": [
+    60640,
+    55616,
+    32072
+   ],
+   "sha256": [
+    "180e213d601b93cffca4978837882f7c4af7118c657cdf5792ccf36ebe8d306c",
+    "4aa853202f319ed31b1b81d2d30e101ef511dc63d679bcbfc7361718eab8cc4a",
+    "a719a1a8c48c81ba2888981cc3c3b4afd0393653c1878934e40553d930bc0735"
+   ],
+   "sidecar": "quaternius-taxi/quaternius-taxi.json",
+   "dimensions": {
+    "length": 4.7,
+    "width": 1.82,
+    "height": 1.52,
+    "wheelbase": 2.716,
+    "trackFront": 1.389,
+    "trackRear": 1.386,
+    "wheelRadius": 0.304
+   },
+   "wheels": [
+    {
+     "node": "wheel_fl",
+     "radius": 0.304
+    },
+    {
+     "node": "wheel_fr",
+     "radius": 0.304
+    },
+    {
+     "node": "wheel_rl",
+     "radius": 0.304
+    },
+    {
+     "node": "wheel_rr",
+     "radius": 0.304
+    }
+   ],
+   "license": "CC0-1.0",
+   "author": "Quaternius",
+   "sourcePage": "https://quaternius.com/packs/cars.html",
+   "creditRequired": false,
+   "attribution": "Cars Pack models by Quaternius (quaternius.com), CC0 1.0; credit is optional.",
+   "sourceFile": {
+    "path": "OBJ/Taxi.obj",
+    "url": "https://drive.google.com/file/d/1UMriCC_JWsDfpTh5tBjQdhAj9_lJeuR2/view",
+    "sha256": "acd42602a7e4aada3efb35a54f835d4aa1a2ce2f30f956c641c6e228d582af0e"
+   }
   }
  ]
 }

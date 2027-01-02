@@ -1,0 +1,604 @@
+{
+ "format": "drive-people-models",
+ "version": 1,
+ "models": [
+  {
+   "id": "quaternius-man-casual",
+   "name": "Man, casual",
+   "kind": "pedestrian",
+   "class": "pedestrian",
+   "figure": "man",
+   "file": "quaternius-man-casual/quaternius-man-casual.glb",
+   "triangles": 5776,
+   "bytes": 286308,
+   "sha256": "3994c7cbcb13a9061297136c281727008df27b763cff838a991764a952175801",
+   "height": 1.811,
+   "stature": 1.78,
+   "scale": 0.97495,
+   "size": {
+    "width": 1.633,
+    "depth": 0.443,
+    "pose": "rest (arms out)"
+   },
+   "forward": "+z",
+   "animations": [
+    {
+     "name": "Idle",
+     "duration": 1.667
+    },
+    {
+     "name": "Walk",
+     "duration": 1.333,
+     "speed": 1.31
+    },
+    {
+     "name": "Run",
+     "duration": 0.8,
+     "speed": 3.01
+    }
+   ],
+   "materials": {
+    "skin": "Skin",
+    "hair": [
+     "Hair"
+    ],
+    "all": [
+     "Skin",
+     "LightBrown",
+     "Red_Dark",
+     "White",
+     "Skin_Darker",
+     "Eyebrows",
+     "Hair",
+     "Eye",
+     "LightBlue"
+    ]
+   },
+   "sourceUnits": {
+    "height": 1.857,
+    "stature": 1.826
+   },
+   "license": "CC0 1.0",
+   "author": "Quaternius",
+   "sourcePage": "https://quaternius.com/packs/ultimatemodularcharacters.html",
+   "attribution": "Pedestrians from Quaternius's Ultimate Modular Men Pack (https://quaternius.com/packs/ultimatemodularcharacters.html), CC0 1.0; animations kept: Idle, Walk, Run; scaled and compressed by Abdul, Hashim."
+  },
+  {
+   "id": "quaternius-man-hoodie",
+   "name": "Man, hoodie",
+   "kind": "pedestrian",
+   "class": "pedestrian",
+   "figure": "man",
+   "file": "quaternius-man-hoodie/quaternius-man-hoodie.glb",
+   "triangles": 6206,
+   "bytes": 297312,
+   "sha256": "16e6fb8764f95038632789339d0c4704810e8f2a9d5e1a17a9a3dac23aed94eb",
+   "height": 1.803,
+   "stature": 1.76,
+   "scale": 0.96399,
+   "size": {
+    "width": 1.615,
+    "depth": 0.364,
+    "pose": "rest (arms out)"
+   },
+   "forward": "+z",
+   "animations": [
+    {
+     "name": "Idle",
+     "duration": 1.667
+    },
+    {
+     "name": "Walk",
+     "duration": 1.333,
+     "speed": 1.29
+    },
+    {
+     "name": "Run",
+     "duration": 0.8,
+     "speed": 2.97
+    }
+   ],
+   "materials": {
+    "skin": "Skin",
+    "hair": [
+     "Hair"
+    ],
+    "all": [
+     "Skin",
+     "Purple",
+     "White",
+     "Eyebrows",
+     "Eye",
+     "Hair",
+     "LightBlue"
+    ]
+   },
+   "sourceUnits": {
+    "height": 1.866,
+    "stature": 1.826
+   },
+   "license": "CC0 1.0",
+   "author": "Quaternius",
+   "sourcePage": "https://quaternius.com/packs/ultimatemodularcharacters.html",
+   "attribution": "Pedestrians from Quaternius's Ultimate Modular Men Pack (https://quaternius.com/packs/ultimatemodularcharacters.html), CC0 1.0; animations kept: Idle, Walk, Run; scaled and compressed by Abdul, Hashim."
+  },
+  {
+   "id": "quaternius-man-suit",
+   "name": "Man, suit",
+   "kind": "pedestrian",
+   "class": "pedestrian",
+   "figure": "man",
+   "file": "quaternius-man-suit/quaternius-man-suit.glb",
+   "triangles": 6634,
+   "bytes": 305696,
+   "sha256": "97bae7a5257bee0e78cc15ae1c21cec057f3636644413875cd2292408d22ed97",
+   "height": 1.831,
+   "stature": 1.8,
+   "scale": 0.9859,
+   "size": {
+    "width": 1.652,
+    "depth": 0.366,
+    "pose": "rest (arms out)"
+   },
+   "forward": "+z",
+   "animations": [
+    {
+     "name": "Idle",
+     "duration": 1.667
+    },
+    {
+     "name": "Walk",
+     "duration": 1.333,
+     "speed": 1.32
+    },
+    {
+     "name": "Run",
+     "duration": 0.8,
+     "speed": 3.04
+    }
+   ],
+   "removed": [
+    "Pistol"
+   ],
+   "materials": {
+    "skin": "Skin",
+    "hair": [
+     "Hair"
+    ],
+    "all": [
+     "Black",
+     "Skin",
+     "Tie",
+     "Suit",
+     "White",
+     "Eyebrows",
+     "Hair",
+     "Eye"
+    ]
+   },
+   "sourceUnits": {
+    "height": 1.856,
+    "stature": 1.826
+   },
+   "license": "CC0 1.0",
+   "author": "Quaternius",
+   "sourcePage": "https://quaternius.com/packs/ultimatemodularcharacters.html",
+   "attribution": "Pedestrians from Quaternius's Ultimate Modular Men Pack (https://quaternius.com/packs/ultimatemodularcharacters.html), CC0 1.0; animations kept: Idle, Walk, Run; scaled and compressed by Abdul, Hashim."
+  },
+  {
+   "id": "quaternius-man-worker",
+   "name": "Man, work clothes",
+   "kind": "pedestrian",
+   "class": "pedestrian",
+   "figure": "man",
+   "file": "quaternius-man-worker/quaternius-man-worker.glb",
+   "triangles": 5240,
+   "bytes": 280532,
+   "sha256": "d81d7bc45744ba30164e8d19db5a8f7a010885a127901fdb32e836297dbd89ae",
+   "height": 1.873,
+   "stature": 1.77,
+   "scale": 1.00335,
+   "size": {
+    "width": 1.681,
+    "depth": 0.391,
+    "pose": "rest (arms out)"
+   },
+   "forward": "+z",
+   "animations": [
+    {
+     "name": "Idle",
+     "duration": 1.667
+    },
+    {
+     "name": "Walk",
+     "duration": 1.333,
+     "speed": 1.35
+    },
+    {
+     "name": "Run",
+     "duration": 0.8,
+     "speed": 3.09
+    }
+   ],
+   "materials": {
+    "skin": "Skin",
+    "hair": [],
+    "all": [
+     "Skin",
+     "Worker_Yellow",
+     "Worker_Vest",
+     "LightBrown",
+     "Grey",
+     "Black",
+     "Eyebrows",
+     "Moustache",
+     "Eye",
+     "Brown",
+     "Brown2"
+    ]
+   },
+   "sourceUnits": {
+    "height": 1.863,
+    "stature": 1.764
+   },
+   "license": "CC0 1.0",
+   "author": "Quaternius",
+   "sourcePage": "https://quaternius.com/packs/ultimatemodularcharacters.html",
+   "attribution": "Pedestrians from Quaternius's Ultimate Modular Men Pack (https://quaternius.com/packs/ultimatemodularcharacters.html), CC0 1.0; animations kept: Idle, Walk, Run; scaled and compressed by Abdul, Hashim."
+  },
+  {
+   "id": "quaternius-man-beach",
+   "name": "Man, summer clothes",
+   "kind": "pedestrian",
+   "class": "pedestrian",
+   "figure": "man",
+   "file": "quaternius-man-beach/quaternius-man-beach.glb",
+   "triangles": 6578,
+   "bytes": 305952,
+   "sha256": "8a7980bd616a726c25f643c2eee5c0c2aa17b295ecfb9eaa6f8c807650e4d614",
+   "height": 1.805,
+   "stature": 1.75,
+   "scale": 0.95852,
+   "size": {
+    "width": 1.606,
+    "depth": 0.359,
+    "pose": "rest (arms out)"
+   },
+   "forward": "+z",
+   "animations": [
+    {
+     "name": "Idle",
+     "duration": 1.667
+    },
+    {
+     "name": "Walk",
+     "duration": 1.333,
+     "speed": 1.29
+    },
+    {
+     "name": "Run",
+     "duration": 0.8,
+     "speed": 2.96
+    }
+   ],
+   "materials": {
+    "skin": "Skin",
+    "hair": [
+     "Hair"
+    ],
+    "all": [
+     "Skin",
+     "LightBrown",
+     "Red_Dark",
+     "Eyebrows",
+     "Eye",
+     "Hair",
+     "Earrings",
+     "White"
+    ]
+   },
+   "sourceUnits": {
+    "height": 1.878,
+    "stature": 1.826
+   },
+   "license": "CC0 1.0",
+   "author": "Quaternius",
+   "sourcePage": "https://quaternius.com/packs/ultimatemodularcharacters.html",
+   "attribution": "Pedestrians from Quaternius's Ultimate Modular Men Pack (https://quaternius.com/packs/ultimatemodularcharacters.html), CC0 1.0; animations kept: Idle, Walk, Run; scaled and compressed by Abdul, Hashim."
+  },
+  {
+   "id": "quaternius-woman-casual",
+   "name": "Woman, casual",
+   "kind": "pedestrian",
+   "class": "pedestrian",
+   "figure": "woman",
+   "file": "quaternius-woman-casual/quaternius-woman-casual.glb",
+   "triangles": 6424,
+   "bytes": 293716,
+   "sha256": "4ad2ab23c072e432aa37e8f3c01e2e46ab4c99e62a37b203b88975686c12fe92",
+   "height": 1.76,
+   "stature": 1.7,
+   "scale": 0.95042,
+   "size": {
+    "width": 1.568,
+    "depth": 0.352,
+    "pose": "rest (arms out)"
+   },
+   "forward": "+z",
+   "animations": [
+    {
+     "name": "Idle",
+     "duration": 2.083
+    },
+    {
+     "name": "Walk",
+     "duration": 1.667,
+     "speed": 1.02
+    },
+    {
+     "name": "Run",
+     "duration": 1,
+     "speed": 2.34
+    }
+   ],
+   "materials": {
+    "skin": "Skin",
+    "hair": [
+     "Hair_Brown",
+     "Hair_Blond"
+    ],
+    "all": [
+     "Skin",
+     "White",
+     "Grey",
+     "Hair_Brown",
+     "Brown",
+     "Hair_Blond",
+     "Orange"
+    ]
+   },
+   "sourceUnits": {
+    "height": 1.843,
+    "stature": 1.789
+   },
+   "license": "CC0 1.0",
+   "author": "Quaternius",
+   "sourcePage": "https://quaternius.com/packs/ultimatemodularwomen.html",
+   "attribution": "Pedestrians from Quaternius's Ultimate Modular Women Pack (https://quaternius.com/packs/ultimatemodularwomen.html), CC0 1.0; animations kept: Idle, Walk, Run; scaled and compressed by Abdul, Hashim."
+  },
+  {
+   "id": "quaternius-woman-formal",
+   "name": "Woman, formal",
+   "kind": "pedestrian",
+   "class": "pedestrian",
+   "figure": "woman",
+   "file": "quaternius-woman-formal/quaternius-woman-formal.glb",
+   "triangles": 6108,
+   "bytes": 285412,
+   "sha256": "31dfd2347cc42fb385fc4f37b41fcf798fdb5940d889d55d6cc7fef2fac638a5",
+   "height": 1.772,
+   "stature": 1.72,
+   "scale": 0.9616,
+   "size": {
+    "width": 1.586,
+    "depth": 0.358,
+    "pose": "rest (arms out)"
+   },
+   "forward": "+z",
+   "animations": [
+    {
+     "name": "Idle",
+     "duration": 2.083
+    },
+    {
+     "name": "Walk",
+     "duration": 1.667,
+     "speed": 1.03
+    },
+    {
+     "name": "Run",
+     "duration": 1,
+     "speed": 2.37
+    }
+   ],
+   "materials": {
+    "skin": "Skin",
+    "hair": [],
+    "all": [
+     "Skin",
+     "Brown",
+     "Red",
+     "LimeGreen",
+     "Gold"
+    ]
+   },
+   "sourceUnits": {
+    "height": 1.844,
+    "stature": 1.789
+   },
+   "license": "CC0 1.0",
+   "author": "Quaternius",
+   "sourcePage": "https://quaternius.com/packs/ultimatemodularwomen.html",
+   "attribution": "Pedestrians from Quaternius's Ultimate Modular Women Pack (https://quaternius.com/packs/ultimatemodularwomen.html), CC0 1.0; animations kept: Idle, Walk, Run; scaled and compressed by Abdul, Hashim."
+  },
+  {
+   "id": "quaternius-woman-suit",
+   "name": "Woman, suit",
+   "kind": "pedestrian",
+   "class": "pedestrian",
+   "figure": "woman",
+   "file": "quaternius-woman-suit/quaternius-woman-suit.glb",
+   "triangles": 6482,
+   "bytes": 297824,
+   "sha256": "dd3aca63c1f04dc77713b2b629843942f3e25c602f29f90f5cb9671c7c2c61e2",
+   "height": 1.764,
+   "stature": 1.71,
+   "scale": 0.9561,
+   "size": {
+    "width": 1.577,
+    "depth": 0.355,
+    "pose": "rest (arms out)"
+   },
+   "forward": "+z",
+   "animations": [
+    {
+     "name": "Idle",
+     "duration": 2.083
+    },
+    {
+     "name": "Walk",
+     "duration": 1.667,
+     "speed": 1.03
+    },
+    {
+     "name": "Run",
+     "duration": 1,
+     "speed": 2.36
+    }
+   ],
+   "materials": {
+    "skin": "Skin",
+    "hair": [
+     "Hair_Brown",
+     "Hair_Blond"
+    ],
+    "all": [
+     "Skin",
+     "Black",
+     "White",
+     "Hair_Brown",
+     "Brown",
+     "Hair_Blond"
+    ]
+   },
+   "sourceUnits": {
+    "height": 1.843,
+    "stature": 1.789
+   },
+   "license": "CC0 1.0",
+   "author": "Quaternius",
+   "sourcePage": "https://quaternius.com/packs/ultimatemodularwomen.html",
+   "attribution": "Pedestrians from Quaternius's Ultimate Modular Women Pack (https://quaternius.com/packs/ultimatemodularwomen.html), CC0 1.0; animations kept: Idle, Walk, Run; scaled and compressed by Abdul, Hashim."
+  },
+  {
+   "id": "quaternius-woman-worker",
+   "name": "Woman, work clothes",
+   "kind": "pedestrian",
+   "class": "pedestrian",
+   "figure": "woman",
+   "file": "quaternius-woman-worker/quaternius-woman-worker.glb",
+   "triangles": 6112,
+   "bytes": 293600,
+   "sha256": "9fc5344e7d502b197112e22b4e24d8af183240c5236743f8c6106f0c588bf009",
+   "height": 1.796,
+   "stature": 1.7,
+   "scale": 0.96542,
+   "size": {
+    "width": 1.592,
+    "depth": 0.351,
+    "pose": "rest (arms out)"
+   },
+   "forward": "+z",
+   "animations": [
+    {
+     "name": "Idle",
+     "duration": 2.083
+    },
+    {
+     "name": "Walk",
+     "duration": 1.667,
+     "speed": 1.04
+    },
+    {
+     "name": "Run",
+     "duration": 1,
+     "speed": 2.38
+    }
+   ],
+   "materials": {
+    "skin": "Skin",
+    "hair": [],
+    "all": [
+     "Skin",
+     "Worker_Vest",
+     "White",
+     "Worker_Yellow",
+     "Black",
+     "DarkBrown",
+     "Brown",
+     "Brown_02",
+     "Brown2"
+    ]
+   },
+   "sourceUnits": {
+    "height": 1.859,
+    "stature": 1.761
+   },
+   "license": "CC0 1.0",
+   "author": "Quaternius",
+   "sourcePage": "https://quaternius.com/packs/ultimatemodularwomen.html",
+   "attribution": "Pedestrians from Quaternius's Ultimate Modular Women Pack (https://quaternius.com/packs/ultimatemodularwomen.html), CC0 1.0; animations kept: Idle, Walk, Run; scaled and compressed by Abdul, Hashim."
+  },
+  {
+   "id": "quaternius-woman-hiker",
+   "name": "Woman, hiking clothes",
+   "kind": "pedestrian",
+   "class": "pedestrian",
+   "figure": "woman",
+   "file": "quaternius-woman-hiker/quaternius-woman-hiker.glb",
+   "triangles": 6812,
+   "bytes": 319044,
+   "sha256": "6204f940a61cc809ca9a2ebc94af1e2fad57708152db8abe0298cdfe638d9c16",
+   "height": 1.762,
+   "stature": 1.7,
+   "scale": 0.96409,
+   "size": {
+    "width": 1.59,
+    "depth": 0.444,
+    "pose": "rest (arms out)"
+   },
+   "forward": "+z",
+   "animations": [
+    {
+     "name": "Idle",
+     "duration": 2.083
+    },
+    {
+     "name": "Walk",
+     "duration": 1.667,
+     "speed": 1.03
+    },
+    {
+     "name": "Run",
+     "duration": 1,
+     "speed": 2.38
+    }
+   ],
+   "materials": {
+    "skin": "Skin",
+    "hair": [
+     "Hair_Brown"
+    ],
+    "all": [
+     "Skin",
+     "White",
+     "Brown2",
+     "LightGreen",
+     "Gold",
+     "Green",
+     "Brown_02",
+     "Hair_Brown",
+     "Brown"
+    ]
+   },
+   "sourceUnits": {
+    "height": 1.828,
+    "stature": 1.763
+   },
+   "license": "CC0 1.0",
+   "author": "Quaternius",
+   "sourcePage": "https://quaternius.com/packs/ultimatemodularwomen.html",
+   "attribution": "Pedestrians from Quaternius's Ultimate Modular Women Pack (https://quaternius.com/packs/ultimatemodularwomen.html), CC0 1.0; animations kept: Idle, Walk, Run; scaled and compressed by Abdul, Hashim."
+  }
+ ]
+}

@@ -6,9 +6,9 @@
 //
 //   node tools/fbx-to-glb/convert.mjs <id> <file.fbx|.glb|.gltf|.obj> [options]
 //
-// Runs the preparation step, then optimize.mjs, then check.mjs. For glTF and
-// GLB input the preparation step is prep-gltf.mjs (Node, no Blender needed);
-// for FBX and OBJ input, with --pose, or with --blender it is blender_import.py
+// Runs the preparation step, then optimize.mjs, then check.mjs. For glTF, GLB
+// and OBJ input the preparation step is prep-gltf.mjs (Node, no Blender needed);
+// for FBX input, with --pose, or with --blender it is blender_import.py
 // in headless Blender. Preparation options: --scale, --forward, --wheel,
 // --no-join, --pose (Blender only), --no-root-transform (Node only), --fit,
 // --length, --height, --paint. Optimiser options: --out, --kind,
@@ -32,9 +32,9 @@ const BLENDER_FLAGS = new Set(['--no-join']);
 // options of the Node preparation step only
 const NODE_FLAGS = new Set(['--no-root-transform']);
 
-/** Which preparation step a file takes: 'node' for glTF and GLB (unless --pose or --blender), else 'blender'. */
+/** Which preparation step a file takes: 'node' for glTF, GLB and OBJ (unless --pose or --blender), else 'blender'. */
 export function prepStep(input, { pose = false, blender = false } = {}) {
-  return /\.(gltf|glb)$/i.test(input) && !pose && !blender ? 'node' : 'blender';
+  return /\.(gltf|glb|obj)$/i.test(input) && !pose && !blender ? 'node' : 'blender';
 }
 const OPT_OPTS = new Set(['--out', '--kind', '--budgets', '--textures', '--lod-step', '--name', '--blueprint', '--source',
   '--license', '--license-url', '--license-note', '--author', '--source-page', '--attribution', '--checked', '--vehicle']);
@@ -91,7 +91,7 @@ function main() {
   const step = prepStep(input, { pose: bl.includes('--pose'), blender: forceBlender });
   const found = step === 'blender' ? findBlender() : null;
   const nodeOnly = bl.filter((a) => NODE_FLAGS.has(a));
-  if (step === 'blender' && nodeOnly.length) throw new Error(`${nodeOnly.join(', ')} is an option of the Node preparation step, for glTF and GLB input without --pose or --blender`);
+  if (step === 'blender' && nodeOnly.length) throw new Error(`${nodeOnly.join(', ')} is an option of the Node preparation step, for glTF, GLB and OBJ input without --pose or --blender`);
   if (step === 'blender' && !found) throw new Error(NO_BLENDER);
   if (!existsSync(join(here, 'node_modules', '@gltf-transform', 'core'))) {
     console.log('[convert] installing the optimiser packages (once)');

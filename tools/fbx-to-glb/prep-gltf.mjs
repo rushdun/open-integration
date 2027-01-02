@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Drive Assets - Copyright (C) 2026 Abdul, Hashim. See LICENSE.
 //
-// Step 1 of the model pipeline for glTF and GLB input, in Node instead of
-// Blender: reads the model, cleans it and writes one glb in the Rushdun frame
-// (metres, y up, x right, forward is -z, origin on the ground under the
-// middle of the axles), for optimize.mjs. FBX and OBJ files, and --pose, still
-// go through blender_import.py.
+// Step 1 of the model pipeline for glTF, GLB and OBJ input, in Node instead
+// of Blender: reads the model, cleans it and writes one glb in the Rushdun
+// frame (metres, y up, x right, forward is -z, origin on the ground under the
+// middle of the axles), for optimize.mjs. An OBJ file is read with its MTL
+// files (mtllib, next to it) by obj-lib.mjs. FBX files, and --pose, still go
+// through blender_import.py.
 //
-//   node tools/fbx-to-glb/prep-gltf.mjs in.(gltf|glb) out.glb [options]
+//   node tools/fbx-to-glb/prep-gltf.mjs in.(gltf|glb|obj) out.glb [options]
 //
 // Options (as the Blender step's):
 //   --scale auto|<factor>     extra scale after import (auto: fixes cm/m mix-ups)
@@ -38,10 +39,11 @@
 // with its base colour, which saves a render pass per frame on phones).
 // Skinned models need the Blender step.
 
-import { writeFileSync } from 'node:fs';
-import { dirname, relative, resolve } from 'node:path';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { denyPattern } from './lib.mjs';
+import { mtlLibs, objDocument, parseMtl, parseObj } from './obj-lib.mjs';
 import { COLLISION, LOD_COPY, PAINT, arrange, paintByTexture, paintNames, parsePrepArgs, transformPrim, triangleCount } from './prep-lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -101,6 +103,18 @@ function attributes(prim) {
     out[sem] = arr;
   }
   return out;
+}
+
+/** Reads an OBJ file and the MTL files it names (next to it) into a document; missing MTL files are reported. */
+export function readObjFile(core, file, report = { warnings: [] }) {
+  const text = readFileSync(file, 'utf8');
+  const mtl = {};
+  for (const lib of mtlLibs(text)) {
+    const path = join(dirname(file), basename(lib));
+    if (existsSync(path)) Object.assign(mtl, parseMtl(readFileSync(path, 'utf8')));
+    else report.warnings.push(`${lib} (named by mtllib) is not next to ${basename(file)}; its materials are grey`);
+  }
+  return objDocument(core, parseObj(text), mtl);
 }
 
 /** Reads the scene into parts with node transforms applied; returns { parts, report }. */
@@ -166,13 +180,16 @@ async function main() {
   const d = await deps();
   const io = await makeIO(d);
   let doc;
-  try { doc = await io.read(resolve(input)); } catch (e) {
+  const objWarnings = { warnings: [] };
+  if (/\.obj$/i.test(input)) doc = readObjFile(d.core, resolve(input), objWarnings);
+  else try { doc = await io.read(resolve(input)); } catch (e) {
     if (/draco/i.test(e.message) && !d.draco3d) throw new Error(`${input} is Draco-compressed and draco3dgltf is not installed: npm ci --prefix ${relative(process.cwd(), here) || '.'}`);
     throw e;
   }
   doc.setLogger(new d.core.Logger(d.core.Logger.Verbosity.WARN));
   const root = doc.getRoot();
   const { parts, report } = readParts(doc, opts);
+  report.warnings.push(...objWarnings.warnings);
   report.input = input;
   log(`read ${parts.length} meshes from ${input}`);
 

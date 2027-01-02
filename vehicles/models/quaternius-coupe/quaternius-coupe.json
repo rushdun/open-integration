@@ -1,0 +1,113 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "quaternius-coupe",
+ "name": "Coupe",
+ "kind": "sedan",
+ "class": "vehicle",
+ "source": "https://quaternius.com/packs/cars.html",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Quaternius",
+ "sourcePage": "https://quaternius.com/packs/cars.html",
+ "licenseChecked": "2027-01-02",
+ "creditRequired": false,
+ "attribution": "Cars Pack models by Quaternius (quaternius.com), CC0 1.0; credit is optional.",
+ "paint": {
+  "material": "paint",
+  "colour": [
+   0.5488,
+   0.5488,
+   0.5488
+  ],
+  "shade": false
+ },
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 4.45,
+  "width": 1.88,
+  "height": 1.3,
+  "wheelbase": 2.841,
+  "trackFront": 1.457,
+  "trackRear": 1.409,
+  "wheelRadius": 0.303
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.728,
+    0.303,
+    -1.42
+   ],
+   "radius": 0.303
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.728,
+    0.303,
+    -1.42
+   ],
+   "radius": 0.303
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.705,
+    0.303,
+    1.42
+   ],
+   "radius": 0.303
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.705,
+    0.303,
+    1.42
+   ],
+   "radius": 0.303
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "quaternius-coupe.lod0.glb",
+   "triangles": 3148,
+   "budget": 8000,
+   "bytes": 59436,
+   "sha256": "ea664a4eecc6a09792f45b67dae8cf9b442302f6dfa42be9654b13d32748f497",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "quaternius-coupe.lod1.glb",
+   "triangles": 2944,
+   "budget": 3000,
+   "bytes": 56988,
+   "sha256": "d08de07cc84b5058a7c8fcdce261c89a16a7c62ae8b4aac6a0a6e6d36d5ea428",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "quaternius-coupe.lod2.glb",
+   "triangles": 1417,
+   "budget": 1500,
+   "bytes": 34872,
+   "sha256": "76699b3433e2dca40584240797133f446b12e1a91d141382afac68a05af88e95",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "permissive"
+  }
+ ],
+ "sourceFile": {
+  "path": "OBJ/SportsCar2.obj",
+  "url": "https://drive.google.com/file/d/1o9cgFWD966s-EZ2dILZH7Yig3yNkGR3C/view",
+  "sha256": "57dcbb4807ae0bb673b0cb122022b1f2818d0351a7b420365a969d0f0cd28b96"
+ }
+}

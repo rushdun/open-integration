@@ -46,8 +46,8 @@ export function parsePrepArgs(argv) {
     else if (a.startsWith('--')) throw new Error(`unknown option ${a}`);
     else pos.push(a);
   }
-  if (pos.length !== 2) throw new Error('usage: node tools/fbx-to-glb/prep-gltf.mjs in.(gltf|glb) out.glb [--scale auto|N] [--forward +x|-x|+y|-y] [--deny REGEX] [--wheel REGEX] [--no-join] [--no-root-transform] [--fit L,W,H | --length L | --height H] [--paint material:REGEX|texture:auto|texture:#RRGGBB] [--report FILE]');
-  if (!/\.(gltf|glb)$/i.test(pos[0])) throw new Error('the input must be .gltf or .glb (FBX and OBJ go through the Blender step)');
+  if (pos.length !== 2) throw new Error('usage: node tools/fbx-to-glb/prep-gltf.mjs in.(gltf|glb|obj) out.glb [--scale auto|N] [--forward +x|-x|+y|-y] [--deny REGEX] [--wheel REGEX] [--no-join] [--no-root-transform] [--fit L,W,H | --length L | --height H] [--paint material:REGEX|texture:auto|texture:#RRGGBB] [--report FILE]');
+  if (!/\.(gltf|glb|obj)$/i.test(pos[0])) throw new Error('the input must be .gltf, .glb or .obj (FBX goes through the Blender step)');
   if (!FORWARD_TURN.hasOwnProperty(opts.forward)) throw new Error('--forward must be +x, -x, +y or -y');
   if (opts.scale !== 'auto' && !(Number(opts.scale) > 0)) throw new Error('--scale must be auto or a positive factor');
   if (opts.fit !== null) {
@@ -372,6 +372,38 @@ export function paintByTexture(parts, spec, sampler, uvSet = () => 'TEXCOORD_0')
 }
 
 /**
+ * Splits prims into the triangles left and right of x = midX (by each
+ * triangle's centre): [leftPrims, rightPrims], each prim keeping only the
+ * vertices its triangles use.
+ */
+export function splitAtX(prims, midX) {
+  const out = [[], []];
+  for (const prim of prims) {
+    const p = prim.attributes.POSITION;
+    const lists = [[], []];
+    for (let t = 0; t < prim.indices.length; t += 3) {
+      const i = prim.indices;
+      const x = (p[i[t] * 3] + p[i[t + 1] * 3] + p[i[t + 2] * 3]) / 3;
+      lists[x < midX ? 0 : 1].push(i[t], i[t + 1], i[t + 2]);
+    }
+    lists.forEach((tri, side) => {
+      if (!tri.length) return;
+      const map = new Map();
+      const indices = Uint32Array.from(tri, (v) => { if (!map.has(v)) map.set(v, map.size); return map.get(v); });
+      const attributes = {};
+      for (const [sem, arr] of Object.entries(prim.attributes)) {
+        const e = elementSize(sem);
+        const outArr = new Float32Array(map.size * e);
+        for (const [src, dst] of map) for (let k = 0; k < e; k++) outArr[dst * e + k] = arr[src * e + k];
+        attributes[sem] = outArr;
+      }
+      out[side].push({ material: prim.material, attributes, indices });
+    });
+  }
+  return out;
+}
+
+/**
  * The geometry steps after reading and cleaning: units, turning, wheels,
  * joining, origin and size. parts: [{ name, meshName, prims }] in the file's
  * frame with node transforms applied. Returns { nodes, report }: nodes are
@@ -394,6 +426,19 @@ export function arrange(parts, opts, report = { warnings: [] }) {
   // wheels: by name, grouped by position (tyre + rim), spare wheels left on the body
   const wheelRe = new RegExp(opts.wheel ?? DEFAULTS.wheel, 'i');
   const [lo1, hi1] = primBounds(all());
+  // one object holding the wheels of both sides (an axle, as in Quaternius's packs) is split at the centre line
+  const midX = (lo1[0] + hi1[0]) / 2;
+  const quarter = (hi1[0] - lo1[0]) / 4;
+  for (let k = parts.length - 1; k >= 0; k--) {
+    const part = parts[k];
+    if (!part.prims.length || !(wheelRe.test(part.name || '') || wheelRe.test(part.meshName || ''))) continue;
+    const [plo, phi] = primBounds(part.prims);
+    if (!(plo[0] < midX - quarter && phi[0] > midX + quarter)) continue;
+    const sides = splitAtX(part.prims, midX);
+    if (!sides[0].length || !sides[1].length) continue;
+    parts.splice(k, 1, { ...part, name: `${part.name}.left`, prims: sides[0] }, { ...part, name: `${part.name}.right`, prims: sides[1] });
+    report.warnings.push(`split ${part.name}, which holds the wheels of both sides, at the centre line`);
+  }
   const candidates = parts.map((p, key) => ({ key, part: p })).filter(({ part }) => part.prims.length && (wheelRe.test(part.name || '') || wheelRe.test(part.meshName || '')));
   const clusters = clusterWheels(candidates.map(({ key, part }) => ({ key, bounds: primBounds(part.prims) })), Math.max(0.15, 0.04 * (hi1[2] - lo1[2])));
   const { wheels, lifted } = splitLiftedWheels(clusters);

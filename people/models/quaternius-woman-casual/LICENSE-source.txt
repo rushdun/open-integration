@@ -1,0 +1,19 @@
+Ultimate Modular Women Pack by Quaternius
+Source: https://quaternius.com/packs/ultimatemodularwomen.html
+Downloaded from: https://drive.google.com/drive/folders/1720N9IGyQHXYvtvZJzazhxtTTlz-y2Vf (the Google Drive folder linked from the source page); file Individual Characters/glTF/Casual.gltf, sha256 b0fe6e92219cd71808844a20a1a8b960fd1cf640a6546dc6362b5add6604e87c
+Licence: CC0 1.0
+Note: The License.txt in this pack's folder names "Ultimate Modular Males" in its header (the same file as the men's pack) and dedicates the assets under CC0 1.0.
+Licence checked on 2027-01-02. The source page states: "Formats FBX OBJ Blend License CC0"
+
+----- License.txt -----
+------------------------------------------------------
+Ultimate Modular Males by @Quaternius
+Consider supporting me on Patreon, even $1 helps me a lot!
+
+https://www.patreon.com/quaternius
+-------------------------------------------------------
+
+License:
+CC0 1.0 Universal (CC0 1.0) 
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/

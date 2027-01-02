@@ -9,8 +9,9 @@ import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import {
   FORWARD_TURN, PAINT, arrange, clusterWheels, fitScales, joinPrims, multiply, paintByTexture, paintNames, parsePrepArgs, primBounds,
-  rotationY, scaling, splitLiftedWheels, transformPrim, translation, unitFactor,
+  rotationY, scaling, splitAtX, splitLiftedWheels, transformPrim, translation, unitFactor,
 } from '../tools/fbx-to-glb/prep-lib.mjs';
+import { mtlLibs, parseMtl, parseObj } from '../tools/fbx-to-glb/obj-lib.mjs';
 import { prepStep } from '../tools/fbx-to-glb/convert.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -35,7 +36,7 @@ test('preparation options match the Blender step and refuse what needs Blender',
   assert.equal(opts.join, false);
   assert.equal(opts.paint, 'texture:auto');
   for (const [args, want] of [
-    [['in.fbx', 'out.glb'], /\.gltf or \.glb/],
+    [['in.fbx', 'out.glb'], /\.gltf, \.glb or \.obj/],
     [['in.glb', 'out.glb', '--pose', 'idle'], /needs the Blender step/],
     [['in.glb', 'out.glb', '--forward', 'z'], /--forward/],
     [['in.glb', 'out.glb', '--fit', '4,2'], /three positive sizes/],
@@ -43,16 +44,53 @@ test('preparation options match the Blender step and refuse what needs Blender',
     [['in.glb', 'out.glb', '--paint', 'colour:red'], /--paint must be/],
     [['in.glb'], /usage/],
   ]) assert.throws(() => parsePrepArgs(args), want, args.join(' '));
-  // glTF and GLB take the Node step unless --pose or --blender; FBX and OBJ take Blender
+  // glTF, GLB and OBJ take the Node step unless --pose or --blender; FBX takes Blender
   assert.equal(prepStep('car.glb'), 'node');
   assert.equal(prepStep('car.GLTF'), 'node');
   assert.equal(prepStep('car.glb', { pose: true }), 'blender');
   assert.equal(prepStep('car.glb', { blender: true }), 'blender');
   assert.equal(prepStep('car.fbx'), 'blender');
-  assert.equal(prepStep('car.obj'), 'blender');
+  assert.equal(prepStep('car.obj'), 'node');
+  assert.equal(prepStep('car.OBJ', { blender: true }), 'blender');
+  assert.equal(parsePrepArgs(['in.obj', 'out.glb']).input, 'in.obj');
   const sh = readFileSync(join(tools, 'convert.sh'), 'utf8');
   assert.match(sh, /prep-gltf\.mjs/);
   assert.match(sh, /--blender\) force_blender=1/);
+  assert.match(sh, /\*\.obj\|\*\.OBJ\) \[ -n "\$pose" \]/);
+});
+
+test('OBJ and MTL text become parts with one primitive per material, polygons split into triangles', () => {
+  // @verifies AST-20
+  const obj = [
+    '# a body quad and an axle of two wheels, as Quaternius exports them', 'mtllib Car.mtl',
+    'o Car_Body', 'v -1 0 -2', 'v 1 0 -2', 'v 1 1 2', 'v -1 1 2', 'vn 0 1 0', 'vt 0 0', 'vt 1 1',
+    'usemtl Blue', 'f 1/1/1 2/2/1 3/2/1 4/1/1',
+    'usemtl Glass', 'f -4//1 -2//1 -1//1',
+    'o Car_BackWheels', 'v -0.9 0 1', 'v -0.7 0 1', 'v -0.8 0.3 1', 'v 0.7 0 1', 'v 0.9 0 1', 'v 0.8 0.3 1',
+    'usemtl Black', 'f 5 6 7', 'f 8 9 10',
+  ].join('\n');
+  const parts = parseObj(obj);
+  assert.deepEqual(parts.map((p) => p.name), ['Car_Body', 'Car_BackWheels']);
+  const [body, axle] = parts;
+  assert.deepEqual(body.prims.map((p) => p.material), ['Blue', 'Glass']);
+  assert.deepEqual(Array.from(body.prims[0].indices), [0, 1, 2, 0, 2, 3], 'a quad is two triangles');
+  assert.ok(body.prims[0].attributes.NORMAL && body.prims[0].attributes.TEXCOORD_0, 'normals and texture coordinates kept');
+  assert.equal(body.prims[0].attributes.TEXCOORD_0[3], 0, 'v flipped to glTF');
+  assert.equal(body.prims[1].attributes.TEXCOORD_0, undefined, 'no texture coordinates where the faces give none');
+  assert.deepEqual(Array.from(body.prims[1].attributes.POSITION), [-1, 0, -2, 1, 1, 2, -1, 1, 2], 'negative indices count back from the last vertex');
+  assert.equal(axle.prims[0].attributes.NORMAL, undefined);
+  assert.throws(() => parseObj('v 0 0 0\nf 1 2 3'), /vertex 2 is not defined/);
+  assert.deepEqual(mtlLibs(obj), ['Car.mtl']);
+  const mtl = parseMtl('newmtl Blue\nKd 0.2 0.4 0.6\nnewmtl Glass\nKd 0.1 0.1 0.1\nd 0.5\nnewmtl Tinted\nTr 0.25');
+  assert.deepEqual(mtl.Blue, { colour: [0.2, 0.4, 0.6], alpha: 1 });
+  assert.equal(mtl.Glass.alpha, 0.5);
+  assert.equal(mtl.Tinted.alpha, 0.75);
+  // one object holding both rear wheels is split at the centre line into a left and a right wheel
+  const [left, right] = splitAtX(axle.prims, 0);
+  assert.equal(left.length, 1);
+  assert.ok(Array.from(left[0].attributes.POSITION).filter((_, i) => i % 3 === 0).every((x) => x < 0));
+  assert.ok(Array.from(right[0].attributes.POSITION).filter((_, i) => i % 3 === 0).every((x) => x > 0));
+  assert.deepEqual(Array.from(right[0].indices), [0, 1, 2], 'each side keeps only its own vertices');
 });
 
 test('turning, mirroring and scaling move positions, normals and winding', () => {
@@ -190,6 +228,16 @@ test('arrange: wheels get their own nodes about their centres, origin on the gro
   ];
   assert.deepEqual(arrange(parts2, { join: false }).nodes.map((n) => n.name), ['Body', 'Glass']);
   assert.match(arrange([{ name: 'Body', prims: [box([-1, 0, -2], [1, 1, 2])] }], {}).report.warnings.join(), /no wheels found/);
+  // an axle object (both rear wheels in one mesh) becomes two wheels
+  const axleParts = [
+    { name: 'Car_Body', prims: [box([-0.9, 0.2, -2.3], [0.9, 1.4, 2.3])] },
+    { name: 'Car_FrontLeftWheel', prims: [wheel([0.8, 0.3, 1.5])] }, { name: 'Car_FrontRightWheel', prims: [wheel([-0.8, 0.3, 1.5])] },
+    { name: 'Car_BackWheels', prims: [joinPrims([wheel([0.8, 0.3, -1.4]), wheel([-0.8, 0.3, -1.4])])[0]] },
+  ];
+  const axleReport = { warnings: [] };
+  const axleNodes = arrange(axleParts, { forward: '-y', wheel: 'Wheels?' }, axleReport).nodes;
+  assert.equal(axleNodes.filter((n) => n.wheel).length, 4);
+  assert.match(axleReport.warnings.join('\n'), /split Car_BackWheels, which holds the wheels of both sides/);
   assert.throws(() => arrange([{ name: 'x', prims: [] }], {}), /nothing left/);
 });
 

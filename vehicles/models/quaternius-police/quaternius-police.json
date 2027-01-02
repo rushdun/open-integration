@@ -1,0 +1,104 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "quaternius-police",
+ "name": "Police car",
+ "kind": "police",
+ "class": "vehicle",
+ "source": "https://quaternius.com/packs/cars.html",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Quaternius",
+ "sourcePage": "https://quaternius.com/packs/cars.html",
+ "licenseChecked": "2027-01-02",
+ "creditRequired": false,
+ "attribution": "Cars Pack models by Quaternius (quaternius.com), CC0 1.0; credit is optional.",
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 4.9,
+  "width": 1.9,
+  "height": 1.6,
+  "wheelbase": 3.015,
+  "trackFront": 1.522,
+  "trackRear": 1.472,
+  "wheelRadius": 0.356
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.761,
+    0.356,
+    -1.508
+   ],
+   "radius": 0.356
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.761,
+    0.356,
+    -1.508
+   ],
+   "radius": 0.356
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.736,
+    0.356,
+    1.508
+   ],
+   "radius": 0.356
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.736,
+    0.356,
+    1.508
+   ],
+   "radius": 0.356
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "quaternius-police.lod0.glb",
+   "triangles": 3232,
+   "budget": 8000,
+   "bytes": 63276,
+   "sha256": "aa09b5fefd9dc94d47126ca90a9502e73e118ac9b2ca7a002ddb0a37ad8526a3",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "quaternius-police.lod1.glb",
+   "triangles": 2964,
+   "budget": 3000,
+   "bytes": 57656,
+   "sha256": "0eb5d3ee7a2efe5924f2e2b05516dcfeea06457eba01961cc917076407bcb846",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "quaternius-police.lod2.glb",
+   "triangles": 1408,
+   "budget": 1500,
+   "bytes": 36220,
+   "sha256": "6e89958b543963b5cd1d24381349a505e9dc78e1d770ea65c195d9193850504a",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "permissive"
+  }
+ ],
+ "sourceFile": {
+  "path": "OBJ/Cop.obj",
+  "url": "https://drive.google.com/file/d/1acEdJqBQMZn0z3yBGPHbbqtk4Kk4UhNT/view",
+  "sha256": "37cee9ccfa0d463a245dddf46a918f16d6dea694fa49881cf235908aa98f1787"
+ }
+}

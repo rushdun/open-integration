@@ -25,7 +25,7 @@ The open part of Rushdun, in folders with their own licences:
 
 | Folder | What | Licence |
 |---|---|---|
-| `vehicles/`, `aircraft/` and `tools/` | vehicle, aircraft and people models and their tools, described below | AGPL-3.0-or-later for the primitives and tools; each glTF model keeps its own licence: CC0, CC BY or public domain (CREDITS.md) |
+| `vehicles/`, `aircraft/`, `animals/`, `people/` and `tools/` | vehicle, aircraft, animal and people models and their tools, described below | AGPL-3.0-or-later for the primitives and tools; each glTF model keeps its own licence: CC0, CC BY or public domain (CREDITS.md) |
 | `apps/` | apps for the ego car's centre screen in Drive: web pages that run locked away and see only what the person allows; add yours (apps/README.md) | AGPL-3.0-or-later for the apps kept here |
 | `protocol/` | the Rushdun live protocol, version 2: one JSON Schema, conformance fixtures and a checker, followed by Rushdun and by every program that uses it as its world, renderer and sensor source (protocol/v2/README.md) | AGPL-3.0-or-later |
 | `ros-kit/` | the Rushdun ROS kit: a C++ ROS 2 node that connects your system to the app over WebSocket, on your own machine | Apache-2.0 with a NOTICE that every copy, changed or not, must keep; its README is CC BY 4.0 |
@@ -34,7 +34,7 @@ The kit runs on your machine and the app in your browser talks to it directly; e
 
 ### Vehicle models
 
-Open, generic vehicle models for [Rushdun](https://rushdun.github.io/) ([github.com/rushdun](https://github.com/rushdun)): sedan, SUV, pickup, van and box truck, described as simple primitives so any renderer can rebuild them; and glTF models of cars, SUVs, pickups, a van, box and refuse trucks, an ambulance, a fire engine, police cars, a taxi, a motorcycle and a pedestrian from free CC0 and CC BY packs, converted to levels of detail.
+Open, generic vehicle models for [Rushdun](https://rushdun.github.io/) ([github.com/rushdun](https://github.com/rushdun)): sedan, SUV, pickup, van and box truck, described as simple primitives so any renderer can rebuild them; and glTF models of cars (sedans, hatchbacks, a sports sedan and a coupe), SUVs, pickups, a van, box and refuse trucks, an ambulance, a fire engine, police cars, taxis, a motorcycle and a pedestrian from free CC0 and CC BY packs, converted to levels of detail; and animated pedestrians (below).
 
 | File | Contents |
 |---|---|
@@ -43,7 +43,7 @@ Open, generic vehicle models for [Rushdun](https://rushdun.github.io/) ([github.
 | `tools/build-vehicles.mjs` | Generator for the model files, from a few proportions per class |
 | `tools/fbx-to-glb/` | Converts a vehicle or person model (FBX, glTF, GLB or OBJ) into compressed glTF models with three levels of detail and a sidecar; see its [README](tools/fbx-to-glb/README.md) |
 | `vehicles/models/index.json` | List of converted models: kind, class, level files, size, wheels, paint material and credit |
-| `vehicles/models/sources.json` | Where each third-party model comes from: author, source page, pinned commit, licence and credit |
+| `vehicles/models/sources.json` | Where each third-party model comes from: author, source page, pinned commit, archive or Google Drive files with their sha256, licence and credit |
 | `vehicles/models/<id>/` | Converted glTF models (`<id>.lod0.glb` ... `<id>.lod2.glb`), their `<id>.json` sidecar and the source's licence text, `LICENSE-source.txt` |
 | `vehicles/models/<make>-<model>-<year>/` | Real vehicle models: levels of detail, sidecar with the vehicle metadata, `LICENSE.txt`, `source/` and `screenshots/`; see [docs/real-vehicle-models.md](docs/real-vehicle-models.md) |
 | `tools/pr/check-vehicle-pr.mjs` | Checks a real vehicle model pull request: title, template fields, commits, folder and metadata |
@@ -63,6 +63,9 @@ Generic aircraft described as primitives in the same way as the vehicles: a quad
 | `animals/models/index.json` | Animated animal models: file, triangles, bytes, sha256, the animations kept, licence and credit |
 | `animals/models/sources.json` | Where each animal model comes from: pack page, file, its sha256, licence and credit |
 | `animals/models/<id>/` | The compressed, skinned glTF model and the source's licence text |
+| `people/models/index.json` | Animated pedestrians (men and women in everyday clothes): file, triangles, bytes, sha256, height and stature in metres, the Idle, Walk and Run clips with their durations and the walking and running speeds that keep the feet from sliding, licence and credit |
+| `people/models/sources.json` | Where each pedestrian comes from: pack page, Google Drive folder, file, its id and sha256, licence and credit |
+| `people/models/<id>/` | The compressed, skinned glTF figure and the source's licence text; built by `node tools/people/build-people.mjs <folder> [--fetch]` |
 
 The converted aircraft use the kinds `drone`, `plane`, `heli` and `airliner`, labelled `aircraft`, with the triangle budgets of a motorcycle, a car, a car and a truck. Build them with `node tools/fbx-to-glb/build-models.mjs --dir aircraft/models`.
 
@@ -84,7 +87,8 @@ Aircraft add one shape: a `disc` is `[radius, thickness]` centred at `at`, lying
 node tools/build-vehicles.mjs   # regenerate the primitive models
 node tools/build-aircraft.mjs   # regenerate the primitive aircraft
 npm ci --prefix tools/fbx-to-glb          # the converter's packages (glTF Transform, meshoptimizer, sharp, Draco)
-node tools/fbx-to-glb/build-models.mjs   # fetch and convert the third-party models (needs git; Blender only for FBX, OBJ and posed models)
+node tools/fbx-to-glb/build-models.mjs   # fetch and convert the third-party models (needs git and curl; Blender only for FBX and posed models)
+node tools/people/build-people.mjs /tmp/people-src --fetch   # download (checked by sha256) and build the pedestrians
 node tools/fbx-to-glb/build-models.mjs --dir aircraft/models   # the same for the aircraft models
 node tools/fbx-to-glb/check.mjs vehicles/models/<id>   # check one converted model
 node --test tests/*.test.mjs    # schema, generator, model, converter and pull request checks
@@ -95,6 +99,6 @@ node tools/trace.mjs .          # requirements traced to tests
 
 AGPL-3.0-or-later. Copyright (c) 2026 Hashim Abdul. See [LICENSE](LICENSE) and [CONTRIBUTING.md](CONTRIBUTING.md), which includes the contributor licence agreement.
 
-Models under `vehicles/models/` and `aircraft/models/` are not under the AGPL unless their sidecar says so: each keeps its own licence (CC0 1.0, CC BY, or public domain for NASA's X-57 Maxwell), separate from this repository's code and generated files; real vehicle models that are their contributor's own work are licensed AGPL-3.0-or-later. The licence is named in each model's sidecar and `index.json`, with the source's licence text in `LICENSE-source.txt` (third-party packs) or `LICENSE.txt` (real vehicle models) next to the model. CC BY models need their credit wherever they are shown. The X-57 Maxwell is NASA's work, which NASA describes as free and without copyright; it keeps no NASA insignia or logo, and its use here does not mean that NASA endorses Rushdun. See [CREDITS.md](CREDITS.md).
+Models under `vehicles/models/`, `aircraft/models/`, `animals/models/` and `people/models/` are not under the AGPL unless their sidecar or manifest says so: each keeps its own licence (CC0 1.0, CC BY, or public domain for NASA's X-57 Maxwell), separate from this repository's code and generated files; real vehicle models that are their contributor's own work are licensed AGPL-3.0-or-later. The licence is named in each model's sidecar and `index.json`, with the source's licence text in `LICENSE-source.txt` (third-party packs) or `LICENSE.txt` (real vehicle models) next to the model. CC BY models need their credit wherever they are shown. The X-57 Maxwell is NASA's work, which NASA describes as free and without copyright; it keeps no NASA insignia or logo, and its use here does not mean that NASA endorses Rushdun. See [CREDITS.md](CREDITS.md).
 
 Using the Rushdun website and its content, including images and recordings made with the Rushdun apps, to train machine-learning or AI models is not permitted under the [Rushdun terms of use](https://rushdun.github.io/terms.html). The asset files themselves are licensed under AGPL-3.0-or-later, and those terms add no restriction to that licence.

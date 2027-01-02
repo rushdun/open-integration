@@ -1,0 +1,18 @@
+Ultimate Modular Men Pack by Quaternius
+Source: https://quaternius.com/packs/ultimatemodularcharacters.html
+Downloaded from: https://drive.google.com/drive/folders/1USAAquX2JJWuA2m6zol0KUkFe3UkZ8zX (the Google Drive folder linked from the source page); file Individual Characters/glTF/Casual_2.gltf, sha256 55c654d09a2a5ff6e3bd6158d4a1b462f181cd6f1e12a0f5e9d959f9c3abc438
+Licence: CC0 1.0
+Licence checked on 2027-01-02. The source page states: "Formats FBX OBJ Blend License CC0"
+
+----- License.txt -----
+------------------------------------------------------
+Ultimate Modular Males by @Quaternius
+Consider supporting me on Patreon, even $1 helps me a lot!
+
+https://www.patreon.com/quaternius
+-------------------------------------------------------
+
+License:
+CC0 1.0 Universal (CC0 1.0) 
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/

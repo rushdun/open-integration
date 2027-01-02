@@ -5,8 +5,10 @@
 // Builds every third-party model listed in vehicles/models/sources.json (or
 // in <dir>/sources.json with --dir, such as aircraft/models):
 // fetches each pack at the listed commit from its repository (only the
-// folders its models and licence files are in, for a pack marked sparse), or
-// as an archive pinned by its sha256, converts each model with convert.mjs,
+// folders its models and licence files are in, for a pack marked sparse), as
+// an archive pinned by its sha256, or file by file from the Google Drive
+// folder its author's page links to, each file pinned by its sha256,
+// converts each model with convert.mjs,
 // copies the pack's licence text next to the model, and writes
 // vehicles/models/index.json and the credits table in CREDITS.md. A model
 // listed with a sha256 is checked against it before it is converted, and its
@@ -31,13 +33,17 @@ const DEFAULT_DIR = 'vehicles/models';
 
 const GITHUB_REPO = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/;
 const ARCHIVE_URL = /^https:\/\/[^\s?#]+\.(zip|tar\.gz|tgz)$/i;
+const DRIVE_FOLDER = /^https:\/\/drive\.google\.com\/drive\/folders\/[\w-]{10,}$/;
+const DRIVE_ID = /^[\w-]{20,}$/;
 const safePath = (f) => typeof f === 'string' && f.length > 0 && !f.startsWith('/') && !f.split(/[\\/]/).includes('..');
 
 /**
  * Checks the sources list; returns a list of problems. A pack comes either
  * from a GitHub repository at a full commit sha (download, commit), or from
  * an https .zip, .tar.gz or .tgz archive pinned by its sha256 (archive: { url,
- * sha256 }). A pack downloaded from a mirror rather than its author's own
+ * sha256 }), or file by file from a public Google Drive folder that the
+ * author's page links to (drive: { folder, files: { <path>: { id, sha256 } } },
+ * every file a model or licence needs listed, each pinned by its sha256). A pack downloaded from a mirror rather than its author's own
  * repository names it in mirror (a sentence on who keeps the copy and how its
  * licence was checked); only CC0 packs may come from a mirror, since a CC BY
  * credit has to follow the author's own wording.
@@ -51,7 +57,18 @@ export function checkSources(src) {
     }
     const lp = licenseProblem(pack.license);
     if (lp) p.push(`${name}: ${lp}`);
-    if (pack.archive) {
+    if (pack.drive) {
+      if (pack.download || pack.commit || pack.archive) p.push(`${name}: give one of drive, archive, or download and commit`);
+      if (!DRIVE_FOLDER.test(pack.drive.folder || '')) p.push(`${name}: drive folder must be the https address of a Google Drive folder`);
+      const files = Object.entries(pack.drive.files || {});
+      if (!files.length) p.push(`${name}: drive lists no files`);
+      for (const [path, v] of files) {
+        if (!safePath(path)) p.push(`${name}: drive file ${path} is not a path inside the pack`);
+        if (!DRIVE_ID.test(v?.id || '')) p.push(`${name}: drive file ${path} has no Google Drive file id`);
+        if (!/^[0-9a-f]{64}$/.test(v?.sha256 || '')) p.push(`${name}: drive file ${path} needs a sha256 of 64 lower-case hex digits`);
+      }
+      for (const lf of pack.licenseFiles || []) if (!pack.drive.files?.[lf.file]) p.push(`${name}: licence file ${lf.file} is not listed in drive files`);
+    } else if (pack.archive) {
       if (pack.download || pack.commit) p.push(`${name}: give either archive or download and commit, not both`);
       if (!ARCHIVE_URL.test(pack.archive.url || '')) p.push(`${name}: archive url must be an https address of a .zip, .tar.gz or .tgz file`);
       if (!/^[0-9a-f]{64}$/.test(pack.archive.sha256 || '')) p.push(`${name}: archive sha256 must be 64 lower-case hex digits`);
@@ -61,7 +78,7 @@ export function checkSources(src) {
       if (pack.commit && !/^[0-9a-f]{40}$/.test(pack.commit)) p.push(`${name}: commit must be a full sha`);
       if (pack.download && !GITHUB_REPO.test(pack.download)) p.push(`${name}: download must be a GitHub repository address`);
     }
-    if (pack.sparse !== undefined && (typeof pack.sparse !== 'boolean' || pack.archive)) p.push(`${name}: sparse is true or false, for a repository download`);
+    if (pack.sparse !== undefined && (typeof pack.sparse !== 'boolean' || pack.archive || pack.drive)) p.push(`${name}: sparse is true or false, for a repository download`);
     if (pack.mirror !== undefined) {
       if (typeof pack.mirror !== 'string' || pack.mirror.trim().length < 40) p.push(`${name}: mirror must say in a sentence who keeps the copy and how its licence was checked`);
       if (pack.license !== 'CC0-1.0') p.push(`${name}: only CC0-1.0 packs may come from a mirror`);
@@ -80,6 +97,8 @@ export function checkSources(src) {
     if (m.file && !safePath(m.file)) p.push(`${m.id}: file ${m.file} is not a path inside the pack`);
     if (m.licenseFiles !== undefined && !(Array.isArray(m.licenseFiles) && m.licenseFiles.every((f) => safePath(f.file)))) p.push(`${m.id}: licenseFiles must list paths inside the pack`);
     if (m.sha256 !== undefined && !/^[0-9a-f]{64}$/.test(m.sha256)) p.push(`${m.id}: sha256 must be 64 lower-case hex digits`);
+    const drive = src.packs?.[m.pack]?.drive;
+    if (drive) for (const file of [m.file, ...(m.licenseFiles || []).map((x) => x.file)]) if (file && !drive.files?.[file]) p.push(`${m.id}: ${file} is not listed in the drive files of ${m.pack}`);
   }
   return p;
 }
@@ -102,7 +121,8 @@ export function sparsePaths(name, src) {
  * heading; the pack's licence files, then the model's own (model.licenseFiles).
  */
 export function licenseText(pack, read, model = {}) {
-  const from = pack.archive ? `${pack.archive.url} (sha256 ${pack.archive.sha256})` : `${pack.download} at commit ${pack.commit}`;
+  const from = pack.drive ? `${pack.drive.folder} (the Google Drive folder linked from the source page; each file pinned by its sha256 in sources.json)`
+    : pack.archive ? `${pack.archive.url} (sha256 ${pack.archive.sha256})` : `${pack.download} at commit ${pack.commit}`;
   const parts = [`${pack.title} by ${pack.author}`, `Source: ${pack.sourcePage}`, `Downloaded from: ${from}`,
     ...(pack.mirror ? [`Mirror: ${pack.mirror}`] : []),
     `Licence: ${pack.license}`, ...(pack.licenseNote ? [`Note: ${pack.licenseNote}`] : []),
@@ -125,8 +145,9 @@ export function licenseText(pack, read, model = {}) {
 
 const cell = (s) => String(s).replace(/\|/g, '\\|');
 
-/** The address of one file of a GitHub pack at its pinned commit. */
+/** The address of one file of a GitHub pack at its pinned commit, or of a Google Drive pack's file. */
 export function sourceFileUrl(pack, file) {
+  if (pack.drive) return `https://drive.google.com/file/d/${pack.drive.files[file].id}/view`;
   const repoPath = pack.download.replace(/^https:\/\/github\.com\//, '');
   return `https://raw.githubusercontent.com/${repoPath}/${pack.commit}/${file.split('/').map(encodeURIComponent).join('/')}`;
 }
@@ -189,7 +210,32 @@ export function fetchArchive(name, pack, cache, { runner = run } = {}) {
   return dir;
 }
 
+/**
+ * Downloads a Google Drive pack's listed files with curl into a new folder,
+ * checking each file's sha256 before it is kept; a file that does not match
+ * is deleted and stops the build. The files are data: nothing in them is run.
+ */
+export function fetchDrive(name, pack, cache, { runner = run } = {}) {
+  const key = createHash('sha256').update(JSON.stringify(pack.drive.files)).digest('hex').slice(0, 12);
+  const dir = join(cache, `${name}-${key}`);
+  if (existsSync(join(dir, '.complete'))) return dir;
+  rmSync(dir, { recursive: true, force: true });
+  for (const [path, { id, sha256 }] of Object.entries(pack.drive.files)) {
+    const file = join(dir, ...path.split('/'));
+    mkdirSync(dirname(file), { recursive: true });
+    runner('curl', ['-fsSL', '--proto', '=https', '-o', file, `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`]);
+    const got = sha256File(file);
+    if (got !== sha256) {
+      rmSync(dir, { recursive: true, force: true });
+      throw new Error(`${name}: ${path} has sha256 ${got}, sources.json pins ${sha256}`);
+    }
+  }
+  writeFileSync(join(dir, '.complete'), `${key}\n`);
+  return dir;
+}
+
 function fetchPack(name, pack, cache, src) {
+  if (pack.drive) return fetchDrive(name, pack, cache);
   if (pack.archive) return join(fetchArchive(name, pack, cache), 'files');
   const dir = join(cache, `${name}-${pack.commit.slice(0, 12)}`);
   if (pack.sparse) {
@@ -247,12 +293,13 @@ function main() {
       const out = join(modelsDir, m.id);
       mkdirSync(out, { recursive: true });
       const sha = sha256File(join(dir, m.file));
+      const pinned = m.sha256 || pack.drive?.files[m.file].sha256;
       if (m.sha256 && sha !== m.sha256) throw new Error(`${m.id}: ${m.file} has sha256 ${sha}, sources.json pins ${m.sha256}`);
       writeFileSync(join(out, 'LICENSE-source.txt'), licenseText(pack, (f) => readFileSync(join(dir, f), 'utf8'), m));
       run(process.execPath, [join(here, 'convert.mjs'), m.id, join(dir, m.file), '--out', modelsDir, '--kind', m.kind, '--name', m.name,
         '--license', pack.license, '--author', pack.author, '--source-page', pack.sourcePage, '--attribution', pack.attribution,
         '--checked', pack.checked, ...(pack.licenseNote ? ['--license-note', pack.licenseNote] : []), ...(m.options || [])], { cwd: repo });
-      if (m.sha256) {
+      if (pinned) {
         const sidecarFile = join(out, `${m.id}.json`);
         const side = JSON.parse(readFileSync(sidecarFile, 'utf8'));
         side.sourceFile = { path: m.file, ...(pack.archive ? {} : { url: sourceFileUrl(pack, m.file) }), sha256: sha };

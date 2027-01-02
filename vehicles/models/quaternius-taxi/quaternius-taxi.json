@@ -1,0 +1,104 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "quaternius-taxi",
+ "name": "Taxi",
+ "kind": "taxi",
+ "class": "vehicle",
+ "source": "https://quaternius.com/packs/cars.html",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Quaternius",
+ "sourcePage": "https://quaternius.com/packs/cars.html",
+ "licenseChecked": "2027-01-02",
+ "creditRequired": false,
+ "attribution": "Cars Pack models by Quaternius (quaternius.com), CC0 1.0; credit is optional.",
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 4.7,
+  "width": 1.82,
+  "height": 1.52,
+  "wheelbase": 2.716,
+  "trackFront": 1.389,
+  "trackRear": 1.386,
+  "wheelRadius": 0.304
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.695,
+    0.304,
+    -1.358
+   ],
+   "radius": 0.304
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.695,
+    0.304,
+    -1.358
+   ],
+   "radius": 0.304
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.693,
+    0.304,
+    1.358
+   ],
+   "radius": 0.304
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.693,
+    0.304,
+    1.358
+   ],
+   "radius": 0.304
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "quaternius-taxi.lod0.glb",
+   "triangles": 3278,
+   "budget": 8000,
+   "bytes": 60640,
+   "sha256": "180e213d601b93cffca4978837882f7c4af7118c657cdf5792ccf36ebe8d306c",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "quaternius-taxi.lod1.glb",
+   "triangles": 2842,
+   "budget": 3000,
+   "bytes": 55616,
+   "sha256": "4aa853202f319ed31b1b81d2d30e101ef511dc63d679bcbfc7361718eab8cc4a",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "permissive"
+  },
+  {
+   "lod": 2,
+   "file": "quaternius-taxi.lod2.glb",
+   "triangles": 1408,
+   "budget": 1500,
+   "bytes": 32072,
+   "sha256": "a719a1a8c48c81ba2888981cc3c3b4afd0393653c1878934e40553d930bc0735",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "permissive"
+  }
+ ],
+ "sourceFile": {
+  "path": "OBJ/Taxi.obj",
+  "url": "https://drive.google.com/file/d/1UMriCC_JWsDfpTh5tBjQdhAj9_lJeuR2/view",
+  "sha256": "acd42602a7e4aada3efb35a54f835d4aa1a2ce2f30f956c641c6e228d582af0e"
+ }
+}

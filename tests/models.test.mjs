@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import {
   KINDS, LICENSES, REAL_LICENSES, licenseProblem, buildSidecar, buildManifest, checkModel, creditLine, deniedNames, isPersonKind,
 } from '../tools/fbx-to-glb/lib.mjs';
-import { checkSources, licenseText, creditsTable, replaceBetween, sparsePaths, fetchArchive, sha256File } from '../tools/fbx-to-glb/build-models.mjs';
+import { checkSources, licenseText, creditsTable, replaceBetween, sparsePaths, fetchArchive, fetchDrive, sha256File, sourceFileUrl } from '../tools/fbx-to-glb/build-models.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const models = join(root, 'vehicles', 'models');
@@ -42,6 +42,7 @@ test('each source pack names its author page, licence statement, check date and 
   for (const [name, pack] of Object.entries(sources.packs)) {
     assert.match(pack.sourcePage, /^https:\/\//, name);
     if (pack.archive) assert.match(pack.archive.url, /^https:\/\//, name);
+    else if (pack.drive) assert.match(pack.drive.folder, /^https:\/\/drive\.google\.com\/drive\/folders\//, name);
     else assert.match(pack.download, /^https:\/\/github\.com\//, name);
     if (pack.mirror) assert.equal(pack.license, 'CC0-1.0', name);
     assert.match(pack.checked, /^\d{4}-\d{2}-\d{2}$/, name);
@@ -91,6 +92,40 @@ test('packs come from a pinned commit, a sparse checkout of one, a mirror of a C
   assert.match(text, /Downloaded from: https:\/\/github\.com\/b\/copy at commit f{40}\nMirror: A copy kept by B/);
   assert.match(text, /----- LICENSE -----\nCC0 text[\s\S]*----- m\/info\.json -----\n\{"license": 1\}/);
   assert.match(licenseText({ ...base, archive }, () => 'x'), /Downloaded from: https:\/\/a\.example\/t\/pack\.zip \(sha256 a{64}\)/);
+});
+
+test('a Google Drive pack lists every file with its id and sha256, and each download is checked before use', () => {
+  // @verifies AST-11
+  const work = mkdtempSync(join(tmpdir(), 'drive-test-'));
+  try {
+    const files = { 'License.txt': 'License:\nCC0 1.0 Universal (CC0 1.0)\n', 'OBJ/Van.obj': 'o Van\n', 'OBJ/Van.mtl': 'newmtl Red\n' };
+    const sha = (t) => createHash('sha256').update(t).digest('hex');
+    const listed = Object.fromEntries(Object.entries(files).map(([p, t], i) => [p, { id: `file${i}_abcdefghijklmnopqrstu`, sha256: sha(t) }]));
+    const pack = { title: 'T', author: 'A', sourcePage: 'https://a.example/t', license: 'CC0-1.0', licenseFiles: [{ file: 'License.txt' }], licenseStatement: 'License CC0, free to use', attribution: 'T by A, CC0', checked: '2027-01-02',
+      drive: { folder: 'https://drive.google.com/drive/folders/1abcdefghijklmnop', files: listed } };
+    const src = (p, models = []) => ({ format: 'drive-model-sources', version: 1, packs: { p }, models });
+    assert.deepEqual(checkSources(src(pack, [{ id: 'a-van', name: 'Van', kind: 'van', pack: 'p', file: 'OBJ/Van.obj' }])), []);
+    const p = (over, models) => checkSources(src({ ...pack, ...over }, models)).join('\n');
+    assert.match(p({}, [{ id: 'a-bus', name: 'Bus', kind: 'bus', pack: 'p', file: 'OBJ/Bus.obj' }]), /OBJ\/Bus\.obj is not listed in the drive files of p/);
+    assert.match(p({ drive: { ...pack.drive, folder: 'https://example.org/folder' } }), /Google Drive folder/);
+    assert.match(p({ drive: { ...pack.drive, files: { ...listed, 'x.obj': { id: 'short', sha256: 'abc' } } } }), /x\.obj has no Google Drive file id[\s\S]*x\.obj needs a sha256/);
+    assert.match(p({ drive: { ...pack.drive, files: { 'OBJ/Van.obj': listed['OBJ/Van.obj'] } } }), /licence file License\.txt is not listed/);
+    assert.match(p({ archive: { url: 'https://a.example/p.zip', sha256: 'a'.repeat(64) } }), /one of drive, archive, or download and commit/);
+    assert.match(licenseText(pack, (f) => files[f]), /Downloaded from: https:\/\/drive\.google\.com\/drive\/folders\/1abcdefghijklmnop \(the Google Drive folder linked from the source page; each file pinned by its sha256/);
+    assert.equal(sourceFileUrl(pack, 'OBJ/Van.obj'), `https://drive.google.com/file/d/${listed['OBJ/Van.obj'].id}/view`);
+    // curl is replaced by writing the listed file's text; a changed file stops the build and is deleted
+    const calls = [];
+    const runner = (text) => (cmd, args) => { calls.push(args.at(-1)); const id = /id=([\w-]+)/.exec(args.at(-1))[1]; const path = Object.keys(listed).find((k) => listed[k].id === id); writeFileSync(args[args.indexOf('-o') + 1], text(path)); };
+    const dir = fetchDrive('p', pack, join(work, 'cache'), { runner: runner((path) => files[path]) });
+    assert.equal(calls.length, 3);
+    assert.ok(calls.every((u) => u.startsWith('https://drive.usercontent.google.com/download?id=')));
+    assert.equal(readFileSync(join(dir, 'OBJ', 'Van.mtl'), 'utf8'), files['OBJ/Van.mtl']);
+    assert.equal(fetchDrive('p', pack, join(work, 'cache'), { runner: runner(() => 'other') }), dir, 'a checked download is reused');
+    assert.throws(() => fetchDrive('p', pack, join(work, 'cache2'), { runner: runner(() => 'changed') }), /License\.txt has sha256 [0-9a-f]{64}, sources\.json pins/);
+    assert.ok(!existsSync(join(work, 'cache2', 'p-' + createHash('sha256').update(JSON.stringify(listed)).digest('hex').slice(0, 12))), 'the mismatched download is deleted');
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
 });
 
 test('an archive pack is checked against its sha256 before it is unpacked', () => {

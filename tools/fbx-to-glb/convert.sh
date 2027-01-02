@@ -6,9 +6,9 @@
 #
 #   tools/fbx-to-glb/convert.sh <id> <file.fbx|.glb|.gltf|.obj> [options]
 #
-# Runs the preparation step, then optimize.mjs, then check.mjs. glTF and GLB
-# input is prepared by prep-gltf.mjs (Node, no Blender needed); FBX and OBJ
-# input, --pose or --blender use blender_import.py in headless Blender.
+# Runs the preparation step, then optimize.mjs, then check.mjs. glTF, GLB and
+# OBJ input is prepared by prep-gltf.mjs (Node, no Blender needed); FBX input,
+# --pose or --blender use blender_import.py in headless Blender.
 # Preparation options: --scale, --forward, --wheel, --no-join, --pose (Blender
 # only), --no-root-transform (Node only), --fit, --length, --height, --paint.
 # Optimiser options: --out, --budgets, --textures, --no-webp, --no-textures, --draco,
@@ -69,7 +69,7 @@ EOF
 
 step=blender
 case "$fbx" in
-  *.gltf|*.GLTF|*.glb|*.GLB) [ -n "$pose" ] || [ -n "$force_blender" ] || step=node ;;
+  *.gltf|*.GLTF|*.glb|*.GLB|*.obj|*.OBJ) [ -n "$pose" ] || [ -n "$force_blender" ] || step=node ;;
 esac
 if [ "$step" = blender ] && [ -n "$node_only" ]; then
   echo "convert: $node_only is an option of the Node preparation step, for glTF and GLB input without --pose or --blender" >&2; exit 1

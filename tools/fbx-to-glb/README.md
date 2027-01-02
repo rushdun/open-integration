@@ -17,12 +17,12 @@ Other models work too with `--name` and `--kind`, and either `--license` with it
 
 ## What it does
 
-1. **Preparation step.** glTF and GLB files are prepared in Node by `prep-gltf.mjs`, with no Blender needed; FBX and OBJ files, a skinned model posed with `--pose`, or any file with `--blender`, go through Blender (`blender_import.py`). Both steps take the same options and write the same kind of glb; on the KayKit and Kenney models listed in `sources.json` the two give the same size, wheels, paint colour and LOD0 triangle count.
+1. **Preparation step.** glTF, GLB and OBJ files are prepared in Node by `prep-gltf.mjs`, with no Blender needed (OBJ with the MTL files it names, read by `obj-lib.mjs`); FBX files, a skinned model posed with `--pose`, or any file with `--blender`, go through Blender (`blender_import.py`). Both steps take the same options and write the same kind of glb; on the KayKit and Kenney models listed in `sources.json` the two give the same size, wheels, paint colour and LOD0 triangle count.
 
    **Node step** (`prep-gltf.mjs`, with the pure geometry in `prep-lib.mjs`)
-   - reads glTF and GLB, including Draco- and meshopt-compressed files (Draco needs `draco3dgltf`, installed by `npm ci`), and applies the node transforms (mirrored nodes keep their faces the right way out);
+   - reads glTF and GLB, including Draco- and meshopt-compressed files (Draco needs `draco3dgltf`, installed by `npm ci`), and applies the node transforms (mirrored nodes keep their faces the right way out); reads OBJ with its MTL files: one part per object or group, one primitive per material with the diffuse colour (`Kd`) as base colour, polygons split into triangles;
    - drops cameras, lights, animations, morph targets, collision meshes and level-of-detail copies, and objects, meshes and materials whose names match the name filter, listing each removal; points and lines are dropped, strips and fans turned into triangles;
-   - finds wheels by node or mesh name (`--wheel`), groups their parts by position, and keeps a wheel that does not reach the ground (a spare on a tailgate) with the body;
+   - finds wheels by node or mesh name (`--wheel`), splits one object that holds the wheels of both sides (an axle, as in Quaternius's packs) at the centre line, groups their parts by position, and keeps a wheel that does not reach the ground (a spare on a tailgate) with the body;
    - with `--paint material:<regex>`, renames the matching materials `paint`, `paint.2`, ...; with `--paint texture:auto|#rrggbb`, moves the atlas faces in that colour to a new `paint` material with their shading in vertex colours, as the Blender step does; in every case it renames any other material whose name starts with `paint` (`paintWhite`, `paintRed`) to `fixed_<name>`, because the apps repaint every material whose name starts with the paint material's;
    - drops `KHR_materials_transmission` and `KHR_materials_volume`: glass is drawn with its base colour, which saves a render pass per frame on phones;
    - then, as the Blender step: units, turning, one `body` node with one primitive per material (or separate nodes with `--no-join`), wheel nodes with their origin at the wheel centre, the origin on the ground under the middle of the axles, and `--fit`, `--length` or `--height`;
@@ -57,7 +57,7 @@ Same as the rest of Drive Assets: metres, x right, y up, forward is -z. The orig
 
 ## Requirements
 
-- Blender, tested with 5.0, only for FBX and OBJ files, `--pose` and `--blender`. The convert scripts look for it in `BLENDER`, on `PATH`, then in the usual folders (`/Applications/Blender.app` on macOS, `C:\Program Files\Blender Foundation\Blender <version>` on Windows, `/usr/bin`, `/usr/local/bin`, `/snap/bin`, `/opt/blender` on Linux). A Python with the `bpy` module (`pip install bpy`, which needs the Python version that release of `bpy` was built for) also works: set `BLENDER_PYTHON` to that python.
+- Blender, tested with 5.0, only for FBX files, `--pose` and `--blender`. The convert scripts look for it in `BLENDER`, on `PATH`, then in the usual folders (`/Applications/Blender.app` on macOS, `C:\Program Files\Blender Foundation\Blender <version>` on Windows, `/usr/bin`, `/usr/local/bin`, `/snap/bin`, `/opt/blender` on Linux). A Python with the `bpy` module (`pip install bpy`, which needs the Python version that release of `bpy` was built for) also works: set `BLENDER_PYTHON` to that python.
 - Node.js 20 or newer. The optimiser's packages are listed in `tools/fbx-to-glb/package.json`; the convert scripts run `npm ci` in that folder the first time, or run it yourself: `npm ci --prefix tools/fbx-to-glb`. `sharp` resizes and converts textures; `draco3dgltf` reads Draco-compressed input and is needed for `--draco`.
 
 ## Convert
@@ -203,7 +203,8 @@ Expected: the camera, light, `UCX_body`, `Cargo_LOD1`, the badge and the decal f
 `vehicles/models/sources.json` lists each pack (title, author, the author's own page, where it is fetched from, licence, the licence statement as the page words it, the date it was checked, the credit wording and the licence files to keep) and each model (id, display name, kind, pack, file in the pack, any licence files of its own and conversion options). A pack is fetched from:
 
 - a GitHub repository at a full commit sha (`download`, `commit`); with `"sparse": true` only the folders of its models and licence files are checked out, for a large repository;
-- or an https `.zip`, `.tar.gz` or `.tgz` archive pinned by its sha256 (`"archive": { "url": ..., "sha256": ... }`), downloaded with curl and checked before it is unpacked with unzip or tar.
+- or an https `.zip`, `.tar.gz` or `.tgz` archive pinned by its sha256 (`"archive": { "url": ..., "sha256": ... }`), downloaded with curl and checked before it is unpacked with unzip or tar;
+- or, for a pack its author publishes as a public Google Drive folder linked from the pack's page (Quaternius's packs), file by file: `"drive": { "folder": <the folder's address>, "files": { <path in the folder>: { "id": <Google Drive file id>, "sha256": ... } } }`, listing every file a model needs (an OBJ file and its MTL file) and the licence files; each is downloaded with curl and checked against its sha256 before it is used.
 
 To build them all:
 
@@ -214,7 +215,7 @@ node tools/fbx-to-glb/build-models.mjs --index-only     # only index.json and th
 node tools/fbx-to-glb/build-models.mjs --dir aircraft/models   # the aircraft models, from aircraft/models/sources.json
 ```
 
-A model may give the `sha256` of its source file; the build then checks the file against it before converting, and records the file's path, its address at the pinned commit and its sha256 as `sourceFile` in the sidecar and the manifest. A pack may give a `licenseNote` (what else the source asks of users), passed to the optimiser with `--license-note`.
+A model may give the `sha256` of its source file; the build then checks the file against it before converting, and records the file's path, its address at the pinned commit (or its Google Drive address) and its sha256 as `sourceFile` in the sidecar and the manifest; a Google Drive pack's files are always pinned, so its models always carry `sourceFile`. A pack may give a `licenseNote` (what else the source asks of users), passed to the optimiser with `--license-note`.
 
 It fetches each pack at its commit into a cache folder (`--cache <dir>`, default in the system temporary folder), writes the pack's licence text to `vehicles/models/<id>/LICENSE-source.txt`, converts the model, and rewrites `vehicles/models/index.json` and the table in [CREDITS.md](../../CREDITS.md).
 

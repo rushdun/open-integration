@@ -1,0 +1,113 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "quaternius-hatchback",
+ "name": "Hatchback",
+ "kind": "sedan",
+ "class": "vehicle",
+ "source": "https://quaternius.com/packs/cars.html",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Quaternius",
+ "sourcePage": "https://quaternius.com/packs/cars.html",
+ "licenseChecked": "2027-01-02",
+ "creditRequired": false,
+ "attribution": "Cars Pack models by Quaternius (quaternius.com), CC0 1.0; credit is optional.",
+ "paint": {
+  "material": "paint",
+  "colour": [
+   0.4589,
+   0.5479,
+   0.64
+  ],
+  "shade": false
+ },
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 4.05,
+  "width": 1.75,
+  "height": 1.48,
+  "wheelbase": 2.442,
+  "trackFront": 1.406,
+  "trackRear": 1.406,
+  "wheelRadius": 0.32
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.703,
+    0.32,
+    -1.221
+   ],
+   "radius": 0.32
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.703,
+    0.32,
+    -1.221
+   ],
+   "radius": 0.32
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.703,
+    0.32,
+    1.221
+   ],
+   "radius": 0.32
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.703,
+    0.32,
+    1.221
+   ],
+   "radius": 0.32
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "quaternius-hatchback.lod0.glb",
+   "triangles": 3124,
+   "budget": 8000,
+   "bytes": 60340,
+   "sha256": "661803fe151ce1c88874058776c51dafd014784cbe5ff0fe72f9b2cc067b54a2",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "quaternius-hatchback.lod1.glb",
+   "triangles": 2953,
+   "budget": 3000,
+   "bytes": 59112,
+   "sha256": "abe27739607a21967149a9f7f0f4e5266afe3291bd0e68e71ab30c7a64d83bdd",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "quaternius-hatchback.lod2.glb",
+   "triangles": 1413,
+   "budget": 1500,
+   "bytes": 34544,
+   "sha256": "55f54b10a4b0a5196a50187b06672d8268211ef4ab9b107e63fd69549c6ce67f",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "permissive"
+  }
+ ],
+ "sourceFile": {
+  "path": "OBJ/NormalCar2.obj",
+  "url": "https://drive.google.com/file/d/1Msv8m0vli0YGLLEHIx_ojM6grpmD_ygz/view",
+  "sha256": "e845d737c7ff467c55910d68b8fd853578e5de23a2f7f978e1bede3417d95d7e"
+ }
+}

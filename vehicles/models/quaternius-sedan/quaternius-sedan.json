@@ -1,0 +1,113 @@
+{
+ "format": "drive-vehicle-model",
+ "version": 1,
+ "id": "quaternius-sedan",
+ "name": "Sedan",
+ "kind": "sedan",
+ "class": "vehicle",
+ "source": "https://quaternius.com/packs/cars.html",
+ "license": "CC0-1.0",
+ "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "author": "Quaternius",
+ "sourcePage": "https://quaternius.com/packs/cars.html",
+ "licenseChecked": "2027-01-02",
+ "creditRequired": false,
+ "attribution": "Cars Pack models by Quaternius (quaternius.com), CC0 1.0; credit is optional.",
+ "paint": {
+  "material": "paint",
+  "colour": [
+   0.2783,
+   0.4317,
+   0.64
+  ],
+  "shade": false
+ },
+ "frame": "metres; origin on the ground under the middle of the axles; x right, y up, forward is -z",
+ "dimensions": {
+  "length": 4.7,
+  "width": 1.82,
+  "height": 1.45,
+  "wheelbase": 2.716,
+  "trackFront": 1.389,
+  "trackRear": 1.386,
+  "wheelRadius": 0.323
+ },
+ "wheels": [
+  {
+   "node": "wheel_fl",
+   "centre": [
+    -0.695,
+    0.323,
+    -1.358
+   ],
+   "radius": 0.323
+  },
+  {
+   "node": "wheel_fr",
+   "centre": [
+    0.695,
+    0.323,
+    -1.358
+   ],
+   "radius": 0.323
+  },
+  {
+   "node": "wheel_rl",
+   "centre": [
+    -0.693,
+    0.323,
+    1.358
+   ],
+   "radius": 0.323
+  },
+  {
+   "node": "wheel_rr",
+   "centre": [
+    0.693,
+    0.323,
+    1.358
+   ],
+   "radius": 0.323
+  }
+ ],
+ "lods": [
+  {
+   "lod": 0,
+   "file": "quaternius-sedan.lod0.glb",
+   "triangles": 2954,
+   "budget": 8000,
+   "bytes": 56180,
+   "sha256": "ccf4b3b39b5644b14d98ecb7b49b1e55f542f5a70d6e823ab121bfade40c0268",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "none"
+  },
+  {
+   "lod": 1,
+   "file": "quaternius-sedan.lod1.glb",
+   "triangles": 2889,
+   "budget": 3000,
+   "bytes": 55776,
+   "sha256": "cac8856a716a993e65bfa36d95eb0fde54b3337cf76bf384320d428cf0884425",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "simplify"
+  },
+  {
+   "lod": 2,
+   "file": "quaternius-sedan.lod2.glb",
+   "triangles": 1367,
+   "budget": 1500,
+   "bytes": 20124,
+   "sha256": "d8ee2e9844a09fb8315d63f23551c483891dcc6a8ca71dc4f3f8408e2556e97e",
+   "textureSize": 0,
+   "compression": "EXT_meshopt_compression",
+   "simplification": "sloppy"
+  }
+ ],
+ "sourceFile": {
+  "path": "OBJ/NormalCar1.obj",
+  "url": "https://drive.google.com/file/d/1dfatafHMRRxI3WE5srluI4Y4WD72pCD6/view",
+  "sha256": "02fc7baaa6ea489a1f05c02fd5ef712e78e727f41761ede446cc19d300b442d5"
+ }
+}

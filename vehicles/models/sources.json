@@ -51,6 +51,36 @@
    "licenseStatement": "Art assets (images, audio files) are CC-By 4.0. You can attribute them to GDQuest and contributors (https://www.gdquest.com/).",
    "attribution": "Open 3D Mannequin by Luciano Muñoz, GDQuest and contributors (https://www.gdquest.com/), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); posed, scaled and reduced by Abdul, Hashim.",
    "checked": "2026-12-19"
+  },
+  "quaternius-cars": {
+   "title": "Cars Pack (November 2018)",
+   "author": "Quaternius",
+   "sourcePage": "https://quaternius.com/packs/cars.html",
+   "drive": {
+    "folder": "https://drive.google.com/drive/folders/1fKlbDry77iY8KlEoxzUxIAZQL_XhzWlA",
+    "files": {
+     "License.txt": { "id": "1CqsvhpIzBNSDlZsBWdJcJNC1B-TE3cXK", "sha256": "83d8959f9fc56353ed571fbe2dc52e4bcd64508e2399501cd45ac2ce3df0bf8c" },
+     "OBJ/NormalCar1.obj": { "id": "1dfatafHMRRxI3WE5srluI4Y4WD72pCD6", "sha256": "02fc7baaa6ea489a1f05c02fd5ef712e78e727f41761ede446cc19d300b442d5" },
+     "OBJ/NormalCar1.mtl": { "id": "1S-ieWN4XulN6T__2buAX7AsmvzMi8P0v", "sha256": "e8a236ff366cdc3a10451b37de1b64ac34df4c65e072760a90b3145cfff22032" },
+     "OBJ/NormalCar2.obj": { "id": "1Msv8m0vli0YGLLEHIx_ojM6grpmD_ygz", "sha256": "e845d737c7ff467c55910d68b8fd853578e5de23a2f7f978e1bede3417d95d7e" },
+     "OBJ/NormalCar2.mtl": { "id": "11tdwW7kn3WvZ6SaUo92QBN_IXyh86KDZ", "sha256": "a3561392d9b7cc4e1f59ed489f5e2f136bf7c4a93ed011f55fbe6b69e16772f6" },
+     "OBJ/SUV.obj": { "id": "1_26j_0vooPFidwFSlHRWlF1ifphQZemK", "sha256": "411a23e66d905b861c3d9957ae364fa2711fe9a4ac0c1e9f77920d800fbbf4dd" },
+     "OBJ/SUV.mtl": { "id": "12V4PUvyNhfAPA9VejWYFsbniXd9Twsnt", "sha256": "fc6f72a057c881856377eca8d7888e9566397b52e457266d55ed631171edc7fa" },
+     "OBJ/SportsCar.obj": { "id": "1P1VFc7M7OTUqcyOudeCIFF6lMK1riUGO", "sha256": "57493fd349a98d07a7a2246ad3a5620cf244db8b13d912eee9c25885e5f375fb" },
+     "OBJ/SportsCar.mtl": { "id": "1-4XZS0U1x3upaZIDNyk4hg64s1Dj2wkT", "sha256": "b7b9f33f791308e97a1086e481f82e66e69f0ae60feadd7c8146f768670574b1" },
+     "OBJ/SportsCar2.obj": { "id": "1o9cgFWD966s-EZ2dILZH7Yig3yNkGR3C", "sha256": "57dcbb4807ae0bb673b0cb122022b1f2818d0351a7b420365a969d0f0cd28b96" },
+     "OBJ/SportsCar2.mtl": { "id": "151D-fvhc-Eq5h_Kq37-sX10pWjXMDvG9", "sha256": "861c3c7f878d943069c6a2e8e73c20b5e68cbe7d34873fd93218ae1ac72076a0" },
+     "OBJ/Taxi.obj": { "id": "1UMriCC_JWsDfpTh5tBjQdhAj9_lJeuR2", "sha256": "acd42602a7e4aada3efb35a54f835d4aa1a2ce2f30f956c641c6e228d582af0e" },
+     "OBJ/Taxi.mtl": { "id": "1vnTRCYyHM_-IiE_XetjJMHdxD_yE4GZu", "sha256": "6a783ff784413b21952eab1a62d79e92be2e196916bbb238cbf0864323fc53ef" },
+     "OBJ/Cop.obj": { "id": "1acEdJqBQMZn0z3yBGPHbbqtk4Kk4UhNT", "sha256": "37cee9ccfa0d463a245dddf46a918f16d6dea694fa49881cf235908aa98f1787" },
+     "OBJ/Cop.mtl": { "id": "1njOt3T2iDdyWvyknxPhqyrEQElxXstiA", "sha256": "7103153ab096b28120954a40227c70b31427a7f544e35173bcf2fe0c9a17e6ea" }
+    }
+   },
+   "license": "CC0-1.0",
+   "licenseFiles": [{ "file": "License.txt" }],
+   "licenseStatement": "License CC0. This pack contains 8 different car models! All in .FBX, .OBJ and .Blend formats, free to use in both personal and commercial projects.",
+   "attribution": "Cars Pack models by Quaternius (quaternius.com), CC0 1.0; credit is optional.",
+   "checked": "2027-01-02"
   }
  },
  "models": [
@@ -105,6 +135,20 @@
     "licenseFiles": [{ "file": "files/models/police-car/info.json" }],
     "options": ["--forward", "-y", "--fit", "4.9,1.9,1.6", "--budgets", "8000,3000,2000"] },
   { "id": "gdquest-mannequin", "name": "Pedestrian", "kind": "pedestrian", "pack": "gdquest-open-3d-mannequin", "file": "godot/assets/3d/mannequiny/mannequiny-0.3.0.glb",
-    "options": ["--forward", "-y", "--pose", "idle", "--height", "1.75", "--paint", "material:Azul", "--budgets", "4000,3000,3000"] }
+    "options": ["--forward", "-y", "--pose", "idle", "--height", "1.75", "--paint", "material:Azul", "--budgets", "4000,3000,3000"] },
+  { "id": "quaternius-sedan", "name": "Sedan", "kind": "sedan", "pack": "quaternius-cars", "file": "OBJ/NormalCar1.obj",
+    "options": ["--forward", "-y", "--wheel", "Wheels?_", "--fit", "4.7,1.82,1.45", "--paint", "material:^Blue$"] },
+  { "id": "quaternius-hatchback", "name": "Hatchback", "kind": "sedan", "pack": "quaternius-cars", "file": "OBJ/NormalCar2.obj",
+    "options": ["--forward", "-y", "--wheel", "Wheels?_", "--fit", "4.05,1.75,1.48", "--paint", "material:^LightBlue$"] },
+  { "id": "quaternius-suv", "name": "SUV", "kind": "suv", "pack": "quaternius-cars", "file": "OBJ/SUV.obj",
+    "options": ["--forward", "-y", "--wheel", "Wheels?_", "--fit", "4.75,1.92,1.75", "--paint", "material:^White$", "--budgets", "8000,3300,1500"] },
+  { "id": "quaternius-sports-sedan", "name": "Sports sedan", "kind": "sedan", "pack": "quaternius-cars", "file": "OBJ/SportsCar.obj",
+    "options": ["--forward", "-y", "--wheel", "Wheels?_", "--fit", "4.5,1.88,1.3", "--paint", "material:^Orange$"] },
+  { "id": "quaternius-coupe", "name": "Coupe", "kind": "sedan", "pack": "quaternius-cars", "file": "OBJ/SportsCar2.obj",
+    "options": ["--forward", "-y", "--wheel", "Wheels?_", "--fit", "4.45,1.88,1.3", "--paint", "material:^White$"] },
+  { "id": "quaternius-taxi", "name": "Taxi", "kind": "taxi", "pack": "quaternius-cars", "file": "OBJ/Taxi.obj",
+    "options": ["--forward", "-y", "--wheel", "Wheels?_", "--fit", "4.7,1.82,1.52"] },
+  { "id": "quaternius-police", "name": "Police car", "kind": "police", "pack": "quaternius-cars", "file": "OBJ/Cop.obj",
+    "options": ["--forward", "-y", "--wheel", "Wheels?_", "--fit", "4.9,1.9,1.6"] }
  ]
 }
